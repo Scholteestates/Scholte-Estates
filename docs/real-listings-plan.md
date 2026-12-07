@@ -128,8 +128,9 @@ schedule only after a merge to `main` (with `realListings.publish` still off).
 - Review checks are ready for when its feed arrives: contact details in
   descriptions, duplicates (same photo, text or location/bedrooms/price), new builds
   in the resale network, agency branding (manual).
-- **Missing:** the separate MLS feed instructions and the feed URL were not included
-  with the welcome email (only RedSP's instructions were attached). Ask Antonio.
+- Instructions received 7 Dec 2026; guide and recommendation in
+  `docs/mls-costa-feed-setup.md` (Criteria Export, starting filters, "own CRM"
+  question for Antonio). **Missing:** the feed URL (the user creates the export).
 
 ## 1. Principles
 

@@ -236,7 +236,7 @@ Brief: *Scholte Estates Property Stories Asset Pack* (START_HERE_CLAUDE.md). The
   2. nearby-place data (verified)
 
 
-## 6. Immersive property story (direction of 7 Dec 2026, in review)
+## 6. Immersive property story (direction of 7 Dec 2026; N8544 design approved by the user 7 Dec 2026)
 
 After reviewing the N10037 preview, the user asked for more visual impact: a
 large opening image with a short headline and the price beside it; a story that
@@ -251,8 +251,8 @@ Implemented for real listings as `src/components/property/immersive-story.tsx`
 (+ `story-sequence.tsx`), driven by `hero` and `scenes` in a listing's overlay
 (types in `src/lib/listings/types.ts`). Scene kinds: statement, wide, pair,
 details, sequence, figure, plan, area. Wide images drift with CSS scroll-driven
-animation only where supported. Demo homes still use `property-story.tsx` until
-the new direction is approved. First example: RedSP N8544 (Lo Marabú).
+animation only where supported. Demo homes still use `property-story.tsx` (switching them is not
+authorised yet). First example: RedSP N8544 (Lo Marabú).
 
 **Refinement after the owner's review (7 Dec 2026).** The page now follows a
 visit: arrive → three reasons → outdoors → indoors (one living chapter) →
