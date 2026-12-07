@@ -142,7 +142,13 @@ export default async function ListingPreviewPage({ params }: Props) {
       ? ([[`${L.energy} · ${L.consumption}`, energy.consumption], [`${L.energy} · ${L.emissions}`, energy.emissions]] as [string, string][])
       : []),
     [L.availability, L.toConfirm],
-    [L.completion, L.toConfirm],
+    [
+      L.completion,
+      d.delivery?.date
+        ? fill(L.completionSupplied, { date: new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(d.delivery.date)) })
+        : L.toConfirm,
+    ],
+    ...(d.delivery?.keyReady ? ([[L.availability, L.keyReadySome]] as [string, string][]) : []),
     [t.specs.reference, d.source.providerRef],
     [L.source, `RedSP · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
   ];
@@ -211,7 +217,7 @@ export default async function ListingPreviewPage({ params }: Props) {
     rooms,
     // No illustrative setting for real listings; the area map shows checked places only.
     setting: undefined,
-    area: townArea ? buildAreaSection(townArea.area, townArea.approved, dict, locale, d.coordinates) : undefined,
+    area: townArea ? buildAreaSection(townArea.area, townArea.approved, dict, locale, d.coordinates, { precision: d.locationPrecision === "exact" ? "exact" : "development" }) : undefined,
     facts: {
       overview: s.overview,
       description,

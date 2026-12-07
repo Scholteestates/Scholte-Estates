@@ -45,9 +45,11 @@ export function buildAreaSection(
   dict: Dictionary,
   locale: "en" | "es",
   home?: { lat: number; lng: number },
-  opts: { examplePin?: boolean } = {},
+  opts: { examplePin?: boolean; precision?: "exact" | "development" } = {},
 ): AreaSection {
   const t = dict.properties.areaMap;
+  // RedSP gives one map point per development, not per home: say so on the pin, heading and distances.
+  const dev = opts.precision === "development";
   const nf = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 1 });
   const dist = (m: number) => (m < 1000 ? `${Math.round(m / 10) * 10} m` : `${nf.format(m / 1000)} km`);
   const checked = area.places.map((p) => p.verifiedAt).sort().at(-1) ?? "";
@@ -73,14 +75,14 @@ export function buildAreaSection(
 
   return {
     label: t.label,
-    heading: home ? t.headingListing : fill(t.headingTown, { town: area.name }),
-    lead: home ? t.leadListing : fill(t.leadTown, { town: area.name }),
+    heading: home ? (dev ? t.headingDevelopment : t.headingListing) : fill(t.headingTown, { town: area.name }),
+    lead: home ? (dev ? t.leadDevelopment : t.leadListing) : fill(t.leadTown, { town: area.name }),
     notice: approved ? undefined : t.awaiting,
-    method: fill(home ? t.method : t.methodTown, { date }),
+    method: fill(home ? (dev ? t.methodDevelopment : t.method) : t.methodTown, { date }),
     centre: { lat: area.centre.lat, lng: area.centre.lng },
     // Demo homes are fictional: an optional, clearly labelled example pin at the town centre.
     home: home ?? (opts.examplePin ? { lat: area.centre.lat, lng: area.centre.lng } : undefined),
-    pinLabel: !home && opts.examplePin ? t.exampleLocation : undefined,
+    pinLabel: home && dev ? t.developmentLocation : !home && opts.examplePin ? t.exampleLocation : undefined,
     google: googleView(home ?? area.centre, home ? undefined : area.name, locale),
     places,
     lang: locale,

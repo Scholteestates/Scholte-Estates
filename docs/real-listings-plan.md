@@ -36,10 +36,42 @@ Costa account are issued. A private import of the real RedSP feed runs locally;
 | Useful area, terrace, distances | Parsed from feature strings | Dedicated fields |
 | Development | No | `development_ref` |
 
-**Decision needed:** switch the custom feed to **REDSP v4** in the RedSP platform
-(XML Export). Until then every listing is blocked from publication, because its
-restrictions are unknown. The importer already reads v4 (written from the spec;
-verify field by field on the first v4 file).
+**Done (7 Dec 2026):** the import now reads the **REDSP v4 General Zone 1** feed
+(link in `.env.local` as `REDSP_FEED_URL`; the earlier custom feed is kept there as
+`REDSP_CUSTOM_FEED_URL` for comparison only).
+
+### What the real v4 feeds contain (checked 7 Dec 2026)
+
+- **General Zone 1:** 1,047 listings, **all N references, no SP**. It is exactly the
+  N part of the custom v4 feed (1,271 = 1,047 N + 224 SP), with identical price,
+  bedrooms, bathrooms, development, delivery date, coordinates and restrictions.
+  The 224 SP references are now "withdrawn" in our catalogue (not marked sold).
+- **Restrictions block present on every listing.** The six flags v4 provides:
+  `mandatory_contract`, `website`, `national_portals`, `international_portals`,
+  `social_networks`, `only_intl_clients` (0 = no restriction, 1 = restricted).
+  In General Zone 1: `website` 0 on all; `mandatory_contract` 1 on 23;
+  `national_portals` 1 on 25; the other three 0. (In the custom feed the SP
+  listings carried most restrictions: 188 of 224 had at least one.)
+  The 23 contract listings stay blocked until a developer contract is recorded.
+- **Still unknown (not in v4):** commission and collaboration terms per developer;
+  photo and render rights beyond the contract; whether "website" covers only our own
+  site or also landing pages and ads; which exact unit is available; whether prices
+  include VAT; how quickly a sold unit disappears from the feed; whether a `0` means
+  "no restriction" or "not filled in" (spec says "no restriction").
+- **Coordinates mark the development, not the home.** All 308 developments with more
+  than one listing share a single point; addresses are often a street corner with
+  "sn" (no number). Our maps label the pin "Development (approx.)" and measure
+  distances from that point. An exact pin needs the plot/unit from the developer.
+- **Delivery data:** a `delivery_date` is filled for every listing, including past
+  dates (back to 2010) for key-ready homes, so it is shown only as "supplier's
+  estimate, to be confirmed". `months_to_deliver` is 0 for 1,101 listings (= not
+  given). `key_ready` means some units of that type are ready, "maybe not the price
+  advertised" (spec).
+- **`price_to` is 0 on every listing:** treated as not supplied. `price` stays a
+  "from" price.
+- **Floor plans:** a plan may show a specific unit number, but the feed never says
+  which unit is available. Plans are labelled "Example plan" and are not described
+  as the available unit until the developer confirms it.
 
 ### Daily import and safety
 
@@ -61,6 +93,35 @@ link, validates it and only then reconciles:
   contract still missing, energy rating present, approved, no open review flags.
 
 Tested with failed, empty, invalid, too-small and partly-dropped feeds.
+
+### Unattended daily updates (proposal, not built yet)
+
+Requirement: the daily update must run when the Mac is off, and a failure must be
+notified. Today `sync.mts` runs only on the Mac.
+
+Proposed: **Netlify** (already paid, already hosting the site), no new provider:
+
+1. A **scheduled function** runs daily (e.g. 05:00 Spain). It has a 30-second limit,
+   so it only starts a **background function** (15-minute limit, 1 GB memory;
+   available on credit-based plans) with a shared secret.
+2. The background function downloads the feed with `REDSP_FEED_URL` from Netlify
+   environment variables (secret, functions scope only), runs the same validation and
+   reconciliation code as `sync.mts`, and keeps the catalogue, approvals and run log in
+   a private **Netlify Blobs** store (readable only through our own site, never served).
+3. **Alerts:** an email to christian@scholteestates.com when a download fails, a feed is
+   rejected, a large withdrawal needs approval, or an approved listing changed. A
+   watchdog check also alerts if there has been no successful run for 30 hours (catches
+   a schedule that silently stopped). Email is sent through the existing Google
+   Workspace account (SMTP with an app password stored as a Netlify secret), so no new
+   provider; this needs the user to create the app password.
+4. The site is rebuilt (build hook) only when a **published** listing changes or is
+   withdrawn, to save production-deploy credits.
+
+Cost estimate: compute is billed per GB-hour (10 credits each); one ~1–2 minute run a
+day at 1 GB is roughly 10 credits a month, plus a production deploy only when
+published listings change. Scheduled functions run only on the production deploy, so
+the function is tested on a deploy preview by calling it by hand, and starts its
+schedule only after a merge to `main` (with `realListings.publish` still off).
 
 ### MLS Costa
 

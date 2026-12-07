@@ -134,10 +134,17 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
     completionDate: "completion / delivery date",
     availability: "availability of this unit",
     unitAvailability: "which exact unit is offered and whether it is still available (the feed lists a type of home in a development)",
-    publicationRestrictions: "the developer's publication restrictions (website, portals, social media, contract) — not in Kyero v3; switch to REDSP v4",
+    publicationRestrictions: "the developer's publication restrictions (website, portals, social media, contract): not in Kyero v3",
     developmentName: "development name",
     floorLevel: "floor level (ground floor or top floor)",
   };
+  if (s.locationPrecision !== "exact")
+    gaps.push({ area: "facts", message: s.locationPrecision === "development"
+      ? `Map point is the development's, not the home's (RedSP gives one point per development${s.developmentRef ? `, ${s.developmentRef}` : ""}). Pin labelled "Development (approx.)"; distances are from that point. Ask the developer for the home's plot/unit location if an exact pin is wanted.`
+      : "Unknown what the map point identifies (home, development or area): pin treated as approximate." });
+  if (s.address?.street) gaps.push({ area: "facts", message: `Supplied address: ${s.address.street}${s.address.number ? ` ${s.address.number}` : " (no street number)"}${s.address.postalCode ? `, ${s.address.postalCode}` : ""}. Internal only; not shown on the page.` });
+  if (s.feedFormat === "redsp-v4" && !s.priceToEur) gaps.push({ area: "facts", message: "No 'price to' supplied (0 in the feed): unknown whether other homes of this type cost more." });
+  if (s.delivery?.date) gaps.push({ area: "facts", message: `Delivery date supplied: ${s.delivery.date}${s.delivery.keyReady ? " (some units key-ready)" : ""}${s.delivery.offPlan ? " (off-plan purchase possible)" : ""}${s.delivery.showHouse ? " (show house to view)" : ""}. Shown as the supplier's estimate; RedSP fills a date for every listing, including past dates for key-ready homes, so confirm with the developer.` });
   for (const k of s.notSupplied) gaps.push({ area: "facts", message: `Not in the feed: ${nice[k] ?? k}.` });
   if (!s.energy) gaps.push({ area: "facts", message: "No energy rating supplied (required in advertising, RD 390/2021). Do not publish without it." });
   if (!s.plotM2 && s.type !== "apartment") gaps.push({ area: "facts", message: "Plot size not supplied (feed value 0)." });

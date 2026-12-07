@@ -59,6 +59,14 @@ export interface SuppliedListing {
   province: string;
   locationDetail?: string;
   coordinates?: { lat: number; lng: number };
+  /**
+   * What the coordinates identify. RedSP gives one point per development
+   * (every listing of a development shares it), so "development"; "unknown"
+   * when the feed format says nothing. Only "exact" may be shown as the home.
+   */
+  locationPrecision?: "exact" | "development" | "unknown";
+  /** Supplied street address (RedSP v4). "sn" = sin número (no street number). */
+  address?: { street?: string; number?: string; postalCode?: string };
   priceEur: number;
   bedrooms: number;
   bathrooms: number;

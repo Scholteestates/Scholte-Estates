@@ -35,6 +35,8 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
             <dl className="mt-2 space-y-1 text-muted">
               <div><dt className="inline font-medium text-ink">Feed: </dt><dd className="inline">{s.source.feedName}</dd></div>
               <div><dt className="inline font-medium text-ink">Reference: </dt><dd className="inline">{s.source.providerRef} · {s.marketing === "special" ? "SP (Special, developer restrictions)" : "N (general marketing)"}</dd></div>
+              {s.developmentRef && <div><dt className="inline font-medium text-ink">Development: </dt><dd className="inline">{s.developmentRef}</dd></div>}
+              <div><dt className="inline font-medium text-ink">Map point: </dt><dd className="inline">{s.locationPrecision === "exact" ? "the home" : s.locationPrecision === "development" ? "the development (one point per development), not the home" : "unknown precision"}</dd></div>
               <div><dt className="inline font-medium text-ink">Supplier update: </dt><dd className="inline">{s.source.updatedAt}</dd></div>
               <div><dt className="inline font-medium text-ink">Read: </dt><dd className="inline">{s.source.feedReadAt.slice(0, 16).replace("T", " ")} UTC</dd></div>
               <div><dt className="inline font-medium text-ink">Status: </dt><dd className="inline">{c ? `${c.status} (first seen ${c.firstSeen.slice(0, 10)}, last seen ${c.lastSeen.slice(0, 10)})` : "not in the catalogue"}</dd></div>

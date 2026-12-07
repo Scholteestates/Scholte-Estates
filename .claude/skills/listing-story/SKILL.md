@@ -82,3 +82,9 @@ from preview to the public data source, keep labels, and release with the
   never linked it. Plans are examples unless the feed says otherwise.
 - 2026-11-26 — Photo classifications must stay visibly provisional until the
   user reviews them (show home vs render is easy to get wrong).
+- 2026-12-07 — REDSP v4 coordinates are per development, not per home (all
+  multi-listing developments share one point): label the pin "Development
+  (approx.)", never "This home", unless the developer gives the plot.
+- 2026-12-07 — v4 fills `delivery_date` for every listing (even past dates for
+  key-ready homes) and `price_to` is always 0: show the date only as the
+  supplier's estimate and treat 0 as not supplied.

@@ -213,8 +213,13 @@ issued. The feed link is a credential: only in git-ignored `.env.local`
 `node scripts/listings/sync.mts run|status|select|approve|revoke|confirm-sold`
 (data in `.private/listings/redsp/`). Invalid or failed feeds change nothing;
 missing references become "withdrawn", never "sold" without a person.
-Publication needs `realListings.publish` (off), REDSP v4 restrictions (the feed is
-still Kyero v3), manual approval and no open review flags. See
+The sync reads the **REDSP v4 General Zone 1** feed (N references only, no SP;
+switched 2026-12-07). Publication needs `realListings.publish` (off), v4
+restrictions allowing our website, manual approval and no open review flags.
+v4 coordinates mark the **development**, not the home: pin "Development (approx.)".
+Floor plans never identify the available unit until the developer confirms it.
+Unattended daily runs (Netlify scheduled + background function, alerts) are
+proposed in `docs/real-listings-plan.md` §0, not built. See
 `docs/real-listings-plan.md` §0. MLS feed URL/instructions not yet received.
 
 **Private listing previews (Phase 1, 2026-11-26):** provider data, downloaded

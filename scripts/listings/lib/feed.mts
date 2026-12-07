@@ -228,6 +228,7 @@ export function normaliseKyero(p: XNode, feedName: string, readAt: string): Supp
     province: txt(p, "province"),
     locationDetail: txt(p, "location_detail") || undefined,
     coordinates: Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : undefined,
+    locationPrecision: "unknown",
     priceEur: Number(txt(p, "price")),
     bedrooms: Number(txt(p, "beds")),
     bathrooms: Number(txt(p, "baths")),
@@ -327,6 +328,14 @@ export function normaliseRedspV4(p: XNode, feedName: string, readAt: string): Su
     province: txt(addr, "province"),
     locationDetail: [txt(p, "location_detail_1"), txt(p, "location_detail_2")].filter(Boolean).join(", ") || undefined,
     coordinates: Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : undefined,
+    // Checked on the live v4 feed (7 Dec 2026): all 308 developments with more than one
+    // listing share a single point, so the point marks the development, not the home.
+    locationPrecision: "development",
+    address: {
+      street: txt(addr, "address_detail") || undefined,
+      number: /^s\/?n$/i.test(txt(addr, "address_number")) ? undefined : txt(addr, "address_number") || undefined,
+      postalCode: txt(addr, "postal_code") || undefined,
+    },
     priceEur: Number(txt(p, "price")),
     priceToEur: num(p, "price_to"),
     bedrooms: Number(txt(p, "beds")),
