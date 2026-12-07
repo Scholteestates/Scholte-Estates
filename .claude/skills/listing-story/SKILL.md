@@ -93,3 +93,8 @@ from preview to the public data source, keep labels, and release with the
   completed villas get `builderHome` ("Completed example"), the price gets an
   overlay `priceNote`, and listings of one development share text by design
   (not duplicates; only an identical photo counts).
+- 2026-12-07 — User found the chapter template too static: real listings now get
+  an immersive story (`hero` + `scenes` in the overlay; see
+  docs/website-direction.md §6). Pick the strongest real photograph for the
+  opening, vary scene kinds and tones, keep each passage short and grounded in
+  the plan, photos or supplied facts, and say "on the plan" / "in the show home".

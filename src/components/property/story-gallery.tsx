@@ -30,7 +30,8 @@ const fill = (tpl: string, v: Record<string, string | number>) =>
  * The viewer uses the native <dialog> (focus containment, Escape to close)
  * and supports arrow keys and swipe.
  */
-export function StoryGallery({ items, labels }: { items: GalleryItem[]; labels: Labels }) {
+/** `dense`: smaller thumbnails for long galleries (the immersive story). */
+export function StoryGallery({ items, labels, dense = false }: { items: GalleryItem[]; labels: Labels; dense?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const touchX = useRef<number | null>(null);
@@ -57,7 +58,7 @@ export function StoryGallery({ items, labels }: { items: GalleryItem[]; labels: 
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+      <ul className={dense ? "grid grid-cols-3 gap-2 md:grid-cols-4 md:gap-3 lg:grid-cols-6" : "grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3"}>
         {items.map((it, i) => (
           <li key={it.src}>
             <a
@@ -79,12 +80,12 @@ export function StoryGallery({ items, labels }: { items: GalleryItem[]; labels: 
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
                 {(it.illustrative || it.badge) && (
-                  <span className="absolute top-2.5 left-2.5 rounded-full bg-forest-900/80 px-2.5 py-1 text-[0.6rem] font-semibold tracking-[0.14em] text-ivory-50 uppercase">
+                  <span className={`absolute rounded-full bg-forest-900/80 font-semibold text-ivory-50 uppercase ${dense ? "top-1.5 left-1.5 px-1.5 py-0.5 text-[0.5rem] tracking-[0.1em]" : "top-2.5 left-2.5 px-2.5 py-1 text-[0.6rem] tracking-[0.14em]"}`}>
                     {it.illustrative ? labels.illustrative : it.badge}
                   </span>
                 )}
               </span>
-              <span className="mt-2.5 flex items-baseline gap-2 text-sm">
+              <span className={`flex items-baseline gap-2 ${dense ? "mt-1.5 text-[0.7rem]" : "mt-2.5 text-sm"}`}>
                 <span className="font-serif text-gold-600 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-forest-900 group-hover:underline group-hover:decoration-gold-400 group-hover:underline-offset-4">
                   {it.label}

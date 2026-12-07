@@ -330,3 +330,20 @@
 /* Cookie banner: rises in once. */
 .consent-in { animation: area-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both; }
 @media (prefers-reduced-motion: reduce) { .consent-in { animation: none; } }
+
+/* Immersive story (src/components/property/immersive-story.tsx): wide images
+ * drift slightly as they pass through the viewport. CSS scroll-driven, so no
+ * script runs on scroll; browsers without support simply show a still image. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes story-drift {
+      from { transform: translate3d(0, -5%, 0); }
+      to { transform: translate3d(0, 5%, 0); }
+    }
+    .story-drift {
+      inset: -7% 0 !important;
+      animation: story-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}

@@ -26,10 +26,15 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
     .filter((g) => g.items.length);
 
   return (
-    <section aria-label="Private review" className="border-b border-gold-400/40 bg-ivory-100">
-      <div className="container-page py-8 text-sm">
-        <p className="eyebrow">Private review · not public</p>
-        <div className="mt-4 grid gap-6 lg:grid-cols-3">
+    <details aria-label="Private review" className="group border-b border-gold-400/40 bg-ivory-100">
+      <summary className="container-page flex cursor-pointer list-none items-center gap-3 py-2.5 text-xs text-muted">
+        <span className="font-semibold tracking-[0.18em] text-gold-600 uppercase">Private review · not public</span>
+        <span>Publication {e?.publishable ? "allowed" : "blocked"} · {listing.gaps.length} notes</span>
+        <span className="ml-auto font-semibold text-forest-900 group-open:hidden">Open review panel +</span>
+        <span className="ml-auto hidden font-semibold text-forest-900 group-open:inline">Close −</span>
+      </summary>
+      <div className="container-page pb-8 text-sm">
+        <div className="mt-2 grid gap-6 lg:grid-cols-3">
           <div>
             <h2 className="font-sans text-xs font-semibold tracking-[0.16em] text-forest-900 uppercase">Source</h2>
             <dl className="mt-2 space-y-1 text-muted">
@@ -87,6 +92,6 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
           </div>
         </div>
       </div>
-    </section>
+    </details>
   );
 }

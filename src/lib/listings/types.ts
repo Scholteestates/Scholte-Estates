@@ -225,8 +225,39 @@ export interface ListingOverlay {
   withheldDistances?: { key: string; reason: string }[];
   /** Replaces the generic "from price" note when it does not fit (e.g. a self-build package). */
   priceNote?: Text;
+  /**
+   * Immersive story (2026-12-07 direction): a full-height opening image with a
+   * short headline, then a composed sequence of scenes. When present, the
+   * preview renders ImmersiveStory instead of the chapter template.
+   */
+  hero?: { image: number; headline: Text; lead: Text };
+  scenes?: OverlayScene[];
   notes?: string[];
 }
+
+/** Background of a scene: our ivory, the darker forest green or the logo beige. */
+export type SceneTone = "ivory" | "forest" | "beige";
+
+type SceneBase = { id?: string; tone: SceneTone; /** Chapter name in the sticky index. */ label?: Text };
+
+/** One composed block of the immersive story. Images are photo ids from the classification. */
+export type OverlayScene =
+  /** A short statement in large type, no image. */
+  | (SceneBase & { kind: "statement"; text: Text; note?: Text })
+  /** One full-width image with an optional short passage beside or over it. */
+  | (SceneBase & { kind: "wide"; image: number; heading?: Text; body?: Text; textSide?: "left" | "right" })
+  /** Two images of different sizes with a short passage. */
+  | (SceneBase & { kind: "pair"; images: [number, number]; heading?: Text; body?: Text })
+  /** A row of close details, each with its own short line. */
+  | (SceneBase & { kind: "details"; heading?: Text; body?: Text; items: { image: number; text: Text }[] })
+  /** Sticky image sequence: the image changes as short passages scroll past. */
+  | (SceneBase & { kind: "sequence"; heading?: Text; steps: { image: number; heading: Text; body: Text }[] })
+  /** One large figure (e.g. a terrace area) with a short passage and an optional image. */
+  | (SceneBase & { kind: "figure"; value: string; unit: Text; heading: Text; body: Text; image?: number })
+  /** A floor plan with its measurements (example plans stay labelled). */
+  | (SceneBase & { kind: "plan"; image: number; heading: Text; body: Text; rows: { label: Text; value: string }[] })
+  /** Where the verified area map goes. */
+  | (SceneBase & { kind: "area" });
 
 export interface Gap {
   area: "photos" | "chapters" | "facts" | "text" | "area" | "licence" | "consistency";

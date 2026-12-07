@@ -10,6 +10,7 @@ import type { GalleryItem } from "@/components/property/story-gallery";
 import { areaForPlace } from "@/lib/areas";
 import { buildAreaSection } from "@/lib/areas/view";
 import { ReviewPanel } from "@/components/property/review-panel";
+import { ImmersiveStory, type ImmersivePicture, type ImmersiveScene, type ImmersiveView } from "@/components/property/immersive-story";
 
 /**
  * PRIVATE PREVIEW of a real-listing story built from a provider feed.
@@ -248,6 +249,74 @@ export default async function ListingPreviewPage({ params }: Props) {
     },
     labels: { index: s.index, arrival: s.arrival, facts: s.facts, scroll: s.scroll },
   };
+
+  if (o.hero && o.scenes) {
+    const ip = (id: number): ImmersivePicture => {
+      const file = fileFor(id);
+      const c = photos.get(id);
+      if (!file || !c) throw new Error(`Image ${id} of ${d.source.providerRef} is missing or not classified`);
+      return { src: previewMediaUrl(l.dataset, file), alt: c.alt[locale], badge: labelFor(c).badge, caption: c.caption[locale], unoptimized: true };
+    };
+    const tx = (x?: { en: string; es: string }) => x?.[locale];
+    const scenes: ImmersiveScene[] = o.scenes.map((sc): ImmersiveScene => {
+      const base = { id: sc.id, tone: sc.tone, label: tx(sc.label) };
+      switch (sc.kind) {
+        case "statement": return { ...base, kind: "statement", text: sc.text[locale], note: tx(sc.note) };
+        case "wide": return { ...base, kind: "wide", image: ip(sc.image), heading: tx(sc.heading), body: tx(sc.body), textSide: sc.textSide };
+        case "pair": return { ...base, kind: "pair", images: [ip(sc.images[0]), ip(sc.images[1])], heading: tx(sc.heading), body: tx(sc.body) };
+        case "details": return { ...base, kind: "details", heading: tx(sc.heading), body: tx(sc.body), items: sc.items.map((it) => ({ image: ip(it.image), text: it.text[locale] })) };
+        case "sequence": return { ...base, kind: "sequence", heading: tx(sc.heading), steps: sc.steps.map((st) => ({ image: ip(st.image), heading: st.heading[locale], body: st.body[locale] })) };
+        case "figure": return { ...base, kind: "figure", value: sc.value, unit: sc.unit[locale], heading: sc.heading[locale], body: sc.body[locale], image: sc.image ? ip(sc.image) : undefined };
+        case "plan": return { ...base, kind: "plan", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], rows: sc.rows.map((r) => [r.label[locale], r.value] as [string, string]) };
+        case "area": return { ...base, kind: "area" };
+      }
+    });
+    const iv: ImmersiveView = {
+      backHref: view.backHref,
+      backLabel: view.backLabel,
+      name,
+      eyebrow: view.eyebrow,
+      place: d.locationDetail ? `${d.locationDetail.split(",")[0]}, ${d.town}` : view.place,
+      hero: { image: ip(o.hero.image), headline: o.hero.headline[locale], lead: o.hero.lead[locale] },
+      price: view.price,
+      priceLabel: L.priceLabel,
+      priceNotes: view.priceNotes,
+      keyFacts,
+      energy: energy ? `${L.energy}: ${L.consumption} ${energy.consumption} · ${L.emissions} ${energy.emissions}` : undefined,
+      legend: {
+        title: L.legendTitle,
+        items: [
+          [L.showHomeBadge, L.legendShowHome],
+          [L.renderBadge, L.legendRender],
+          [L.floorPlanExampleBadge, L.legendPlan],
+        ],
+        provisional: unreviewed ? L.labelsProvisional : undefined,
+      },
+      scenes,
+      area: view.area,
+      facts: {
+        title: view.labels.facts,
+        heading: L.factsHeading,
+        specs,
+        features: view.facts.features,
+        featuresTitle: view.facts.featuresTitle,
+        featuresNote: view.facts.featuresNote,
+        extra: view.facts.extra,
+        descriptionTitle: L.descriptionTitle,
+        descriptionSource: L.descriptionSource,
+        description,
+      },
+      contact: { ...view.contact, notice: L.previewNotice },
+      gallery: { title: view.gallery.title, lead: view.gallery.lead, items: gallery, labels: view.gallery.labels },
+      labels: { ...view.labels, contactShort: L.contactShort },
+    };
+    return (
+      <>
+        <ReviewPanel listing={l} />
+        <ImmersiveStory v={iv} />
+      </>
+    );
+  }
 
   return (
     <>

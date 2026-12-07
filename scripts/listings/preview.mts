@@ -103,7 +103,7 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
   const others = o.classification.photos.filter((c) => c.otherUnit && c.origin !== "render" && !c.builderHome).map((c) => c.id);
   if (others.length) gaps.push({ area: "photos", message: `Images ${others.join(", ")} appear to show other units or the wider development, not necessarily this home; labelled as such.` });
 
-  for (const kind of ["living", "kitchen", "bedroom", "bathroom", "outdoor"] as const) {
+  for (const kind of o.scenes ? [] : (["living", "kitchen", "bedroom", "bathroom", "outdoor"] as const)) {
     const chapter = o.chapters.find((c) => c.kind === kind);
     if (!chapter) {
       const candidates = o.classification.photos.filter((c) => ROOM_TO_CHAPTER[kind].includes(c.room));
