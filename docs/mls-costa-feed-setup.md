@@ -56,6 +56,10 @@ well as in our review.
 | Status | Active | |
 | Update | Daily | MLS asks for it; matches our sync |
 
+**First set-up (user decision, 7 Dec 2026):** no maximum price and no town
+filter, so a specific €3.2 million resale the user wants to test is not
+excluded. Narrow the filters later if the pool is too large.
+
 Aim for a pool of a few hundred homes. If the count on the right is much larger,
 narrow the towns or the price band first. Altea and Finestrat (Costa Blanca
 North, also mapped) can be added later.
@@ -73,7 +77,7 @@ North, also mapped) can be added later.
 7. Make sure the feed updates **daily**.
 8. Copy the **Live Export URL**. Treat it like a password: send it to Claude in
    this chat (as with RedSP) and it goes only into the git-ignored `.env.local`
-   as `MLS_FEED_URL`, never into Git, logs or chat replies. Do not send it to
+   as `MLSCOSTA_FEED_URL`, never into Git, logs or chat replies. Do not send it to
    anyone else.
 9. Do not create a second export (it costs extra).
 

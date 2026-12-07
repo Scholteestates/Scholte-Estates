@@ -221,7 +221,7 @@ Floor plans never identify the available unit until the developer confirms it.
 Unattended daily runs (Netlify scheduled + background function, alerts) are
 proposed in `docs/real-listings-plan.md` §0, not built. See
 `docs/real-listings-plan.md` §0. MLS instructions received; setup guide in `docs/mls-costa-feed-setup.md`
-(Criteria Export recommended); MLS feed URL not yet received (`MLS_FEED_URL`).
+(Criteria Export recommended); MLS feed URL not yet received (`MLSCOSTA_FEED_URL`).
 
 **Private listing previews (Phase 1, 2026-11-26):** provider data, downloaded
 photos and our overlays live only in the git-ignored `/.private/listings/`
