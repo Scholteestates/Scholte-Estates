@@ -253,3 +253,17 @@ Implemented for real listings as `src/components/property/immersive-story.tsx`
 details, sequence, figure, plan, area. Wide images drift with CSS scroll-driven
 animation only where supported. Demo homes still use `property-story.tsx` until
 the new direction is approved. First example: RedSP N8544 (Lo Marabú).
+
+**Refinement after the owner's review (7 Dec 2026).** The page now follows a
+visit: arrive → three reasons → outdoors → indoors (one living chapter) →
+bedrooms and bathrooms → roof → plan → location → facts. The opening photo has
+manual Previous/Next with a true image count and opens one shared full-screen
+viewer (`gallery-viewer.tsx`: thumbnails, filters by kind, zoom for plans,
+keyboard, swipe, focus and scroll restored); price, key facts, completion and
+"View floor plan" sit directly under the photo on every screen size. New scene
+kinds: `intro` (statement + reasons) and `spread` (wide image, passage, two
+supporting images); figures can show a cropped detail of a plan. Facts are
+grouped (property / outdoor space / availability and costs) with a "still to
+confirm" list; enquiry buttons add the reference and page link automatically.
+Sticky index is short (Overview, Outdoors, Living, Bedrooms, Plan, Location,
+Facts) with a persistent "Photos" action.

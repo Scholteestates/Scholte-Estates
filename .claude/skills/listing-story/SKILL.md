@@ -98,3 +98,13 @@ from preview to the public data source, keep labels, and release with the
   docs/website-direction.md §6). Pick the strongest real photograph for the
   opening, vary scene kinds and tones, keep each passage short and grounded in
   the plan, photos or supplied facts, and say "on the plan" / "in the show home".
+- 2026-12-07 — Owner's visual review of N8544: photos must be reachable from the
+  opening (manual Previous/Next with a true count, "View all photos", "View
+  floor plan", one shared viewer opened at the clicked image); explain a room
+  with one wide orientation image + one passage + two supporting images, never
+  furniture-led steps ("the sofa by the glass"); no "one level" when stairs lead
+  to a roof terrace; no material claims from photos ("solid timber", "stone" →
+  "timber-look", "stone-look"); aerials are "Area context", not "View"; never
+  add up plan areas to match a feed figure — show both and flag it; don't say
+  "private street" or "gated" without a source; put completion next to the
+  price; list unknowns as questions for the developer.

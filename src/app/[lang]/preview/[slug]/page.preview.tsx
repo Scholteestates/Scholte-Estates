@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { mailto, site } from "@/config/site";
+import { mailto, site, tel } from "@/config/site";
 import { resolveLocale } from "@/i18n/page-params";
 import { formatPrice } from "@/lib/properties";
 import { getPreviewListing, getPreviewListings, previewMediaUrl, type PreviewListing } from "@/lib/listings/preview-source";
@@ -11,6 +11,7 @@ import { areaForPlace } from "@/lib/areas";
 import { buildAreaSection } from "@/lib/areas/view";
 import { ReviewPanel } from "@/components/property/review-panel";
 import { ImmersiveStory, type ImmersivePicture, type ImmersiveScene, type ImmersiveView } from "@/components/property/immersive-story";
+import type { ViewerItem } from "@/components/property/gallery-viewer";
 
 /**
  * PRIVATE PREVIEW of a real-listing story built from a provider feed.
@@ -251,38 +252,67 @@ export default async function ListingPreviewPage({ params }: Props) {
   };
 
   if (o.hero && o.scenes) {
-    const ip = (id: number): ImmersivePicture => {
+    const src = (id: number) => {
       const file = fileFor(id);
+      if (!file || !photos.get(id)) throw new Error(`Image ${id} of ${d.source.providerRef} is missing or not classified`);
+      return previewMediaUrl(l.dataset, file);
+    };
+    /** Viewer items in the curated order; omitted images never appear. */
+    const order = [...(o.galleryOrder ?? []), ...d.images.map((i) => i.id).filter((id) => !(o.galleryOrder ?? []).includes(id))];
+    const viewerItems: ViewerItem[] = order.flatMap((id) => {
       const c = photos.get(id);
-      if (!file || !c) throw new Error(`Image ${id} of ${d.source.providerRef} is missing or not classified`);
-      return { src: previewMediaUrl(l.dataset, file), alt: c.alt[locale], badge: labelFor(c).badge, caption: c.caption[locale], unoptimized: true };
+      const file = fileFor(id);
+      if (!file || !c || c.omitReason) return [];
+      const { note, badge } = labelFor(c);
+      const group: ViewerItem["group"] = c.origin === "drawing" ? "plan" : c.origin === "render" ? "render" : "photo";
+      return [{ src: previewMediaUrl(l.dataset, file), alt: c.alt[locale], label: L.rooms[c.room], caption: c.caption[locale], note, badge, group, unoptimized: true }];
+    });
+    const position = (s2: string) => viewerItems.findIndex((it) => it.src === s2) + 1;
+    const ip = (id: number, caption?: { en: string; es: string }): ImmersivePicture => {
+      const c = photos.get(id)!;
+      const s2 = src(id);
+      return {
+        src: s2,
+        alt: c.alt[locale],
+        badge: labelFor(c).badge,
+        caption: caption?.[locale] ?? c.caption[locale],
+        unoptimized: true,
+        openLabel: fill(s.open, { n: position(s2), total: viewerItems.length, title: c.alt[locale] }),
+      };
     };
     const tx = (x?: { en: string; es: string }) => x?.[locale];
     const scenes: ImmersiveScene[] = o.scenes.map((sc): ImmersiveScene => {
-      const base = { id: sc.id, tone: sc.tone, label: tx(sc.label) };
+      const base = { id: sc.id, tone: sc.tone, label: tx(sc.label), nav: tx(sc.nav) };
       switch (sc.kind) {
+        case "intro": return { ...base, kind: "intro", heading: sc.heading[locale], body: sc.body[locale], note: tx(sc.note), reasons: sc.reasons.map((r) => ({ title: r.title[locale], text: r.text[locale] })) };
+        case "spread": return { ...base, kind: "spread", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], note: tx(sc.note), supports: sc.supports.map((it) => ({ image: ip(it.image), text: it.text[locale] })), planLink: sc.planLink };
         case "statement": return { ...base, kind: "statement", text: sc.text[locale], note: tx(sc.note) };
         case "wide": return { ...base, kind: "wide", image: ip(sc.image), heading: tx(sc.heading), body: tx(sc.body), textSide: sc.textSide };
         case "pair": return { ...base, kind: "pair", images: [ip(sc.images[0]), ip(sc.images[1])], heading: tx(sc.heading), body: tx(sc.body) };
         case "details": return { ...base, kind: "details", heading: tx(sc.heading), body: tx(sc.body), items: sc.items.map((it) => ({ image: ip(it.image), text: it.text[locale] })) };
         case "sequence": return { ...base, kind: "sequence", heading: tx(sc.heading), steps: sc.steps.map((st) => ({ image: ip(st.image), heading: st.heading[locale], body: st.body[locale] })) };
-        case "figure": return { ...base, kind: "figure", value: sc.value, unit: sc.unit[locale], heading: sc.heading[locale], body: sc.body[locale], image: sc.image ? ip(sc.image) : undefined };
-        case "plan": return { ...base, kind: "plan", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], rows: sc.rows.map((r) => [r.label[locale], r.value] as [string, string]) };
+        case "figure": return { ...base, kind: "figure", value: sc.value, unit: sc.unit[locale], heading: sc.heading[locale], body: sc.body[locale], image: sc.image ? ip(sc.image, sc.imageCaption) : undefined, imageCrop: sc.imageCrop, planLink: sc.planLink };
+        case "plan": return { ...base, kind: "plan", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], rows: sc.rows.map((r) => [r.label[locale], r.value] as [string, string]), note: tx(sc.note) };
         case "area": return { ...base, kind: "area" };
       }
     });
+    const planId = o.classification.photos.find((c) => c.origin === "drawing" && c.room === "floorplan" && !c.omitReason)?.id;
+    const dateFmt = (iso: string) => new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(iso));
+    const pick = (keys: string[]) => specs.filter(([k]) => keys.includes(k));
+    const energyRows = energy ? ([[`${L.energy} · ${L.consumption}`, energy.consumption], [`${L.energy} · ${L.emissions}`, energy.emissions]] as [string, string][]) : [];
+    const subst = (tpl: string) => tpl.replace("{name}", name).replace("{ref}", d.source.providerRef);
     const iv: ImmersiveView = {
       backHref: view.backHref,
       backLabel: view.backLabel,
-      name,
       eyebrow: view.eyebrow,
-      place: d.locationDetail ? `${d.locationDetail.split(",")[0]}, ${d.town}` : view.place,
-      hero: { image: ip(o.hero.image), headline: o.hero.headline[locale], lead: o.hero.lead[locale] },
+      place: [d.locationDetail?.split(",")[0], d.town, `${L.refShort} ${d.source.providerRef}`].filter(Boolean).join(" · "),
+      hero: { start: src(o.hero.image), headline: o.hero.headline[locale] },
+      planSrc: planId ? src(planId) : undefined,
       price: view.price,
       priceLabel: L.priceLabel,
-      priceNotes: view.priceNotes,
+      priceShort: o.priceNote?.[locale] ?? L.priceShort,
       keyFacts,
-      energy: energy ? `${L.energy}: ${L.consumption} ${energy.consumption} · ${L.emissions} ${energy.emissions}` : undefined,
+      completion: d.delivery?.date ? [L.completionShort, fill(L.completionEstimate, { date: dateFmt(d.delivery.date) })] : undefined,
       legend: {
         title: L.legendTitle,
         items: [
@@ -294,21 +324,61 @@ export default async function ListingPreviewPage({ params }: Props) {
       },
       scenes,
       area: view.area,
+      viewer: {
+        items: viewerItems,
+        labels: { open: s.open, close: s.close, prev: s.prev, next: s.next, counter: s.counter, filterAll: L.filterAll, filterPhotos: L.filterPhotos, filterRenders: L.filterRenders, filterPlans: L.filterPlans, zoomIn: L.zoomIn, zoomOut: L.zoomOut, thumbnails: L.thumbnails },
+      },
       facts: {
         title: view.labels.facts,
         heading: L.factsHeading,
-        specs,
+        groups: [
+          { title: L.groupProperty, items: [...pick([t.specs.type, t.specs.condition, t.specs.location, t.specs.beds, t.specs.baths, t.specs.built, L.useful, t.specs.plot, L.parking]), ...energyRows] },
+          { title: L.groupOutdoor, items: pick([t.specs.pool, t.specs.terrace]) },
+          {
+            title: L.groupAvailability,
+            items: [
+              [t.specs.price, `${view.price} · ${L.priceSupplied}`],
+              ...pick([L.availability, L.completion]),
+              [t.specs.reference, d.source.providerRef],
+              [L.source, `RedSP · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
+            ],
+          },
+        ],
+        questions: o.openQuestions?.length ? { title: L.openQuestionsTitle, items: o.openQuestions.map((q) => q[locale]) } : undefined,
         features: view.facts.features,
-        featuresTitle: view.facts.featuresTitle,
+        featuresTitle: L.specTitle,
         featuresNote: view.facts.featuresNote,
         extra: view.facts.extra,
         descriptionTitle: L.descriptionTitle,
         descriptionSource: L.descriptionSource,
         description,
       },
-      contact: { ...view.contact, notice: L.previewNotice },
-      gallery: { title: view.gallery.title, lead: view.gallery.lead, items: gallery, labels: view.gallery.labels },
-      labels: { ...view.labels, contactShort: L.contactShort },
+      contact: {
+        title: L.enquiryTitle,
+        body: fill(L.enquiryBody, { ref: d.source.providerRef }),
+        note: L.enquiryNote,
+        notice: L.previewNotice,
+        whatsappBase: site.contact.whatsappUrl,
+        email: site.contact.email,
+        phoneHref: tel,
+        subject: `${name} — ${d.source.providerRef}`,
+        labels: { availability: L.checkAvailability, question: L.askQuestion, call: fill(L.callUs, { phone: site.contact.phoneDisplay }) },
+        texts: { availability: subst(L.availabilityText), question: subst(L.questionText) },
+      },
+      gallery: { title: view.gallery.title, lead: unreviewed ? `${fill(L.galleryLead, { n: viewerItems.length })} ${L.labelsProvisional}` : fill(L.galleryLead, { n: viewerItems.length }) },
+      labels: {
+        index: s.index,
+        facts: s.facts,
+        photos: L.photosShort,
+        viewPhotos: L.viewPhotos,
+        viewPlan: L.viewPlan,
+        explore: L.explore,
+        prev: L.prevPhoto,
+        next: L.nextPhoto,
+        count: L.photoCount,
+        priceDetails: L.priceDetails,
+        openPlan: L.openPlan,
+      },
     };
     return (
       <>

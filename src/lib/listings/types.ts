@@ -160,6 +160,8 @@ export type PhotoRoom =
   | "garden"
   | "communal"
   | "view"
+  /** Aerial or wider-area image (not a view from the home). */
+  | "context"
   | "floorplan"
   | "other";
 
@@ -230,18 +232,36 @@ export interface ListingOverlay {
    * short headline, then a composed sequence of scenes. When present, the
    * preview renders ImmersiveStory instead of the chapter template.
    */
-  hero?: { image: number; headline: Text; lead: Text };
+  hero?: { image: number; headline: Text; lead?: Text };
   scenes?: OverlayScene[];
+  /** Curated gallery order (photo ids); images not listed follow in feed order. */
+  galleryOrder?: number[];
+  /** Questions still open for the buyer, shown with the facts (e.g. what the price includes). */
+  openQuestions?: Text[];
   notes?: string[];
 }
 
 /** Background of a scene: our ivory, the darker forest green or the logo beige. */
 export type SceneTone = "ivory" | "forest" | "beige";
 
-type SceneBase = { id?: string; tone: SceneTone; /** Chapter name in the sticky index. */ label?: Text };
+type SceneBase = {
+  id?: string;
+  tone: SceneTone;
+  /** Small eyebrow above the heading. */
+  label?: Text;
+  /** Name in the sticky chapter index; scenes without it are not listed. */
+  nav?: Text;
+};
+
+/** Part of an image, as fractions of its width and height (e.g. one drawing on a plan sheet). */
+export type ImageCrop = { x: number; y: number; w: number; h: number };
 
 /** One composed block of the immersive story. Images are photo ids from the classification. */
 export type OverlayScene =
+  /** Opening statement with a few short reasons to explore. */
+  | (SceneBase & { kind: "intro"; heading: Text; body: Text; note?: Text; reasons: { title: Text; text: Text }[] })
+  /** One room explained: a wide orientation image, a passage, then two supporting images. */
+  | (SceneBase & { kind: "spread"; image: number; heading: Text; body: Text; note?: Text; supports: { image: number; text: Text }[]; planLink?: boolean })
   /** A short statement in large type, no image. */
   | (SceneBase & { kind: "statement"; text: Text; note?: Text })
   /** One full-width image with an optional short passage beside or over it. */
@@ -253,9 +273,9 @@ export type OverlayScene =
   /** Sticky image sequence: the image changes as short passages scroll past. */
   | (SceneBase & { kind: "sequence"; heading?: Text; steps: { image: number; heading: Text; body: Text }[] })
   /** One large figure (e.g. a terrace area) with a short passage and an optional image. */
-  | (SceneBase & { kind: "figure"; value: string; unit: Text; heading: Text; body: Text; image?: number })
+  | (SceneBase & { kind: "figure"; value: string; unit: Text; heading: Text; body: Text; image?: number; imageCrop?: ImageCrop; imageCaption?: Text; planLink?: boolean })
   /** A floor plan with its measurements (example plans stay labelled). */
-  | (SceneBase & { kind: "plan"; image: number; heading: Text; body: Text; rows: { label: Text; value: string }[] })
+  | (SceneBase & { kind: "plan"; image: number; heading: Text; body: Text; rows: { label: Text; value: string }[]; note?: Text })
   /** Where the verified area map goes. */
   | (SceneBase & { kind: "area" });
 
