@@ -97,7 +97,10 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
   if (unclear.length) gaps.push({ area: "photos", message: `Photo or render unclear for images ${unclear.join(", ")}: ask the provider; labelled "may be a computer-generated image" meanwhile.` });
   const examples = o.classification.photos.filter((c) => c.example).map((c) => c.id);
   if (examples.length) gaps.push({ area: "consistency", message: `Drawing(s) ${examples.join(", ")} not linked to this unit by the feed: shown as an example; unit number, floor level and room sizes from it stay provisional until the provider confirms.` });
-  const others = o.classification.photos.filter((c) => c.otherUnit).map((c) => c.id);
+  const builder = o.classification.photos.filter((c) => c.builderHome).map((c) => c.id);
+  if (builder.length) gaps.push({ area: "photos", message: `Images ${builder.join(", ")} are photographs of a villa the builder completed elsewhere, not this home (not built yet); labelled "Completed example". Ask the builder where it is and which model it is.` });
+  for (const c of o.classification.photos.filter((c) => c.omitReason)) gaps.push({ area: "photos", message: `Image ${c.id} left out of the story and gallery: ${c.omitReason}` });
+  const others = o.classification.photos.filter((c) => c.otherUnit && c.origin !== "render" && !c.builderHome).map((c) => c.id);
   if (others.length) gaps.push({ area: "photos", message: `Images ${others.join(", ")} appear to show other units or the wider development, not necessarily this home; labelled as such.` });
 
   for (const kind of ["living", "kitchen", "bedroom", "bathroom", "outdoor"] as const) {

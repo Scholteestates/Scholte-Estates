@@ -44,6 +44,10 @@ export function possibleDuplicates(s: SuppliedListing, others: SuppliedListing[]
   return others
     .filter((o) => o.source.providerRef !== s.source.providerRef || o.source.provider !== s.source.provider)
     .filter((o) => {
+      // Listings of one development (other models or types) share text and the
+      // development's map point by design: only an identical photo counts there.
+      const sibling = o.source.provider === s.source.provider && s.developmentRef && o.developmentRef === s.developmentRef;
+      if (sibling) return o.images.some((i) => urls.has(i.url));
       const sameText = desc.length > 80 && (o.description.en ?? o.description.es ?? []).join(" ").slice(0, 240) === desc;
       const samePhoto = o.images.some((i) => urls.has(i.url));
       const near =

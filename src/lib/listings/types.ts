@@ -172,6 +172,13 @@ export interface PhotoClassification {
   origin: PhotoOrigin;
   /** True when the image shows a show home / another unit of the development. */
   otherUnit?: boolean;
+  /**
+   * True when the image shows a home the builder completed elsewhere (e.g. a
+   * self-build model that is not built yet): never this home.
+   */
+  builderHome?: boolean;
+  /** Set to leave a supplied image out of the story and gallery (tilted, duplicate…); listed in the gap report. */
+  omitReason?: string;
   /** True for a drawing (e.g. floor plan) the feed does not link to this exact unit: shown as an example only. */
   example?: boolean;
   alt: Text;
@@ -216,6 +223,8 @@ export interface ListingOverlay {
   area?: { heading: Text; body: Text; places: VerifiedPlace[] };
   /** Supplied distances we hold back (e.g. contradicted elsewhere in the feed). */
   withheldDistances?: { key: string; reason: string }[];
+  /** Replaces the generic "from price" note when it does not fit (e.g. a self-build package). */
+  priceNote?: Text;
   notes?: string[];
 }
 

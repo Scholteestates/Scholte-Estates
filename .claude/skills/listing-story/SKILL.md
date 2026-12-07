@@ -88,3 +88,8 @@ from preview to the public data source, keep labels, and release with the
 - 2026-12-07 — v4 fills `delivery_date` for every listing (even past dates for
   key-ready homes) and `price_to` is always 0: show the date only as the
   supplier's estimate and treat 0 as not supplied.
+- 2026-12-07 — Some RedSP listings are self-build packages (model + plot chosen
+  by the buyer, price includes an assumed plot): photos of the builder's other
+  completed villas get `builderHome` ("Completed example"), the price gets an
+  overlay `priceNote`, and listings of one development share text by design
+  (not duplicates; only an identical photo counts).

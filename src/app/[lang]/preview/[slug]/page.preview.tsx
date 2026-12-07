@@ -93,7 +93,8 @@ export default async function ListingPreviewPage({ params }: Props) {
     if (c.origin === "render") return { note: L.render, badge: L.renderBadge };
     if (c.origin === "drawing" && c.example) return { note: L.floorPlanExample, badge: L.floorPlanExampleBadge };
     if (c.origin === "drawing") return { note: L.floorPlan, badge: L.floorPlanBadge };
-    if (c.otherUnit) return { note: L.showHome };
+    if (c.builderHome) return { note: L.builderHome, badge: L.builderHomeBadge };
+    if (c.otherUnit) return { note: L.showHome, badge: L.showHomeBadge };
     return { note: L.photo };
   };
   /** Until a person has checked the classification, every label says it is provisional. */
@@ -176,7 +177,7 @@ export default async function ListingPreviewPage({ params }: Props) {
 
   const gallery: GalleryItem[] = d.images.flatMap((img) => {
     const c = photos.get(img.id);
-    if (!img.file || !c) return [];
+    if (!img.file || !c || c.omitReason) return [];
     const { note, badge } = labelFor(c);
     return [
       {
@@ -209,7 +210,7 @@ export default async function ListingPreviewPage({ params }: Props) {
     tagline: o.summary[locale],
     badges: [L.previewBadge],
     price: formatPrice(d.priceEur, locale),
-    priceNotes: [L.priceSupplied, L.priceFrom, L.taxesUnknown],
+    priceNotes: [L.priceSupplied, o.priceNote?.[locale] ?? L.priceFrom, L.taxesUnknown],
     priceFacts: energy ? [[`${L.energy}:`, `${L.consumption} ${energy.consumption} · ${L.emissions} ${energy.emissions}`]] : undefined,
     keyFacts,
     notice: unreviewed ? `${L.previewNotice} ${L.labelsProvisional}` : L.previewNotice,
