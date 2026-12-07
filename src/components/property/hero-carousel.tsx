@@ -22,6 +22,7 @@ export function HeroCarousel({
   backHref,
   backLabel,
   planSrc,
+  layout = "full",
   labels,
 }: {
   start: string;
@@ -31,6 +32,8 @@ export function HeroCarousel({
   backHref: string;
   backLabel: string;
   planSrc?: string;
+  /** "framed": small supplied photos shown near their own size beside the text instead of full-bleed. */
+  layout?: "full" | "framed";
   labels: { prev: string; next: string; count: string; viewPhotos: string; viewPlan: string; explore: string };
 }) {
   const { items, open } = useViewer();
@@ -41,6 +44,80 @@ export function HeroCarousel({
   const plan = it.group === "plan";
 
   const btn = "inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors";
+  const startIndex = items.findIndex((x) => x.src === start);
+  const controls = (
+    <div className="flex items-center gap-2">
+      <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className="grid size-11 place-items-center rounded-full bg-forest-950/65 text-lg text-ivory-50 backdrop-blur-sm hover:bg-forest-950">
+        ←
+      </button>
+      <p className="min-w-[4.5rem] rounded-full bg-forest-950/65 px-3 py-2 text-center text-sm text-ivory-50 tabular-nums backdrop-blur-sm" aria-live="polite">
+        {fill(labels.count, { n: i + 1, total })}
+      </p>
+      <button type="button" onClick={() => go(1)} aria-label={labels.next} className="grid size-11 place-items-center rounded-full bg-forest-950/65 text-lg text-ivory-50 backdrop-blur-sm hover:bg-forest-950">
+        →
+      </button>
+    </div>
+  );
+
+  if (layout === "framed") {
+    return (
+      <div className="bg-forest-950 text-ivory-50">
+        <div className="container-page grid gap-6 pt-3 pb-7 md:pt-5 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-10">
+          <div className="flex justify-end lg:hidden">
+            <Link href={backHref} className="rounded-full bg-ivory-50/10 px-3.5 py-1.5 text-xs text-ivory-50 hover:bg-ivory-50/20">
+              <span aria-hidden="true">←</span> {backLabel}
+            </Link>
+          </div>
+          {/* The photo near its own size (supplied photos are small), never stretched full-width. */}
+          <figure className="lg:order-2 lg:col-span-7">
+            <div className={`relative aspect-[800/515] overflow-hidden ${plan ? "bg-white" : "bg-forest-900"}`}>
+              <Image
+                key={it.src}
+                src={it.src}
+                alt={it.alt}
+                fill
+                preload={it.src === start}
+                unoptimized={it.unoptimized}
+                sizes="(min-width: 1024px) 720px, 100vw"
+                className={`${i === startIndex ? "hero-image" : "swap-in"} ${plan ? "object-contain" : "object-cover"}`}
+              />
+              {it.badge && <span className="absolute top-3 left-3 rounded-full bg-forest-950/80 px-3 py-1 text-[0.62rem] font-semibold tracking-[0.16em] uppercase backdrop-blur-sm">{it.badge}</span>}
+              <div className="absolute right-3 bottom-3">{controls}</div>
+            </div>
+            <figcaption className="mt-2.5 text-xs text-ivory-200/80">{it.caption}</figcaption>
+          </figure>
+          <div className="hero-in lg:order-1 lg:col-span-5">
+            <Link href={backHref} className="mb-8 hidden w-fit rounded-full bg-ivory-50/10 px-3.5 py-1.5 text-xs text-ivory-50 hover:bg-ivory-50/20 lg:inline-block">
+              <span aria-hidden="true">←</span> {backLabel}
+            </Link>
+            <p className="hero-eyebrow text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">{eyebrow}</p>
+            <h1 className="mt-3 text-[2.4rem] leading-[1.02] text-ivory-50 md:text-5xl xl:text-[3.6rem]">
+              <span className="hero-line">
+                <span>{headline}</span>
+              </span>
+            </h1>
+            <p className="hero-lead mt-4 flex items-center gap-2 text-sm text-ivory-100 md:text-base">
+              <PinIcon className="size-4 shrink-0 text-gold-300" />
+              {place}
+            </p>
+            <div className="hero-search mt-6 flex flex-wrap gap-2.5">
+              <button type="button" onClick={(e) => open(it.src, e.currentTarget)} className={`${btn} bg-ivory-50 text-forest-950 hover:bg-white`}>
+                {labels.viewPhotos} <span className="font-normal tabular-nums text-forest-900/70">{total}</span>
+              </button>
+              {planSrc && (
+                <button type="button" onClick={(e) => open(planSrc, e.currentTarget)} className={`${btn} border border-ivory-50/50 text-ivory-50 hover:border-ivory-50`}>
+                  {labels.viewPlan}
+                </button>
+              )}
+              <a href="#overview" className={`${btn} text-ivory-50 underline decoration-gold-400 underline-offset-[6px]`}>
+                {labels.explore} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative h-[60svh] min-h-[24rem] overflow-hidden bg-forest-950 md:h-[calc(100svh-6.75rem-11rem)] md:min-h-[28rem] lg:h-[calc(100svh-7.25rem-9.5rem)]">
@@ -53,7 +130,7 @@ export function HeroCarousel({
           preload={it.src === start}
           unoptimized={it.unoptimized}
           sizes="100vw"
-          className={`${i === items.findIndex((x) => x.src === start) ? "hero-image" : "swap-in"} ${plan ? "object-contain" : "object-cover object-[50%_72%]"}`}
+          className={`${i === startIndex ? "hero-image" : "swap-in"} ${plan ? "object-contain" : "object-cover object-[50%_72%]"}`}
         />
       </div>
       {/* Local gradients: under the text (bottom left) and the top bar only. */}
@@ -100,17 +177,7 @@ export function HeroCarousel({
           </div>
 
           {/* Manual photo controls. */}
-          <div className="flex items-center gap-2 self-start md:self-end">
-            <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className="grid size-11 place-items-center rounded-full bg-forest-950/65 text-lg text-ivory-50 backdrop-blur-sm hover:bg-forest-950">
-              ←
-            </button>
-            <p className="min-w-[4.5rem] rounded-full bg-forest-950/65 px-3 py-2 text-center text-sm text-ivory-50 tabular-nums backdrop-blur-sm" aria-live="polite">
-              {fill(labels.count, { n: i + 1, total })}
-            </p>
-            <button type="button" onClick={() => go(1)} aria-label={labels.next} className="grid size-11 place-items-center rounded-full bg-forest-950/65 text-lg text-ivory-50 backdrop-blur-sm hover:bg-forest-950">
-              →
-            </button>
-          </div>
+          <div className="self-start md:self-end">{controls}</div>
         </div>
       </div>
     </div>

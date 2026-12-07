@@ -81,7 +81,7 @@ const ROOM_TO_CHAPTER: Record<string, string[]> = {
   kitchen: ["kitchen", "living"],
   bedroom: ["bedroom"],
   bathroom: ["bathroom"],
-  outdoor: ["terrace", "garden", "communal", "exterior", "view"],
+  outdoor: ["terrace", "garden", "communal", "pool", "exterior", "view"],
 };
 
 function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
@@ -140,6 +140,8 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
     publicationRestrictions: "the developer's publication restrictions (website, portals, social media, contract): not in Kyero v3",
     developmentName: "development name",
     floorLevel: "floor level (ground floor or top floor)",
+    listingAgency: "the listing agency and its Agents Ref (Kyero V3 carries only the MLS System Ref): record them in the overlay",
+    yearBuilt: "year of construction",
   };
   if (s.locationPrecision !== "exact")
     gaps.push({ area: "facts", message: s.locationPrecision === "development"
@@ -148,7 +150,7 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
   if (s.address?.street) gaps.push({ area: "facts", message: `Supplied address: ${s.address.street}${s.address.number ? ` ${s.address.number}` : " (no street number)"}${s.address.postalCode ? `, ${s.address.postalCode}` : ""}. Internal only; not shown on the page.` });
   if (s.feedFormat === "redsp-v4" && !s.priceToEur) gaps.push({ area: "facts", message: "No 'price to' supplied (0 in the feed): unknown whether other homes of this type cost more." });
   if (s.delivery?.date) gaps.push({ area: "facts", message: `Delivery date supplied: ${s.delivery.date}${s.delivery.keyReady ? " (some units key-ready)" : ""}${s.delivery.offPlan ? " (off-plan purchase possible)" : ""}${s.delivery.showHouse ? " (show house to view)" : ""}. Shown as the supplier's estimate; RedSP fills a date for every listing, including past dates for key-ready homes, so confirm with the developer.` });
-  for (const k of s.notSupplied) gaps.push({ area: "facts", message: `Not in the feed: ${nice[k] ?? k}.` });
+  for (const k of s.notSupplied.filter((k) => !(k === "listingAgency" && o.listingAgency))) gaps.push({ area: "facts", message: `Not in the feed: ${nice[k] ?? k}.` });
   if (!s.energy) gaps.push({ area: "facts", message: "No energy rating supplied (required in advertising, RD 390/2021). Do not publish without it." });
   if (!s.plotM2 && s.type !== "apartment") gaps.push({ area: "facts", message: "Plot size not supplied (feed value 0)." });
 

@@ -55,7 +55,7 @@ export type ImmersiveView = {
   eyebrow: string;
   /** "Lo Marabú · Ciudad Quesada · Ref N8544". */
   place: string;
-  hero: { start: string; headline: string };
+  hero: { start: string; headline: string; layout?: "full" | "framed" };
   planSrc?: string;
   price: string;
   priceLabel: string;
@@ -63,7 +63,7 @@ export type ImmersiveView = {
   keyFacts: [string, string][];
   completion?: [string, string];
   /** What the image badges mean, shown once under the opening. */
-  legend: { title: string; items: [string, string][]; provisional?: string };
+  legend: { title: string; items: [string, string][]; note?: string; provisional?: string };
   scenes: ImmersiveScene[];
   area?: AreaSection;
   viewer: { items: ViewerItem[]; labels: ViewerLabels };
@@ -454,6 +454,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
           backHref={v.backHref}
           backLabel={v.backLabel}
           planSrc={v.planSrc}
+          layout={v.hero.layout}
           labels={{ prev: v.labels.prev, next: v.labels.next, count: v.labels.count, viewPhotos: v.labels.viewPhotos, viewPlan: v.labels.viewPlan, explore: v.labels.explore }}
         />
 
@@ -509,7 +510,8 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
       <div className="border-b border-ivory-200 bg-ivory-50">
         <div className="container-page flex flex-col gap-3 py-4 text-xs md:flex-row md:items-center md:gap-8">
           <p className="font-semibold tracking-[0.16em] text-forest-900 uppercase">{v.legend.title}</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-muted">
+          {v.legend.note && <p className="max-w-3xl leading-relaxed text-muted">{v.legend.note}</p>}
+          <ul className={`flex flex-wrap gap-x-6 gap-y-2 text-muted ${v.legend.items.length ? "" : "hidden"}`}>
             {v.legend.items.map(([b, text]) => (
               <li key={b} className="flex items-center gap-2">
                 <span className="rounded-full bg-forest-950/85 px-2.5 py-0.5 text-[0.6rem] font-semibold tracking-[0.14em] text-ivory-50 uppercase">{b}</span>

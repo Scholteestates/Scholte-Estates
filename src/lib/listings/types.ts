@@ -159,6 +159,8 @@ export type PhotoRoom =
   | "terrace"
   | "garden"
   | "communal"
+  /** A private pool, indoors or out. */
+  | "pool"
   | "view"
   /** Aerial or wider-area image (not a view from the home). */
   | "context"
@@ -232,7 +234,9 @@ export interface ListingOverlay {
    * short headline, then a composed sequence of scenes. When present, the
    * preview renders ImmersiveStory instead of the chapter template.
    */
-  hero?: { image: number; headline: Text; lead?: Text };
+  hero?: { image: number; headline: Text; lead?: Text; /** "framed" for small supplied photos that would look soft full-width. */ layout?: "full" | "framed" };
+  /** Private review only (never shown publicly): the listing agency and its own reference (MLS Costa "Agents Ref"). */
+  listingAgency?: { name: string; agentRef?: string };
   scenes?: OverlayScene[];
   /** Curated gallery order (photo ids); images not listed follow in feed order. */
   galleryOrder?: number[];

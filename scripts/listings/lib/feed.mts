@@ -12,7 +12,7 @@
  * Only Node built-ins. Never logs feed URLs (they are private credentials).
  */
 import { createHash } from "node:crypto";
-import type { ListingRestrictions, SuppliedDistance, SuppliedListing, Text } from "../../../src/lib/listings/types.ts";
+import type { ListingRestrictions, Provider, SuppliedDistance, SuppliedListing, Text } from "../../../src/lib/listings/types.ts";
 
 // ---------------------------------------------------------------- XML
 
@@ -131,7 +131,19 @@ export const FEATURES: Record<string, Text> = {
   "Near Trees": { en: "Near trees", es: "Cerca de zonas arboladas" },
   "Location: Rural, Urbanisation": { en: "Rural setting, residential development", es: "Entorno rural, urbanización" },
   "Location: Coastal, Urbanisation": { en: "Coastal setting, residential development", es: "Entorno costero, urbanización" },
+  // MLS Costa (free-form, matched case-insensitively)
+  "A/C Air Conditioning": { en: "Air conditioning", es: "Aire acondicionado" },
+  Basement: { en: "Basement", es: "Sótano" },
+  Fireplace: { en: "Fireplace", es: "Chimenea" },
+  Golf: { en: "Golf", es: "Golf" },
+  Heating: { en: "Heating", es: "Calefacción" },
+  "Independent kitchen": { en: "Separate kitchen", es: "Cocina independiente" },
+  Parking: { en: "Parking", es: "Aparcamiento" },
+  Storage: { en: "Storage", es: "Trastero" },
 };
+const FEATURES_LOWER: Record<string, Text> = Object.fromEntries(Object.entries(FEATURES).map(([k, v]) => [k.toLowerCase(), v]));
+/** Marketing words, not features: never shown. */
+const IGNORED_FEATURES = new Set(["luxurious", "luxury", "exclusive"]);
 
 const DISTANCE_LABELS: Record<string, Text> = {
   beach: { en: "Beach", es: "Playa" },
@@ -153,6 +165,20 @@ export function paragraphs(raw: string): string[] {
 
 const marketingOf = (ref: string) => (/^SP/i.test(ref) ? "special" : "general") as "general" | "special";
 
+/** What publication of MLS Costa listings rests on: their agency instructions (received 2026-12-07). */
+export const MLSCOSTA_LICENCE = {
+  clause:
+    "MLS Costa instructions for agencies with an XML feed (received 07-12-2026), §1 and §3.2: shared resales may be published on member agencies' websites; the export feed is for import into the agency's own CRM and from there its website; never send it directly to portals and never share it with another agency.",
+  checkedAt: "2026-12-07",
+  conditions: [
+    "Resales only: a new build in the feed must not be published (report it to MLS Costa).",
+    "Never share the feed link and never send these listings directly to property portals.",
+    "No other agency's contact details or branding in descriptions or photos.",
+    "Confirm availability, price and the commission shared with the listing agency (its Agents Ref) before sending a home to a client.",
+    "Our private catalogue as 'own CRM' (§3.2): ask MLS Costa to confirm in writing before publishing.",
+  ],
+};
+
 /** The contract clause on which publication of RedSP listings rests (read 2026-12-07). */
 export const REDSP_LICENCE = {
   clause:
@@ -168,7 +194,7 @@ export const REDSP_LICENCE = {
 
 // ---------------------------------------------------------------- Kyero v3
 
-export function normaliseKyero(p: XNode, feedName: string, readAt: string): SuppliedListing {
+export function normaliseKyero(p: XNode, feedName: string, readAt: string, provider: Provider = "redsp"): SuppliedListing {
   const ref = txt(p, "ref");
   const features: Text[] = [];
   const untranslated: string[] = [];
@@ -189,8 +215,9 @@ export function normaliseKyero(p: XNode, feedName: string, readAt: string): Supp
     else if (/^(Double Bedrooms|Toilet): \d+$/.test(f)) continue; // covered by beds/baths
     else {
       if (f === "Key Ready") keyReady = true;
-      if (FEATURES[f]) features.push(FEATURES[f]);
-      else untranslated.push(f);
+      const known = FEATURES[f] ?? FEATURES_LOWER[f.toLowerCase()];
+      if (known) features.push(known);
+      else if (!IGNORED_FEATURES.has(f.toLowerCase())) untranslated.push(f);
     }
   }
 
@@ -213,13 +240,13 @@ export function normaliseKyero(p: XNode, feedName: string, readAt: string): Supp
 
   return {
     source: {
-      provider: "redsp",
+      provider,
       providerRef: ref,
       providerId: txt(p, "id"),
       updatedAt: txt(p, "date"),
       feedReadAt: readAt,
       feedName,
-      licence: REDSP_LICENCE,
+      licence: provider === "mlscosta" ? MLSCOSTA_LICENCE : REDSP_LICENCE,
     },
     condition: txt(p, "new_build") === "1" ? "new-build" : "resale",
     type: TYPES[typeSupplied.toLowerCase()] ?? "other",
@@ -249,7 +276,12 @@ export function normaliseKyero(p: XNode, feedName: string, readAt: string): Supp
       tags: txt(img, "tags") ? txt(img, "tags").split(/[,\s]+/).filter(Boolean) : [],
     })),
     // Kyero v3 has no fields for these; they must come from the provider or the v4 feed.
-    notSupplied: ["vatIncluded", "completionDate", "unitAvailability", "developmentName", "floorLevel", "publicationRestrictions"],
+    // MLS Costa homes are resales: no development, unit or completion date to miss; what is missing is the
+    // listing agency (only its System Ref is in the feed), the year built and the resale taxes.
+    notSupplied:
+      provider === "mlscosta"
+        ? ["listingAgency", "yearBuilt"]
+        : ["vatIncluded", "completionDate", "unitAvailability", "developmentName", "floorLevel", "publicationRestrictions"],
     feedFormat: "kyero-v3",
     marketing: marketingOf(ref),
     restrictions: null,
@@ -368,8 +400,8 @@ export function normaliseRedspV4(p: XNode, feedName: string, readAt: string): Su
   };
 }
 
-export function normalise(p: XNode, format: SuppliedListing["feedFormat"], feedName: string, readAt: string): SuppliedListing {
-  return format === "redsp-v4" ? normaliseRedspV4(p, feedName, readAt) : normaliseKyero(p, feedName, readAt);
+export function normalise(p: XNode, format: SuppliedListing["feedFormat"], feedName: string, readAt: string, provider: Provider = "redsp"): SuppliedListing {
+  return format === "redsp-v4" ? normaliseRedspV4(p, feedName, readAt) : normaliseKyero(p, feedName, readAt, provider);
 }
 
 // ---------------------------------------------------------------- facts hash

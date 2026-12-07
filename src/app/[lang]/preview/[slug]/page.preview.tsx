@@ -82,6 +82,21 @@ export default async function ListingPreviewPage({ params }: Props) {
   const L = t.listing;
   const s = t.story;
   const { supplied: d, overlay: o } = l;
+  /** MLS Costa homes are resales described by another agency; RedSP homes come from developers. */
+  const mls = d.source.provider === "mlscosta";
+  const P = {
+    photo: mls ? L.photoAgency : L.photo,
+    priceSupplied: mls ? L.priceSuppliedAgency : L.priceSupplied,
+    priceShort: mls ? L.priceShortAgency : L.priceShort,
+    descriptionSource: mls ? L.descriptionSourceAgency : L.descriptionSource,
+    featuresNote: mls ? L.featuresNoteAgency : L.featuresNote,
+    source: mls ? L.sourceMls : "RedSP",
+    descriptionTitle: mls ? L.descriptionTitleAgency : L.descriptionTitle,
+    openQuestionsTitle: mls ? L.openQuestionsTitleAgency : L.openQuestionsTitle,
+    enquiryBody: mls ? L.enquiryBodyAgency : L.enquiryBody,
+    enquiryNote: mls ? L.enquiryNoteAgency : L.enquiryNote,
+    galleryLead: mls ? L.galleryLeadAgency : L.galleryLead,
+  };
   const num = (n: number) => new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 1 }).format(n);
   const m2 = (n?: number) => (n ? `${num(n)} m²` : undefined);
 
@@ -91,13 +106,13 @@ export default async function ListingPreviewPage({ params }: Props) {
   /** Label every image for what it is: render, floor plan, show-home photo or photo. */
   const unreviewed = o.classification.reviewedBy === null;
   const baseLabel = (c?: PhotoClassification): { note: string; badge?: string } => {
-    if (!c) return { note: L.photo };
+    if (!c) return { note: P.photo };
     if (c.origin === "render") return { note: L.render, badge: L.renderBadge };
     if (c.origin === "drawing" && c.example) return { note: L.floorPlanExample, badge: L.floorPlanExampleBadge };
     if (c.origin === "drawing") return { note: L.floorPlan, badge: L.floorPlanBadge };
     if (c.builderHome) return { note: L.builderHome, badge: L.builderHomeBadge };
     if (c.otherUnit) return { note: L.showHome, badge: L.showHomeBadge };
-    return { note: L.photo };
+    return { note: P.photo };
   };
   /** Until a person has checked the classification, every label says it is provisional. */
   const labelFor = (c?: PhotoClassification) => {
@@ -145,15 +160,17 @@ export default async function ListingPreviewPage({ params }: Props) {
       ? ([[`${L.energy} · ${L.consumption}`, energy.consumption], [`${L.energy} · ${L.emissions}`, energy.emissions]] as [string, string][])
       : []),
     [L.availability, L.toConfirm],
-    [
+    ...(mls
+      ? []
+      : ([[
       L.completion,
       d.delivery?.date
         ? fill(L.completionSupplied, { date: new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(d.delivery.date)) })
         : L.toConfirm,
-    ],
+    ]] as [string, string][])),
     ...(d.delivery?.keyReady ? ([[L.availability, L.keyReadySome]] as [string, string][]) : []),
     [t.specs.reference, d.source.providerRef],
-    [L.source, `RedSP · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
+    [L.source, `${P.source} · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
   ];
 
   const withheld = new Set((o.withheldDistances ?? []).map((w) => w.key));
@@ -212,7 +229,7 @@ export default async function ListingPreviewPage({ params }: Props) {
     tagline: o.summary[locale],
     badges: [L.previewBadge],
     price: formatPrice(d.priceEur, locale),
-    priceNotes: [L.priceSupplied, o.priceNote?.[locale] ?? L.priceFrom, L.taxesUnknown],
+    priceNotes: [P.priceSupplied, o.priceNote?.[locale] ?? L.priceFrom, L.taxesUnknown],
     priceFacts: energy ? [[`${L.energy}:`, `${L.consumption} ${energy.consumption} · ${L.emissions} ${energy.emissions}`]] : undefined,
     keyFacts,
     notice: unreviewed ? `${L.previewNotice} ${L.labelsProvisional}` : L.previewNotice,
@@ -224,10 +241,10 @@ export default async function ListingPreviewPage({ params }: Props) {
     facts: {
       overview: s.overview,
       description,
-      descriptionSource: L.descriptionSource,
+      descriptionSource: P.descriptionSource,
       featuresTitle: t.detail.features,
       features: d.features.map((f) => f[locale]),
-      featuresNote: L.featuresNote,
+      featuresNote: P.featuresNote,
       detailsTitle: t.detail.details,
       specs,
       extra: { title: L.distancesTitle, items: distances, note: L.distancesNote },
@@ -305,21 +322,25 @@ export default async function ListingPreviewPage({ params }: Props) {
       backHref: view.backHref,
       backLabel: view.backLabel,
       eyebrow: view.eyebrow,
-      place: [d.locationDetail?.split(",")[0], d.town, `${L.refShort} ${d.source.providerRef}`].filter(Boolean).join(" · "),
-      hero: { start: src(o.hero.image), headline: o.hero.headline[locale] },
+      place: [mls ? undefined : d.locationDetail?.split(",")[0], d.town, `${L.refShort} ${d.source.providerRef}`].filter(Boolean).join(" · "),
+      hero: { start: src(o.hero.image), headline: o.hero.headline[locale], layout: o.hero.layout },
       planSrc: planId ? src(planId) : undefined,
       price: view.price,
       priceLabel: L.priceLabel,
-      priceShort: o.priceNote?.[locale] ?? L.priceShort,
+      priceShort: o.priceNote?.[locale] ?? P.priceShort,
       keyFacts,
       completion: d.delivery?.date ? [L.completionShort, fill(L.completionEstimate, { date: dateFmt(d.delivery.date) })] : undefined,
       legend: {
-        title: L.legendTitle,
-        items: [
-          [L.showHomeBadge, L.legendShowHome],
-          [L.renderBadge, L.legendRender],
-          [L.floorPlanExampleBadge, L.legendPlan],
-        ],
+        // Explain only the labels this home actually uses; a home of photographs only gets a plain note.
+        title: viewerItems.some((it) => it.badge) ? L.legendTitle : L.legendPhotosTitle,
+        items: (
+          [
+            [L.showHomeBadge, L.legendShowHome],
+            [L.renderBadge, L.legendRender],
+            [L.floorPlanExampleBadge, L.legendPlan],
+          ] as [string, string][]
+        ).filter(([b]) => viewerItems.some((it) => it.badge === b)),
+        note: mls ? L.legendAgency : undefined,
         provisional: unreviewed ? L.labelsProvisional : undefined,
       },
       scenes,
@@ -337,26 +358,26 @@ export default async function ListingPreviewPage({ params }: Props) {
           {
             title: L.groupAvailability,
             items: [
-              [t.specs.price, `${view.price} · ${L.priceSupplied}`],
+              [t.specs.price, `${view.price} · ${P.priceSupplied}`],
               ...pick([L.availability, L.completion]),
               [t.specs.reference, d.source.providerRef],
-              [L.source, `RedSP · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
+              [L.source, `${P.source} · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
             ],
           },
         ],
-        questions: o.openQuestions?.length ? { title: L.openQuestionsTitle, items: o.openQuestions.map((q) => q[locale]) } : undefined,
+        questions: o.openQuestions?.length ? { title: P.openQuestionsTitle, items: o.openQuestions.map((q) => q[locale]) } : undefined,
         features: view.facts.features,
         featuresTitle: L.specTitle,
         featuresNote: view.facts.featuresNote,
         extra: view.facts.extra,
-        descriptionTitle: L.descriptionTitle,
-        descriptionSource: L.descriptionSource,
+        descriptionTitle: P.descriptionTitle,
+        descriptionSource: P.descriptionSource,
         description,
       },
       contact: {
         title: L.enquiryTitle,
-        body: fill(L.enquiryBody, { ref: d.source.providerRef }),
-        note: L.enquiryNote,
+        body: fill(P.enquiryBody, { ref: d.source.providerRef }),
+        note: P.enquiryNote,
         notice: L.previewNotice,
         whatsappBase: site.contact.whatsappUrl,
         email: site.contact.email,
@@ -365,7 +386,7 @@ export default async function ListingPreviewPage({ params }: Props) {
         labels: { availability: L.checkAvailability, question: L.askQuestion, call: fill(L.callUs, { phone: site.contact.phoneDisplay }) },
         texts: { availability: subst(L.availabilityText), question: subst(L.questionText) },
       },
-      gallery: { title: view.gallery.title, lead: unreviewed ? `${fill(L.galleryLead, { n: viewerItems.length })} ${L.labelsProvisional}` : fill(L.galleryLead, { n: viewerItems.length }) },
+      gallery: { title: view.gallery.title, lead: unreviewed ? `${fill(P.galleryLead, { n: viewerItems.length })} ${L.labelsProvisional}` : fill(P.galleryLead, { n: viewerItems.length }) },
       labels: {
         index: s.index,
         facts: s.facts,

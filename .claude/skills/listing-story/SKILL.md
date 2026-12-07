@@ -108,3 +108,11 @@ from preview to the public data source, keep labels, and release with the
   add up plan areas to match a feed figure — show both and flag it; don't say
   "private street" or "gated" without a source; put completion next to the
   price; list unknowns as questions for the developer.
+- 2026-12-07 (first MLS Costa story, MLSC9184673): resales come from another
+  agency, not a developer: use the agency wording (photo, price, description,
+  open questions, enquiry note) that the preview switches on for `mlscosta`.
+  Kyero V3 has only the System Ref: record the listing agency and its Agents
+  Ref in the overlay's private `listingAgency`, never on the page. MLS photos
+  can be small (800 px): use `hero.layout: "framed"` and pair/details scenes,
+  no full-bleed wide/spread scenes. Shape the chapters around the home's own
+  architecture (here the courtyard), not the N8544 order.

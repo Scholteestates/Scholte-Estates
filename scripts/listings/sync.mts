@@ -1,15 +1,15 @@
 /**
  * Daily provider feed sync (private catalogue; nothing is published from here).
  *
- *   node scripts/listings/sync.mts run      [--provider redsp] [--file feed.xml] [--accept-large-change]
- *   node scripts/listings/sync.mts status   [--provider redsp]
+ *   node scripts/listings/sync.mts run      [--provider redsp|mlscosta] [--file feed.xml] [--accept-large-change]
+ *   node scripts/listings/sync.mts status   [--provider redsp|mlscosta]
  *   node scripts/listings/sync.mts select   --ref N1234 [--ref …]      add listings to the private preview
  *   node scripts/listings/sync.mts approve  --ref N1234 --by "Name"   manual approval (lapses when facts change)
  *   node scripts/listings/sync.mts revoke   --ref N1234
  *   node scripts/listings/sync.mts confirm-sold --ref N1234 --by "Name" --note "…"
  *
  * Safety rules:
- * - The feed link is a credential: read from .env.local (REDSP_FEED_URL), never logged, never committed.
+ * - The feed link is a credential: read from .env.local (REDSP_FEED_URL / MLSCOSTA_FEED_URL), never logged, never committed.
  * - A failed, empty, invalid or suspiciously small download changes NOTHING: the last valid
  *   snapshot and the catalogue stay as they were, and the run is logged as failed.
  * - Only after a valid feed is a reference missing from it set to "withdrawn" (out of active
@@ -121,8 +121,8 @@ async function runSync() {
 
     // 3. Reconcile against the catalogue.
     const readAt = now();
-    const feedName = `RedSP feed (${feed.format})`;
-    const listings = new Map<string, SuppliedListing>(props.map((p) => [txt(p, "ref"), normalise(p, feed.format, feedName, readAt)]));
+    const feedName = `${provider === "mlscosta" ? "MLS Costa export feed" : "RedSP feed"} (${feed.format})`;
+    const listings = new Map<string, SuppliedListing>(props.map((p) => [txt(p, "ref"), normalise(p, feed.format, feedName, readAt, provider)]));
     const active = Object.values(catalogue.entries).filter((e) => e.status === "active");
     const missing = active.filter((e) => !listings.has(e.ref));
     if (active.length && missing.length > active.length * MAX_WITHDRAW_RATIO && one("accept-large-change") !== "true")
@@ -255,6 +255,6 @@ else if (command === "approve") await runApprove();
 else if (command === "revoke") await runApprove(true);
 else if (command === "confirm-sold") await runConfirmSold();
 else {
-  console.error("usage: sync.mts run|status|select|approve|revoke|confirm-sold [--provider redsp] …");
+  console.error("usage: sync.mts run|status|select|approve|revoke|confirm-sold [--provider redsp|mlscosta] …");
   process.exitCode = 1;
 }

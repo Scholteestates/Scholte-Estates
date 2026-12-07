@@ -39,7 +39,21 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
             <h2 className="font-sans text-xs font-semibold tracking-[0.16em] text-forest-900 uppercase">Source</h2>
             <dl className="mt-2 space-y-1 text-muted">
               <div><dt className="inline font-medium text-ink">Feed: </dt><dd className="inline">{s.source.feedName}</dd></div>
-              <div><dt className="inline font-medium text-ink">Reference: </dt><dd className="inline">{s.source.providerRef} · {s.marketing === "special" ? "SP (Special, developer restrictions)" : "N (general marketing)"}</dd></div>
+              {s.source.provider === "mlscosta" ? (
+                <>
+                  <div><dt className="inline font-medium text-ink">Reference: </dt><dd className="inline">{s.source.providerRef} (MLS Costa System Ref)</dd></div>
+                  <div>
+                    <dt className="inline font-medium text-ink">Listing agency: </dt>
+                    <dd className="inline">
+                      {listing.overlay.listingAgency
+                        ? `${listing.overlay.listingAgency.name}${listing.overlay.listingAgency.agentRef ? `, Agents Ref ${listing.overlay.listingAgency.agentRef}` : ""} (recorded by us; not in the feed; never shown publicly)`
+                        : "not recorded (the feed carries neither the agency nor its Agents Ref)"}
+                    </dd>
+                  </div>
+                </>
+              ) : (
+                <div><dt className="inline font-medium text-ink">Reference: </dt><dd className="inline">{s.source.providerRef} · {s.marketing === "special" ? "SP (Special, developer restrictions)" : "N (general marketing)"}</dd></div>
+              )}
               {s.developmentRef && <div><dt className="inline font-medium text-ink">Development: </dt><dd className="inline">{s.developmentRef}</dd></div>}
               <div><dt className="inline font-medium text-ink">Map point: </dt><dd className="inline">{s.locationPrecision === "exact" ? "the home" : s.locationPrecision === "development" ? "the development (one point per development), not the home" : "unknown precision"}</dd></div>
               <div><dt className="inline font-medium text-ink">Supplier update: </dt><dd className="inline">{s.source.updatedAt}</dd></div>
@@ -53,7 +67,7 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
                     : [r.website && "no website", r.mandatoryContract && "developer contract required", r.nationalPortals && "no national portals", r.internationalPortals && "no international portals", r.socialNetworks && "no social media", r.onlyInternationalClients && "international clients only"].filter(Boolean).join(", ") || "none"}
                 </dd>
               </div>
-              <div><dt className="inline font-medium text-ink">Labels on the page: </dt><dd className="inline">supplied facts and descriptions are marked as supplied; renders, show-home photos and example plans are labelled; distances to checked places are ours.</dd></div>
+              <div><dt className="inline font-medium text-ink">Labels on the page: </dt><dd className="inline">supplied facts and descriptions are marked as supplied (by the developer or the listing agency); renders, show-home photos and example plans are labelled; distances to checked places are ours.</dd></div>
             </dl>
           </div>
 

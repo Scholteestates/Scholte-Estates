@@ -86,7 +86,10 @@ export function eligibility(
   if (!globalSwitch) b.push("Real listings are switched off site-wide (agency registration and Christian's go first).");
   if (!entry || entry.status !== "active") b.push(entry?.status === "withdrawn" ? `Missing from the last valid feed since ${entry.missingSince}: withdrawn from marketing (not marked sold).` : entry?.status === "sold" ? "Marked sold." : "Not in the catalogue.");
   if (!s.source.licence) b.push("No publication licence recorded for this provider.");
-  if (s.restrictions === null || s.restrictions === undefined) {
+  if (s.source.provider === "mlscosta") {
+    b.push("MLS Costa: written confirmation that our private catalogue counts as 'own CRM' (instructions §3.2) is not recorded yet.");
+    b.push("MLS Costa: availability, price and the commission shared are not yet confirmed with the listing agency (ask using its Agents Ref).");
+  } else if (s.restrictions === null || s.restrictions === undefined) {
     b.push(s.marketing === "special"
       ? "SP (Special) reference: developer restrictions apply but this feed format (Kyero v3) does not say which. Switch the feed to REDSP v4 or check the reference in the RedSP platform."
       : "Publication restrictions unknown: Kyero v3 has no restrictions field. Switch the feed to REDSP v4 or check the reference in the RedSP platform.");
@@ -94,7 +97,7 @@ export function eligibility(
     if (s.restrictions.website) b.push("The developer does not allow this home on agency websites.");
     if (s.restrictions.mandatoryContract) b.push("A contract with the developer is required before marketing: record it first.");
   }
-  if (!s.energy) b.push("No energy rating (required in property advertising).");
+  if (!s.energy || /^(x|)$/i.test(s.energy.consumption) || /^(x|)$/i.test(s.energy.emissions)) b.push("No usable energy rating supplied (required in property advertising).");
   if (!approval) b.push("Not approved by a person.");
   else if (approval.factsHash !== currentHash) b.push(`Approval of ${approval.approvedAt.slice(0, 10)} lapsed: the supplier changed price or facts since. Review again.`);
   for (const f of flags) if (f.kind !== "agency-branding") b.push(`Review flag: ${f.message}`);
