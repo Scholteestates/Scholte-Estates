@@ -9,6 +9,7 @@ import { PropertyStory, type DescBlock, type RoomLayout, type StoryPicture, type
 import type { GalleryItem } from "@/components/property/story-gallery";
 import { areaForPlace } from "@/lib/areas";
 import { buildAreaSection } from "@/lib/areas/view";
+import { ReviewPanel } from "@/components/property/review-panel";
 
 /**
  * PRIVATE PREVIEW of a real-listing story built from a provider feed.
@@ -202,7 +203,7 @@ export default async function ListingPreviewPage({ params }: Props) {
     tagline: o.summary[locale],
     badges: [L.previewBadge],
     price: formatPrice(d.priceEur, locale),
-    priceNotes: [L.priceSupplied, L.taxesUnknown],
+    priceNotes: [L.priceSupplied, L.priceFrom, L.taxesUnknown],
     priceFacts: energy ? [[`${L.energy}:`, `${L.consumption} ${energy.consumption} · ${L.emissions} ${energy.emissions}`]] : undefined,
     keyFacts,
     notice: unreviewed ? `${L.previewNotice} ${L.labelsProvisional}` : L.previewNotice,
@@ -241,5 +242,10 @@ export default async function ListingPreviewPage({ params }: Props) {
     labels: { index: s.index, arrival: s.arrival, facts: s.facts, scroll: s.scroll },
   };
 
-  return <PropertyStory v={view} />;
+  return (
+    <>
+      <ReviewPanel listing={l} />
+      <PropertyStory v={view} />
+    </>
+  );
 }

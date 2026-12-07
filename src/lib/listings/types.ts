@@ -78,6 +78,68 @@ export interface SuppliedListing {
   images: SuppliedImage[];
   /** Data the feed does not provide (VAT, completion date, availability…). */
   notSupplied: string[];
+  /** Feed format the listing was read from. */
+  feedFormat?: "kyero-v3" | "redsp-v3" | "redsp-v4";
+  /**
+   * RedSP marketing class from the reference prefix: N = general marketing,
+   * SP = "Special" developer with publication restrictions.
+   */
+  marketing?: "general" | "special";
+  /**
+   * Per-listing publication restrictions (RedSP v4 `<restrictions>`).
+   * `null` = not in this feed format (Kyero v3): unknown, so never publishable.
+   */
+  restrictions?: ListingRestrictions | null;
+  /** RedSP v4: "from" price is the cheapest available unit of this type; `priceToEur` the most expensive. */
+  priceToEur?: number;
+  /** RedSP v4 completion data (absent in Kyero v3). */
+  delivery?: { date?: string; monthsAfterReservation?: number; keyReady?: boolean; offPlan?: boolean; showHouse?: boolean };
+  developmentRef?: string;
+}
+
+export interface ListingRestrictions {
+  /** A contract with the developer is required before marketing. */
+  mandatoryContract: boolean;
+  /** Not allowed on our own website. */
+  website: boolean;
+  nationalPortals: boolean;
+  internationalPortals: boolean;
+  socialNetworks: boolean;
+  /** Only buyers not resident in Spain. */
+  onlyInternationalClients: boolean;
+}
+
+/** Our catalogue state per provider reference (private; kept across feed runs). */
+export interface CatalogueEntry {
+  ref: string;
+  provider: Provider;
+  /** active = in the last valid feed; withdrawn = missing from a valid feed (not proven sold); sold = confirmed by a person. */
+  status: "active" | "withdrawn" | "sold";
+  firstSeen: string;
+  lastSeen: string;
+  missingSince?: string;
+  soldConfirmed?: { by: string; at: string; note: string };
+  marketing: "general" | "special";
+  town: string;
+  priceEur: number;
+  updatedAt: string;
+  /** Hash of the supplier facts we publish; a change suspends approval. */
+  factsHash: string;
+  history: { at: string; event: string }[];
+}
+
+export interface Approval {
+  ref: string;
+  approvedBy: string;
+  approvedAt: string;
+  /** factsHash at approval time; approval lapses when the supplier facts change. */
+  factsHash: string;
+}
+
+/** Why a listing may or may not be published, computed from all gates. */
+export interface Eligibility {
+  publishable: boolean;
+  blockers: string[];
 }
 
 export type PhotoRoom =
@@ -160,4 +222,9 @@ export interface BuiltListing {
   overlay: ListingOverlay;
   gaps: Gap[];
   builtAt: string;
+  /** Catalogue state, review flags and the publication gate (private review only). */
+  catalogue?: CatalogueEntry;
+  reviewFlags?: { kind: string; message: string }[];
+  approval?: Approval;
+  eligibility?: Eligibility;
 }

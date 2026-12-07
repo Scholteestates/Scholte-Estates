@@ -207,6 +207,16 @@ publish their properties. MLS Costa membership/feed access is unconfirmed
 until the user supplies it. Stay on the current Netlify plan; no further purchases or upgrades.
 Enquiry retention is done by hand: **`docs/retention-procedure.md`**.
 
+**Live RedSP feed (2026-12-07):** RedSP (Zone 1) and paid MLS Costa access are
+issued. The feed link is a credential: only in git-ignored `.env.local`
+(`REDSP_FEED_URL`), never in Git, logs or chat. Daily private sync:
+`node scripts/listings/sync.mts run|status|select|approve|revoke|confirm-sold`
+(data in `.private/listings/redsp/`). Invalid or failed feeds change nothing;
+missing references become "withdrawn", never "sold" without a person.
+Publication needs `realListings.publish` (off), REDSP v4 restrictions (the feed is
+still Kyero v3), manual approval and no open review flags. See
+`docs/real-listings-plan.md` §0. MLS feed URL/instructions not yet received.
+
 **Private listing previews (Phase 1, 2026-11-26):** provider data, downloaded
 photos and our overlays live only in the git-ignored `/.private/listings/`
 (never commit, never move into `public/`). Pipeline:

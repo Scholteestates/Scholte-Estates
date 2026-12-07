@@ -349,6 +349,7 @@ export const en = {
       provisional: "Label provisional, not yet checked.",
       labelsProvisional: "Image labels (photograph, show home, render, plan) are our provisional reading and have not been checked yet.",
       priceSupplied: "Price supplied by the developer.",
+      priceFrom: "This may be the lowest price for this type of home in the development; the exact unit and its price are to be confirmed.",
       taxesUnknown: "Whether VAT and purchase costs are included is still to be confirmed.",
       energy: "Energy rating",
       consumption: "Consumption",

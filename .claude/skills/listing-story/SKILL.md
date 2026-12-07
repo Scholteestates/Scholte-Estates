@@ -5,10 +5,15 @@ description: Turn a provider listing (RedSP or MLS Costa Kyero XML feed, or an o
 
 # Listing story: feed → reviewed property story
 
-Read `docs/real-listings-plan.md` first. Real listings are **on hold** until
-the user's estate-agent (autónomo) registration and the provider agreement are
-in place; do not push the user on this. Until a provider's terms allow
-publication, everything stays private and local.
+Read `docs/real-listings-plan.md` first (§0: live RedSP subscription,
+7 Dec 2026). Publication waits for the estate-agent registration, the REDSP v4
+restrictions and Christian's approval; everything stays private and local
+until every gate in `scripts/listings/lib/review.mts` passes.
+
+Daily data: `node scripts/listings/sync.mts run` (feed link from `.env.local`,
+never logged or committed); add a listing to the preview with
+`sync.mts select --ref <REF>` then `sync.mts run`, then write its overlay and
+`preview.mts build --dir .private/listings/redsp`.
 
 ## Privacy rules
 
@@ -68,6 +73,10 @@ from preview to the public data source, keep labels, and release with the
 `demoListings.enabled = false` (`src/config/features.ts`).
 
 ## Lessons log
+
+- 2026-12-07 — RedSP appends the agency account number as a bare "(1223)" line
+  to descriptions; the reader strips it. Floor plans can match a listing's plot
+  and built area exactly and still be one of several units: keep them "example".
 
 - 2026-11-26 — Treated a floor plan marked "home 23" as this unit; the feed
   never linked it. Plans are examples unless the feed says otherwise.

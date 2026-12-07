@@ -351,6 +351,7 @@ export const es: Dictionary = {
       provisional: "Etiqueta provisional, aún sin revisar.",
       labelsProvisional: "Las etiquetas de las imágenes (fotografía, vivienda de exposición, recreación, plano) son nuestra lectura provisional y aún no se han revisado.",
       priceSupplied: "Precio facilitado por el promotor.",
+      priceFrom: "Puede ser el precio más bajo de este tipo de vivienda en la promoción; la unidad exacta y su precio están por confirmar.",
       taxesUnknown: "Falta confirmar si incluye el IVA y los gastos de compra.",
       energy: "Certificado energético",
       consumption: "Consumo",
