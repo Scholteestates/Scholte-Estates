@@ -217,9 +217,24 @@ export function AreaExplorer({
           roads_label_major: "#4b574f",
           ocean_label: "#4f7c7a",
         };
-        const layers = basemaps
+        const base = basemaps
           .layers("protomaps", flavor, { lang })
           .filter((l) => !l.id.includes("pois"));
+        /* Relief shading (owner, 2026-12-10: "terrain wise, like Google Maps"): our own elevation
+           tiles, drawn over the land colours and under the water, roads and labels. */
+        const relief = {
+          id: "relief",
+          type: "hillshade",
+          source: "terrain",
+          paint: {
+            "hillshade-exaggeration": 0.6,
+            "hillshade-shadow-color": "rgba(78, 70, 48, 0.6)",
+            "hillshade-highlight-color": "rgba(255, 253, 246, 0.5)",
+            "hillshade-accent-color": "rgba(78, 70, 48, 0.3)",
+          },
+        } as const;
+        const waterAt = base.findIndex((l) => l.id === "water");
+        const layers = [...base.slice(0, waterAt), relief, ...base.slice(waterAt)];
         const pts = [
           ...places.map((p) => [p.lng, p.lat] as [number, number]),
           ...(home ? [[home.lng, home.lat] as [number, number]] : []),
@@ -235,7 +250,23 @@ export function AreaExplorer({
           );
         const nearPts = pts.filter((p) => km(p) <= 2.2);
         const view = nearPts.length >= 3 ? nearPts : pts;
+        const viewBounds: [[number, number], [number, number]] = [
+          [
+            Math.min(...view.map((p) => p[0])),
+            Math.min(...view.map((p) => p[1])),
+          ],
+          [
+            Math.max(...view.map((p) => p[0])),
+            Math.max(...view.map((p) => p[1])),
+          ],
+        ];
         const pad = 0.025;
+        const outer: [number, number, number, number] = [
+          Math.min(...lngs, centre.lng) - pad,
+          Math.min(...lats, centre.lat) - pad,
+          Math.max(...lngs, centre.lng) + pad,
+          Math.max(...lats, centre.lat) + pad,
+        ];
         const map = new maplibregl.Map({
           container: box.current,
           style: {
@@ -250,29 +281,26 @@ export function AreaExplorer({
                 attribution:
                   '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://protomaps.com" target="_blank" rel="noopener">Protomaps</a>',
               },
+              terrain: {
+                type: "raster-dem",
+                tiles: [`${origin}/map/terrain/{z}/{x}/{y}.webp`],
+                encoding: "terrarium",
+                tileSize: 256,
+                minzoom: 12,
+                maxzoom: 12,
+                /* Only this map's area is copied to our server: never ask for tiles beyond it. */
+                bounds: outer,
+                attribution:
+                  '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain: SRTM (USGS) · ETOPO1 (NOAA) · Mapzen</a>',
+              },
             },
             layers,
           },
-          bounds: [
-            [
-              Math.min(...view.map((p) => p[0])),
-              Math.min(...view.map((p) => p[1])),
-            ],
-            [
-              Math.max(...view.map((p) => p[0])),
-              Math.max(...view.map((p) => p[1])),
-            ],
-          ],
+          bounds: viewBounds,
           fitBoundsOptions: { padding: 48, maxZoom: 15 },
           maxBounds: [
-            [
-              Math.min(...lngs, centre.lng) - pad,
-              Math.min(...lats, centre.lat) - pad,
-            ],
-            [
-              Math.max(...lngs, centre.lng) + pad,
-              Math.max(...lats, centre.lat) + pad,
-            ],
+            [outer[0], outer[1]],
+            [outer[2], outer[3]],
           ],
           minZoom: 12,
           maxZoom: 17,
@@ -289,15 +317,53 @@ export function AreaExplorer({
           new maplibregl.NavigationControl({ showCompass: false }),
           "top-right",
         );
+        /* The style has no sprite: road numbers (AP-7, N-332) are drawn as plain text, so a
+           missing shield image gets an empty one instead of a console warning. */
+        map.setMissingStyleImageResolver((id) => {
+          if (!map.hasImage(id)) map.addImage(id, { width: 1, height: 1, data: new Uint8Array(4) });
+        });
         mapRef.current = map;
 
         if (home) {
           const el = document.createElement("div");
           el.className = "area-home";
           el.innerHTML = `${svg(ICONS.home, "size-5")}<span>${pinLabel ?? labels.home}</span>`;
-          new maplibregl.Marker({ element: el, anchor: "bottom" })
+          const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
             .setLngLat([home.lng, home.lat])
             .addTo(map);
+          /* The label is centred on the point: where it would be cut off at an edge,
+             fit the same places again with room for it on that side. */
+          const at = map.project([home.lng, home.lat]);
+          const w = map.getContainer().clientWidth;
+          const half = el.offsetWidth / 2 + 12;
+          const tall = el.offsetHeight + 12;
+          if (at.x < half || at.x > w - half || at.y < tall)
+            map.fitBounds(viewBounds, {
+              padding: {
+                top: at.y < tall ? tall : 48,
+                bottom: 48,
+                left: at.x < half ? half : 48,
+                right: at.x > w - half ? half : 48,
+              },
+              maxZoom: 15,
+              duration: 0,
+            });
+          /* Nor may the label hide the place the text describes first (on a phone the view is
+             small): then it hangs below the point instead, if that clears the pin and fits. */
+          const first = places[0];
+          if (first) {
+            const a = map.project([home.lng, home.lat]);
+            const q = map.project([first.lng, first.lat]);
+            /** A selected pin's radius. */
+            const r = 17;
+            const below = el.offsetHeight + 4;
+            const covers = (dy: number) =>
+              Math.abs(q.x - a.x) < el.offsetWidth / 2 + r &&
+              q.y > a.y + dy - el.offsetHeight - r &&
+              q.y < a.y + dy + r;
+            if (covers(0) && !covers(below) && a.y + below + 12 < map.getContainer().clientHeight)
+              marker.setOffset([0, below]);
+          }
         }
         const pins = new Map<string, HTMLButtonElement>();
         for (const p of places) {
@@ -365,7 +431,9 @@ export function AreaExplorer({
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
       <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:self-end">
-        {intro}
+        {/* Own wrapper: a server-rendered intro that streams in late would otherwise sit in a
+            children list and trigger a spurious React dev "key" warning. */}
+        <>{intro}</>
         <div className="mt-8">
           <div
             role="group"

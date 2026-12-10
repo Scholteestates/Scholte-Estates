@@ -1,15 +1,16 @@
 import "server-only";
+import { placeDetail, townName } from "@/lib/listings/names";
 import { mailto, site, tel } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { formatPrice } from "@/lib/properties/helpers";
 import { areaForPlace } from "@/lib/areas";
 import { buildAreaSection } from "@/lib/areas/view";
-import type { DescBlock, RoomLayout, StoryPicture, StoryView } from "@/components/property/property-story";
+import type { DescBlock, KeyFact, RoomLayout, StoryPicture, StoryView } from "@/components/property/property-story";
 import type { GalleryItem } from "@/components/property/story-gallery";
 import type { ImmersivePicture, ImmersiveScene, ImmersiveView } from "@/components/property/immersive-story";
 import type { ViewerItem } from "@/components/property/gallery-viewer";
-import type { PhotoClassification, PublicOverlay, PublicSupplied, Text } from "./types";
+import type { OverlayScene, PhotoClassification, PublicOverlay, PublicSupplied, Text } from "./types";
 
 /**
  * One page builder for real listings, shared by the private preview (local dev
@@ -31,6 +32,11 @@ export type ListingViewOptions = {
   media: (file: string) => string;
   /** Serve the files as they are instead of through the image optimiser. */
   unoptimized: boolean;
+  /**
+   * When the data was last confirmed (preview: build time; public: the daily check), as an ISO date.
+   * Date-dependent wording compares against it instead of the clock, so prerendering stays stable.
+   */
+  asOf: string;
 };
 
 export type ListingView = { kind: "immersive"; view: ImmersiveView } | { kind: "chapters"; view: StoryView };
@@ -87,12 +93,18 @@ export function listingBasics(l: ListingViewSource, locale: Locale) {
   };
 }
 
+/** Our story with each number kept on one line with its unit ("99 m²", "1,4 km"): no "99 / m²" breaks on phones. */
+function keepUnits<T>(x: T): T {
+  return JSON.parse(JSON.stringify(x).replace(/(\d) (m²|km|m)(?![\p{L}\d²])/gu, "$1\u00a0$2")) as T;
+}
+
 export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dictionary, opts: ListingViewOptions): ListingView | null {
   const preview = opts.mode === "preview";
   const t = dict.properties;
   const L = t.listing;
   const s = t.story;
-  const { supplied: d, overlay: o } = l;
+  const d = l.supplied;
+  const o = keepUnits(l.overlay);
   /** MLS Costa homes are resales described by another agency; RedSP homes come from developers. */
   const mls = d.source.provider === "mlscosta";
   const P = {
@@ -109,27 +121,25 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     galleryLead: mls ? L.galleryLeadAgency : L.galleryLead,
   };
   const num = (n: number) => new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-GB", { maximumFractionDigits: 1 }).format(n);
-  const m2 = (n?: number) => (n ? `${num(n)} m²` : undefined);
+  const m2 = (n?: number) => (n ? `${num(n)}\u00a0m²` : undefined);
   const tx = (x?: Text) => x?.[locale];
 
   const photos = new Map(o.classification.photos.map((c) => [c.id, c]));
-  const fileFor = (id: number) => d.images.find((i) => i.id === id)?.file;
+  /** The image file for this language: our Spanish version (e.g. a plan with Spanish room names) on the Spanish page. */
+  const fileOf = (i?: { file?: string; fileEs?: string }) => (locale === "es" && i?.fileEs ? i.fileEs : i?.file);
+  const fileFor = (id: number) => fileOf(d.images.find((i) => i.id === id));
 
-  /** Label every image for what it is: render, floor plan, show-home photo or photo. */
-  const unreviewed = o.classification.reviewedBy === null;
-  const baseLabel = (c?: PhotoClassification): { note: string; badge?: string } => {
-    if (!c) return { note: P.photo };
-    if (c.origin === "render") return { note: L.render, badge: L.renderBadge };
-    if (c.origin === "drawing" && c.example) return { note: L.floorPlanExample, badge: L.floorPlanExampleBadge };
-    if (c.origin === "drawing") return { note: L.floorPlan, badge: L.floorPlanBadge };
-    if (c.builderHome) return { note: L.builderHome, badge: L.builderHomeBadge };
-    if (c.otherUnit) return { note: L.showHome, badge: L.showHomeBadge };
-    return { note: P.photo };
-  };
-  /** Until a person has checked the classification, every label says it is provisional. */
-  const labelFor = (c?: PhotoClassification) => {
-    const b = baseLabel(c);
-    return unreviewed ? { ...b, note: `${b.note} ${L.provisional}` } : b;
+  /**
+   * Owner's direction (2026-12-10): the page presents the home, never explains
+   * it away. Photographs carry no label (show-home and example-plan badges are
+   * gone); only a computer visualisation says what it is, in one small badge.
+   * Classification details stay in the private review panel.
+   */
+  const labelFor = (c?: PhotoClassification): { note: string; badge?: string } => {
+    if (c?.origin === "render") return { note: L.render, badge: L.renderBadge };
+    if (c?.origin === "drawing") return { note: L.floorPlan };
+    if (c?.builderHome) return { note: L.builderHome, badge: L.builderHomeBadge };
+    return { note: "" };
   };
 
   const pic = (id: number): StoryPicture | null => {
@@ -148,49 +158,56 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
   /** Only a real grade (A–G) is shown as a rating; codes such as "X" mean the listing does not state one. */
   const grade = (v: string) => (/^[A-G]$/i.test(v.trim()) ? v.trim().toUpperCase() : L.energyNotStated);
 
-  const keyFacts: [string, string][] = [
+  const hide = new Set(o.withheldFacts ?? []);
+  const terraceM2 = hide.has("terrace") ? undefined : d.terraceM2;
+  const builtM2 = hide.has("built") ? undefined : d.builtM2;
+  const usefulM2 = hide.has("useful") ? undefined : d.usefulM2;
+  /** "over three floors" beside the built area: a villa's floor area next to its plot size has to add up at a glance. */
+  const floorsNote = o.floors && o.floors > 1 ? fill(L.overFloors, { n: L.floorWords[o.floors - 2] ?? String(o.floors) }) : undefined;
+  const keyFacts: KeyFact[] = [
     [t.specs.beds, String(d.bedrooms)],
     [t.specs.baths, String(d.bathrooms)],
-    ...(d.builtM2 ? ([[t.specs.built, m2(d.builtM2)!]] as [string, string][]) : []),
-    ...(d.plotM2 ? ([[t.specs.plot, m2(d.plotM2)!]] as [string, string][]) : d.terraceM2 ? ([[t.specs.terrace, m2(d.terraceM2)!]] as [string, string][]) : []),
+    // The built area, or the living space where the built figure is withheld.
+    ...(builtM2 ? ([[t.specs.built, m2(builtM2)!, floorsNote]] as KeyFact[]) : usefulM2 ? ([[L.useful, m2(usefulM2)!]] as KeyFact[]) : []),
+    // Without a plot, the terrace takes its place only when it is a real outdoor room: a balcony-size
+    // terrace under the price undersells the home (owner's review, 2026-12-10); it stays in the facts table.
+    ...(d.plotM2 ? ([[t.specs.plot, m2(d.plotM2)!]] as KeyFact[]) : terraceM2 && terraceM2 >= 10 ? ([[t.specs.terrace, m2(terraceM2)!]] as KeyFact[]) : []),
   ];
+
+  const condition = o.conditionLabel?.[locale] ?? t.condition[d.condition];
+  const dateFmt = (iso: string) => new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(iso));
+  /** Key ready when the supplier says so; otherwise the expected completion month. */
+  /** A supplier date already in the past says nothing about this home (RedSP fills one for every listing): shown only while it lies ahead. */
+  const ahead = d.delivery?.date && d.delivery.date.slice(0, 7) >= opts.asOf.slice(0, 7) ? d.delivery.date : undefined;
+  const status = hide.has("completion") ? undefined : d.delivery?.keyReady ? L.keyReady : ahead ? fill(L.expected, { date: dateFmt(ahead) }) : undefined;
 
   const specs: [string, string][] = [
     [t.specs.price, formatPrice(d.priceEur, locale)],
     [t.specs.type, typeLabel],
-    [t.specs.condition, t.condition[d.condition]],
-    [t.specs.location, `${d.town}, ${d.province}`],
+    [t.specs.condition, condition],
+    [t.specs.location, `${townName(d.town)}, ${d.province}`],
     [t.specs.beds, String(d.bedrooms)],
     [t.specs.baths, String(d.bathrooms)],
     ...([
-      [t.specs.built, m2(d.builtM2)],
-      [L.useful, m2(d.usefulM2)],
+      [t.specs.built, m2(builtM2)],
+      [L.floors, o.floors && o.floors > 1 && builtM2 ? String(o.floors) : undefined],
+      [L.useful, m2(usefulM2)],
       [t.specs.plot, m2(d.plotM2)],
-      [t.specs.terrace, m2(d.terraceM2)],
+      [t.specs.terrace, m2(terraceM2)],
       [L.parking, d.parkingSpaces ? String(d.parkingSpaces) : undefined],
     ].filter(([, v]) => v) as [string, string][]),
-    [t.specs.pool, pool],
+    // "Pool: None" says nothing for the home and can be wrong when a feed spells its pool differently.
+    ...(d.pool === "none" || hide.has("pool") ? [] : ([[t.specs.pool, pool]] as [string, string][])),
     ...(energy ? ([[`${L.energy} · ${L.consumption}`, grade(energy.consumption)], [`${L.energy} · ${L.emissions}`, grade(energy.emissions)]] as [string, string][]) : []),
-    [L.availability, L.toConfirm],
-    ...(mls
-      ? []
-      : ([
-          [
-            L.completion,
-            d.delivery?.date
-              ? fill(L.completionSupplied, { date: new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(d.delivery.date)) })
-              : L.toConfirm,
-          ],
-        ] as [string, string][])),
-    ...(d.delivery?.keyReady ? ([[L.availability, L.keyReadySome]] as [string, string][]) : []),
+    [L.availability, L.available],
+    ...(mls || !status ? [] : ([[L.completion, status]] as [string, string][])),
     [t.specs.reference, d.source.providerRef],
-    [L.source, `${P.source} · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
   ];
 
   const withheld = new Set((o.withheldDistances ?? []).map((w) => w.key));
   const distances: [string, string][] = d.distances
     .filter((x) => !withheld.has(x.key))
-    .map((x) => [x.label[locale], x.metres >= 1000 ? `${num(x.metres / 1000)} km` : `${num(x.metres)} m`]);
+    .map((x) => [x.label[locale], x.metres >= 1000 ? `${num(x.metres / 1000)}\u00a0km` : `${num(x.metres)}\u00a0m`]);
 
   const rooms = o.chapters.flatMap((c) => {
     const image = pic(c.image);
@@ -210,11 +227,12 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
 
   const gallery: GalleryItem[] = d.images.flatMap((img) => {
     const c = photos.get(img.id);
-    if (!img.file || !c || c.omitReason) return [];
+    const file = fileOf(img);
+    if (!file || !c || c.omitReason) return [];
     const { note, badge } = labelFor(c);
     return [
       {
-        src: opts.media(img.file),
+        src: opts.media(file),
         alt: c.alt[locale],
         title: L.rooms[c.room],
         caption: c.caption[locale],
@@ -230,22 +248,24 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
   const lines = o.hideSuppliedDescription ? [] : (d.description[locale] ?? en);
   const description = toBlocks(lines, lines.length === en.length ? lineKinds(en) : lineKinds(lines));
 
-  const townArea = areaForPlace(d.town);
+  // The neighbourhood's profile first (e.g. Lomas de Cabo Roig), then the town's.
+  const townArea = areaForPlace(d.locationDetail, d.town);
+  const areaScene = o.scenes?.find((s) => s.kind === "area") as Extract<OverlayScene, { kind: "area" }> | undefined;
   const name = o.name[locale];
   const waText = fill(L.whatsappText, { name, ref: d.source.providerRef });
   /** Preview-only: every page says it is a private preview, not an offer. */
-  const notice = preview ? (unreviewed ? `${L.previewNotice} ${L.labelsProvisional}` : L.previewNotice) : unreviewed ? L.labelsProvisional : undefined;
+  const notice = preview ? L.previewNotice : undefined;
 
   const view: StoryView = {
     backHref: `/${locale}/properties`,
     backLabel: t.detail.back,
     name,
-    eyebrow: `${t.condition[d.condition]} · ${typeLabel}`,
-    place: `${d.town}, ${d.province}`,
+    eyebrow: `${condition} · ${typeLabel}`,
+    place: `${townName(d.town)}, ${d.province}`,
     tagline: o.summary[locale],
     badges: preview ? [L.previewBadge] : [],
     price: formatPrice(d.priceEur, locale),
-    priceNotes: [P.priceSupplied, o.priceNote?.[locale] ?? L.priceFrom, L.taxesUnknown],
+    priceNotes: [o.priceNote?.[locale], L.taxesUnknown].filter((x): x is string => Boolean(x)),
     priceFacts: energy ? [[`${L.energy}:`, `${L.consumption} ${grade(energy.consumption)} · ${L.emissions} ${grade(energy.emissions)}`]] : undefined,
     keyFacts,
     notice,
@@ -253,17 +273,17 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     rooms,
     // No illustrative setting for real listings; the area map shows checked places only.
     setting: undefined,
-    area: townArea ? buildAreaSection(townArea.area, townArea.approved, dict, locale, d.coordinates, { precision: d.locationPrecision === "exact" ? "exact" : "development" }) : undefined,
+    area: townArea ? buildAreaSection(townArea.area, townArea.approved, dict, locale, d.coordinates, { precision: d.locationPrecision === "exact" ? "exact" : d.locationPrecision === "development" ? "development" : "approximate", story: { heading: areaScene?.heading, body: areaScene?.story } }) : undefined,
     facts: {
       overview: s.overview,
       description,
       descriptionSource: P.descriptionSource,
       featuresTitle: t.detail.features,
-      features: d.features.map((f) => f[locale]),
+      features: d.features.filter((f) => !(o.omitFeatures ?? []).includes(f.en) && !(hide.has("pool") && /\bpool\b/i.test(f.en))).map((f) => f[locale]),
       featuresNote: P.featuresNote,
       detailsTitle: t.detail.details,
       specs,
-      extra: { title: L.distancesTitle, items: distances, note: L.distancesNote },
+      extra: { title: L.distancesTitle, items: distances, note: L.distancesNote || undefined },
     },
     contact: {
       notice: preview ? L.previewNotice : undefined,
@@ -277,7 +297,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     gallery: {
       eyebrow: name,
       title: s.gallery,
-      lead: unreviewed ? `${fill(L.galleryLead, { n: gallery.length })} ${L.labelsProvisional}` : fill(L.galleryLead, { n: gallery.length }),
+      lead: fill(L.galleryLead, { n: gallery.length }),
       items: gallery,
       labels: { open: s.open, close: s.close, prev: s.prev, next: s.next, counter: s.counter, illustrative: s.illustrative },
     },
@@ -336,7 +356,6 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     }
   });
   const planId = o.classification.photos.find((c) => c.origin === "drawing" && c.room === "floorplan" && !c.omitReason)?.id;
-  const dateFmt = (iso: string) => new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(iso));
   const pick = (keys: string[]) => specs.filter(([k]) => keys.includes(k));
   const energyRows = energy
     ? grade(energy.consumption) === L.energyNotStated && grade(energy.emissions) === L.energyNotStated
@@ -348,29 +367,34 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     backHref: view.backHref,
     backLabel: view.backLabel,
     eyebrow: view.eyebrow,
-    place: [mls ? undefined : d.locationDetail?.split(",")[0], d.town, `${L.refShort} ${d.source.providerRef}`].filter(Boolean).join(" · "),
-    hero: { start: src(o.hero.image), headline: o.hero.headline[locale], lead: tx(o.hero.lead), layout: o.hero.layout, viewing: mls ? L.requestViewing : undefined },
+    place: [mls ? undefined : placeDetail(d.locationDetail, d.town), townName(d.town), `${L.refShort} ${d.source.providerRef}`].filter(Boolean).join(" · "),
+    hero: {
+      start: src(o.hero.image),
+      headline: o.hero.headline[locale],
+      lead: tx(o.hero.lead),
+      layout: o.hero.layout,
+      viewing: mls ? L.requestViewing : undefined,
+      mosaic: o.hero.layout === "mosaic" ? (o.hero.images ?? [o.hero.image]).map((id) => ({ src: src(id), alt: photos.get(id)!.alt[locale], badge: labelFor(photos.get(id)).badge, unoptimized: opts.unoptimized })) : undefined,
+      film: o.film
+        ? {
+            src: opts.media(fileOf(o.film)!),
+            poster: opts.media(o.film.poster),
+            length: `${Math.floor(o.film.seconds / 60)}:${String(Math.round(o.film.seconds % 60)).padStart(2, "0")}`,
+            labels: { watch: L.watchFilm, note: L.filmNote, again: L.watchAgain, close: s.close, contact: mls ? L.requestViewing : L.askAboutHome, title: fill(L.filmTitle, { name }) },
+          }
+        : undefined,
+    },
     planSrc: planId ? src(planId) : undefined,
     price: view.price,
     priceLabel: mls ? L.priceLabelAgency : L.priceLabel,
     priceShort: o.priceNote?.[locale] ?? P.priceShort,
     keyFacts,
-    completion: d.delivery?.date ? [L.completionShort, fill(L.completionEstimate, { date: dateFmt(d.delivery.date) })] : undefined,
-    legend: {
-      // Explain only the labels this home actually uses; a home of photographs only gets a plain note.
-      title: viewerItems.some((it) => it.badge) ? L.legendTitle : L.legendPhotosTitle,
-      items: (
-        [
-          [L.showHomeBadge, L.legendShowHome],
-          [L.renderBadge, L.legendRender],
-          [L.floorPlanExampleBadge, L.legendPlan],
-        ] as [string, string][]
-      ).filter(([b]) => viewerItems.some((it) => it.badge === b)),
-      note: mls ? L.legendAgency : undefined,
-      provisional: unreviewed ? L.labelsProvisional : undefined,
-    },
+    completion: mls || hide.has("completion") ? undefined : d.delivery?.keyReady ? [L.keyReady, ""] : ahead ? [L.completionShort, dateFmt(ahead)] : undefined,
     scenes,
     area: view.area,
+    why: o.why?.reasons.length
+      ? { eyebrow: L.whyEyebrow, heading: L.whyHeading, intro: L.whyIntro, reasons: o.why.reasons.map((r) => ({ title: r.title[locale], text: r.text[locale] })), name: site.contact.name, role: dict.footer.role }
+      : undefined,
     viewer: {
       items: viewerItems,
       labels: { open: s.open, close: s.close, prev: s.prev, next: s.next, counter: s.counter, filterAll: L.filterAll, filterPhotos: L.filterPhotos, filterRenders: L.filterRenders, filterPlans: L.filterPlans, zoomIn: L.zoomIn, zoomOut: L.zoomOut, thumbnails: L.thumbnails },
@@ -379,15 +403,14 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
       title: view.labels.facts,
       heading: L.factsHeading,
       groups: [
-        { title: L.groupProperty, items: [...pick([t.specs.type, t.specs.condition, t.specs.location, t.specs.beds, t.specs.baths, t.specs.built, L.useful, t.specs.plot, L.parking]), ...energyRows] },
+        { title: L.groupProperty, items: [...pick([t.specs.type, t.specs.condition, t.specs.location, t.specs.beds, t.specs.baths, t.specs.built, L.floors, L.useful, t.specs.plot, L.parking]), ...energyRows] },
         { title: mls ? L.groupOutdoorAgency : L.groupOutdoor, items: pick([t.specs.pool, t.specs.terrace]) },
         {
           title: L.groupAvailability,
           items: [
-            [t.specs.price, `${view.price} · ${P.priceSupplied}`],
+            [t.specs.price, view.price],
             ...pick([L.availability, L.completion]),
             [t.specs.reference, d.source.providerRef],
-            [L.source, `${P.source} · ${fill(L.updated, { date: d.source.updatedAt.slice(0, 10) })}`],
           ],
         },
       ],
@@ -413,7 +436,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
       labels: { availability: mls ? L.requestViewing : L.checkAvailability, question: mls ? L.askAboutHome : L.askQuestion, call: fill(L.callUs, { phone: site.contact.phoneDisplay }) },
       texts: { availability: subst(mls ? L.viewingText : L.availabilityText), question: subst(L.questionText) },
     },
-    gallery: { large: o.galleryLarge, title: view.gallery.title, lead: unreviewed ? `${fill(P.galleryLead, { n: viewerItems.length })} ${L.labelsProvisional}` : fill(P.galleryLead, { n: viewerItems.length }) },
+    gallery: { large: o.galleryLarge, title: view.gallery.title, lead: fill(P.galleryLead, { n: viewerItems.length }) },
     labels: {
       index: s.index,
       facts: s.facts,

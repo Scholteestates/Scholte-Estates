@@ -74,9 +74,9 @@ wrong, add a dated line to that skill's "Lessons log" in the same PR.
   - Contact copy stays generic ("Find a similar home"); never imply they are
     for sale.
   - One switch removes all of them: `demoListings.enabled` in
-    `src/config/features.ts`. It must be `false` (or the data replaced by
-    real inventory) once real listings are available. Demo pages stay
-    `noindex`, out of any sitemap and without real-estate structured data.
+    `src/config/features.ts`. **Switched off on 2026-12-11** with the first
+    real homes (owner: "replace the fake listings"); keep it off. Demo pages
+    stay `noindex`, out of any sitemap and without real-estate structured data.
 - No form that pretends to submit. Contact is via WhatsApp, email and phone.
 - The floating WhatsApp button sits at `bottom-5` / `md:bottom-6`. The
   "Powered by Netlify" badge was switched off on 2026-11-26 (paid plan); if it
@@ -153,6 +153,26 @@ restaurants, schools and other useful places, with images and verified
 details. Generated images stay labelled illustrative; never assemble images
 of different houses into one home's tour. The content model is recorded there;
 no database/admin work is authorised by it.
+
+**Owner's copy and image direction (2026-12-10, every listing):** §7 of that
+file. The page sells the home and leads to contact with us: no show-home,
+example-plan, developer or provisional wording on the page (caveats stay in the
+private review panel); a collage of the best interior photos first, exteriors
+and the cropped plan last; m² only; positive, true words; plain titles.
+Same-type show-home photos of the same development are shown unlabelled,
+photos showing something the home lacks are left out, renders keep a
+"Visualisation" badge.
+
+**Floor areas and "Why we chose this home" (owner, 2026-12-10, every listing).**
+Floor areas must add up at a glance: a villa's built area carries "over N
+floors" (overlay `floors`), and a built or useful figure that does not fit the
+plans is withheld (`withheldFacts`: `built` / `useful`) with the reason in
+`privateChecks`. Every listing ends its story with a signed forest section,
+"Why we chose this home" (overlay `why.reasons`, three, EN/ES), placed after the
+area chapter and before the facts: true, checkable reasons only (supplied facts,
+verified places, our dated value comparison), never a withheld figure or an
+omitted feature, no new repeats of the intro cards. A value reason adds a
+private check to re-check it when the price changes.
 
 ## Design
 
@@ -245,8 +265,15 @@ expires 2027-12-10): `docs/listings-setup.md`.
   `.env.local` (`NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`, `LISTINGS_BUILD_HOOK`):
   never print them. Christian pastes secrets into websites; Claude only
   prepares the clipboard from `.env.local`.
-- At the first real publication, set `demoListings.enabled` to false in the
-  same release.
+- Demo listings are off since the first real publication (2026-12-11). The
+  home page leads with the real homes through each overlay's public `showcase`
+  (rank, hero photo, intro pair, one-home story, area photo; owner: "the most
+  expensive and good looking properties and images"): see
+  `docs/listings-publishing.md`. Real photographs only in hero, intro and story.
+- **Approvals are Christian's own words.** `sync.mts approve --by "Christian
+  Scholte"` and an area's `approval.approvedBy` are recorded only after he
+  plainly approves those homes or maps in chat; a general "get it on the
+  website" is not enough (the auto-mode check blocked it on 2026-12-11).
 
 **Private listing previews (Phase 1, 2026-11-26):** provider data, downloaded
 photos and our overlays live only in the git-ignored `/.private/listings/`
@@ -268,6 +295,22 @@ built by `src/lib/listings/view.ts` (preview and public alike) into
   build) live in `public/map/tiles`, label fonts in `public/map/fonts`, the
   MapLibre worker is copied to `public/map` before dev/build. Rebuild tiles
   with `node scripts/map/extract-tiles.mts` (coverage: `scripts/map/regions.json`).
+- **Relief (2026-12-10, owner: "terrain wise, like Google Maps"):** zoom-12
+  elevation tiles in `public/map/terrain` (Mapzen terrarium tiles from AWS Open
+  Data; SRTM courtesy of the U.S. Geological Survey, sea flattened to 0 m),
+  drawn by MapLibre's hillshade layer under the water, roads and labels and
+  over-zoomed to 17. Re-run `node scripts/map/extract-terrain.mts` whenever
+  `regions.json` changes (after `import-places` / `extract-tiles`); credit sits
+  in the map's (i) control. About 1 MB; keep street + relief tiles under ~50 MB.
+- **Schools (2026-12-10, owner: "add schools to the maps too"):** every area
+  lists its nearest state schools, and the Norwegian school in Rojales (Den
+  norske skolen i Rojales, primary to VG3) is on the Ciudad Quesada, San
+  Fulgencio, Algorfa and Almoradí maps (the last two with a widened research
+  radius). Den norske skole Costa Blanca (El Oasis, l'Alfàs del Pi, primary to
+  VG3) is on the l'Albir and Polop maps. Foreign-curriculum schools with no OSM
+  element are left off until mapped (Skandinaviska Skolan and El Limonar near
+  Cabo Roig, Willow in Quesada, Den Norske Skolen Albir in l'Albir, which
+  N9059's "why" names from the Norwegian school register instead).
 - Places: `src/data/areas/<id>.json` (one profile per town, reused by every
   property there). Each place: OSM coordinates, a current source link,
   verification date, bilingual factual note. Import researched files with
@@ -288,7 +331,9 @@ built by `src/lib/listings/view.ts` (preview and public alike) into
   the map. The Google embed loads only after the visitor presses "Load Google
   Maps" (two-click consent, described in the privacy policy); nothing is
   requested from Google before that. "Open in Google Maps" links out. Real
-  listings point at the home, demo homes at the town.
+  listings point at the home, demo homes at the town. Since 2026-12-10 the embed
+  opens on the satellite photo with labels (`t=h`); its own corner thumbnail
+  switches to the street map. The free embed ignores terrain (`t=p`).
 - **Visitor analytics (user chose Google Analytics 4, 2026-11-27):** set the
   public measurement ID in `site.analytics.ga4MeasurementId`
   (`src/config/site.ts`). Empty = no banner, no script, no analytics text in

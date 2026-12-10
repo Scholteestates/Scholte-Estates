@@ -23,9 +23,10 @@ import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import sharp from "sharp";
-import type { Approval, CatalogueEntry, ListingOverlay, PublishedListing, PublishedMedia, SuppliedListing } from "../../src/lib/listings/types.ts";
+import type { Approval, CatalogueEntry, ListingOverlay, PublicOverlay, PublishedListing, PublishedMedia, SuppliedListing } from "../../src/lib/listings/types.ts";
 import { factsHash, normalise, readFeed } from "./lib/feed.mts";
 import { eligibility, reviewFlags, type ReviewFlag } from "./lib/review.mts";
+import { withOwnImages } from "./lib/own-images.mts";
 import { liveBlockers, publicSlug, recordProblems, toPublicClearances, toPublicOverlay, toPublicSupplied, usableEnergy, withClearances } from "./lib/public.mts";
 import { FsStore, STORE_NAME, keys, type Channel, type ListingStore, type WithdrawnEntry } from "./lib/store.mts";
 import { PROVIDER_NAME, readPublished, readState, runDailyCheck } from "./lib/daily.mts";
@@ -255,7 +256,7 @@ async function runPublish(refs: string[]) {
     for (const b of liveBlockers(facts, clearances)) if (!why.some((w) => w.toLowerCase().includes(b.slice(0, 20).toLowerCase()))) why.push(b);
     const keep = new Set(o.classification.photos.filter((c) => !c.omitReason).map((c) => c.id));
     if (!keep.has(o.cover)) why.push(`the cover photo (${o.cover}) is not classified or is omitted`);
-    const photos = s.images.filter((i) => keep.has(i.id));
+    const photos = withOwnImages(s, o, base).images.filter((i) => keep.has(i.id));
     const missing = photos.filter((i) => !i.file || !existsSync(path.join(base, i.file)));
     if (missing.length) why.push(`photo files missing locally: ${missing.map((i) => i.id).join(", ")} (run sync for ${ref})`);
     const prior = existing.find((x) => x.provider === p && x.ref === ref);
@@ -275,16 +276,42 @@ async function runPublish(refs: string[]) {
     // Our photo copies: upright, at most 2400 px, JPEG, every metadata field removed.
     const media: PublishedMedia[] = [];
     const uploads: [string, Buffer][] = [];
-    for (const img of photos) {
-      const { data, info } = await sharp(path.join(base, img.file!))
+    const images: { id: number; file: string; fileEs?: string }[] = [];
+    const encode = async (id: number, source: string, tag = "") => {
+      const { data, info } = await sharp(path.join(base, source))
         .rotate()
         .resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true })
         .jpeg({ quality: 82, mozjpeg: true })
         .toBuffer({ resolveWithObject: true });
       const sha256 = createHash("sha256").update(data).digest("hex");
-      const file = `${String(img.id).padStart(2, "0")}-${sha256.slice(0, 12)}.jpg`;
-      media.push({ id: img.id, file, width: info.width, height: info.height, bytes: data.length, sha256 });
+      const file = `${String(id).padStart(2, "0")}${tag}-${sha256.slice(0, 12)}.jpg`;
+      media.push({ id, file, width: info.width, height: info.height, bytes: data.length, sha256 });
       uploads.push([keys.media(slug, file), data]);
+      return file;
+    };
+    for (const img of photos) {
+      const file = await encode(img.id, img.file!);
+      // Our Spanish version of the same image (a plan with Spanish room names) goes out beside it.
+      const fileEs = img.fileEs ? await encode(img.id, img.fileEs, "-es") : undefined;
+      images.push({ id: img.id, file, ...(fileEs ? { fileEs } : {}) });
+    }
+    // Our film of the home (overlay `film`): the MP4 is our own encode and goes out as it is; the poster like a photo.
+    let film: NonNullable<PublicOverlay["film"]> | undefined;
+    if (o.film) {
+      const video = (source: string, tag: string) => {
+        const mp4 = readFileSync(path.join(base, source));
+        const sha256 = createHash("sha256").update(mp4).digest("hex");
+        const file = `film${tag}-${sha256.slice(0, 12)}.mp4`;
+        media.push({ id: 0, file, width: 1920, height: 1080, bytes: mp4.length, sha256 });
+        uploads.push([keys.media(slug, file), mp4]);
+        return file;
+      };
+      film = {
+        file: video(o.film.file, ""),
+        ...(o.film.fileEs ? { fileEs: video(o.film.fileEs, "-es") } : {}),
+        poster: await encode(0, o.film.poster, "-film-poster"),
+        seconds: o.film.seconds,
+      };
     }
     const t = now();
     const hide = Boolean(o.hideSuppliedDescription);
@@ -300,8 +327,8 @@ async function runPublish(refs: string[]) {
       updatedAt: t,
       checkedAt: t,
       clearances,
-      supplied: toPublicSupplied(facts, media.map((m) => ({ id: m.id, file: m.file })), { hideDescription: hide }),
-      overlay: toPublicOverlay(o, keep),
+      supplied: toPublicSupplied(facts, images, { hideDescription: hide }),
+      overlay: { ...toPublicOverlay(o, keep), ...(film ? { film } : {}) },
       media,
     };
     const problems = recordProblems(record);

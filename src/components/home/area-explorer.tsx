@@ -10,7 +10,17 @@ import type { PropertyImage } from "@/lib/properties/types";
 import { DemoBadge } from "@/components/property/demo-badge";
 
 export type AreaHome = { slug: string; name: string; town: string; priceEur: number; isDemo: boolean };
-export type AreaEntry = { id: string; name: string; body: string; map: { x: number; y: number }; scene?: PropertyImage; homes: AreaHome[] };
+export type AreaEntry = {
+  id: string;
+  name: string;
+  body: string;
+  map: { x: number; y: number };
+  /** A photo of one of our homes there, or (demo) an illustrative scene. */
+  scene?: PropertyImage;
+  /** The home the photo shows: named under it, with a link. */
+  sceneHome?: { name: string; href: string };
+  homes: AreaHome[];
+};
 
 function SchematicMap({ areas, index, label }: { areas: AreaEntry[]; index: number; label: string }) {
   const area = areas[index];
@@ -55,7 +65,7 @@ export function AreaExplorer({
 }: {
   areas: AreaEntry[];
   locale: Locale;
-  labels: { select: string; map: string; homes: string; noHomes: string; illustrative: string; demoBadge: string; examplePrice: string };
+  labels: { select: string; map: string; homes: string; noHomes: string; illustrative: string; render: string; demoBadge: string; examplePrice: string };
 }) {
   const [index, setIndex] = useState(0);
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
@@ -132,12 +142,22 @@ export function AreaExplorer({
             ) : null,
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-forest-950/10 to-transparent" />
-          <span className="absolute top-4 left-4 rounded-full bg-ivory-50/95 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-forest-900 uppercase">
-            {illustrativeShort.trim()}
-          </span>
+          {(area.scene?.isIllustrative || area.scene?.isRender) && (
+            <span className="absolute top-4 left-4 rounded-full bg-ivory-50/95 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-forest-900 uppercase">
+              {area.scene.isIllustrative ? illustrativeShort.trim() : labels.render}
+            </span>
+          )}
           <figcaption className="absolute bottom-4 left-5 right-5 md:right-[34%]">
             <p key={area.id} className="swap-in font-serif text-3xl text-ivory-50 md:text-4xl">{area.name}</p>
-            <p className="mt-1 text-[0.68rem] tracking-wide text-ivory-100/75">{labels.illustrative}</p>
+            {area.scene?.isIllustrative ? (
+              <p className="mt-1 text-[0.68rem] tracking-wide text-ivory-100/75">{labels.illustrative}</p>
+            ) : (
+              area.sceneHome && (
+                <Link key={`${area.id}-home`} href={area.sceneHome.href} className="swap-in mt-1 inline-flex items-center gap-1.5 text-[0.72rem] tracking-wide text-ivory-100/85 hover:text-gold-300">
+                  {area.sceneHome.name} <span aria-hidden="true">→</span>
+                </Link>
+              )
+            )}
           </figcaption>
           <div className="absolute right-4 bottom-4 hidden aspect-[3/5] w-[24%] max-w-[11rem] overflow-hidden rounded-sm border border-ivory-50/15 shadow-xl md:block">
             <SchematicMap areas={areas} index={index} label={labels.map} />

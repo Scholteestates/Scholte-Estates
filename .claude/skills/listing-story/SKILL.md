@@ -1,6 +1,6 @@
 ---
 name: listing-story
-description: Turn a provider listing (RedSP or MLS Costa Kyero XML feed, or an owner's own home) into a Scholte Estates property story — import, photo classification, renders/show-home labels, chapters, gap report, area map with exact pin. Use for any real-listing or property-feed work in the Scholte Estates project.
+description: Turn a provider listing (RedSP or MLS Costa Kyero XML feed, or an owner's own home) into a Scholte Estates property story — import, photo selection and classification, collage opening, chapters, cropped plans, gap report, area map with exact pin. Use for any real-listing or property-feed work in the Scholte Estates project.
 ---
 
 # Listing story: feed → reviewed property story
@@ -40,19 +40,40 @@ overlay and writes `stories.json` plus an internal `gap-report.md`.
 
 ## 2. Overlay (`overlays/<ref>.json`, types in `src/lib/listings/types.ts`)
 
-- **Classify every photo**: room, origin `photo | render | drawing | unclear`,
-  `otherUnit` for show homes / other units, `example` for a floor plan the
-  feed does not tie to this unit. `reviewedBy` stays `null` until the user
-  checks the photos; the page then marks every label "provisional".
-- **Chapters**: living, kitchen, bedroom, bathroom, outdoor, each only with a
-  photo that supports it. Text from supplied facts only; say when a photo is a
-  show home or a render.
-- **Floor plans**: a plan marked with a unit number is an *example* unless the
-  feed links it to this listing. Its sizes are provisional ("about 10 m²").
+Read the owner's copy and image direction first (`docs/website-direction.md`
+§7, 10 Dec 2026). Model stories: RedSP N8681 and N8677.
+
+- **Classify every photo** (private): room, origin `photo | render | drawing |
+  unclear`, `otherUnit` for show homes / other units, `example` for a floor
+  plan the feed does not tie to this unit. `reviewedBy` stays `null` until the
+  user checks the photos. The page shows no classification labels: renders get
+  one small "Visualisation" badge, photographs nothing.
+- **Pick, then leave out.** The best-looking photo for each role; omit
+  (`omitReason`) weak, confusing or unattractive photos and any photo showing
+  something this home does not have (a garden for a penthouse, a private pool,
+  a bigger model, another layout).
+- **Opening**: `hero.layout: "mosaic"` with 3–4 ids, the best interior first
+  (villas may lead with their own pool, terrace or façade). Never an aerial,
+  the building, a communal area or a plan.
+- **Order**: intro (3 reasons) → the best rooms and the home's own outdoor
+  space → kitchen → bedrooms → bathrooms → at most two community or area
+  photos → floor plan → area map.
+- **Words**: supplied facts, the plan or the photos only, stated plainly (no
+  "show home", "example", "the developer says", hedges); positive and true;
+  m² only, no room dimensions; plain titles.
+- **Floor plans**: crop each plan to the home and remove unit numbers or
+  letters, title blocks and key plans; save as `images/<REF>/own-NN.jpg` and
+  list it in `ownImages` (it replaces the feed file in preview and publication).
+- **Caveats are private**: open questions, show-home notes and dates to confirm
+  go in `privateChecks`. `hideSuppliedDescription` unless the supplied text is
+  clean and correct.
 - **Contradictions** (e.g. airport 23 km in features vs 30 km in text):
-  withhold the figure (`withheldDistances`) and note it.
-- Never invent: VAT, completion date, availability, garden, appliances stay
-  "to be confirmed" and go in the gap report.
+  withhold the figure (`withheldDistances`) and note it. A contradicted fact
+  (key ready vs "11 months from reservation", communal pool vs a private pool
+  on the plan) goes in `withheldFacts` (`completion`, `pool`) with the question
+  in `privateChecks`; never pick one version or reword it into a third.
+- Never invent: VAT, completion date, availability, garden, appliances: what
+  is not supplied stays off the page and goes in `privateChecks`.
 
 ## 3. Area chapter
 
@@ -146,3 +167,64 @@ same release. Runbook: `docs/listings-publishing.md`.
   gallery `label`s, `galleryLarge`. Plot ≠ garden; an unknown energy code
   ("X") shows as "Not stated in the listing". No location chapter until the
   area is researched. Use `bleed`/`cover` only with sharp originals.
+- 2026-12-10 — Owner's critical review of N8681/N8677, binding for every
+  listing. It replaces "say 'in the show home' / 'on the plan'" (12-07),
+  visibly "provisional" labels (11-26), public open questions and
+  `particulars` (12-07, 12-08) and the "supplier's estimate" date label (12-07).
+  The page sells the home and leads to contact with us ("WE HAVE THE HOUSE"):
+  no show-home, example-plan, developer or provisional wording; caveats in
+  `privateChecks`. Collage of the best interior photos first; exteriors last
+  (two for an apartment) with the plan; plans cropped to the home without unit
+  labels; m² only; positive, true words, never phrasing that makes a home sound
+  small; plain titles that don't dress up ordinary things; the best photo for
+  each role. Renders keep a small "Visualisation" badge; photos showing
+  something the home lacks are left out. Headings use a straight hyphen.
+- 2026-12-10 (rework of all drafts) — Two homes of one building (N9892,
+  N9577) carry byte-identical photo sets under different URLs; the duplicate
+  gate compares URLs and stays silent. When two homes of one development are
+  chosen, compare the photo files and ask the owner whether to show both.
+  A supplier that contradicts itself (key ready vs "11 months from
+  reservation"; communal pool vs a private pool on the site plan) gets
+  `withheldFacts`, never a chosen or reworded version. A balcony-size terrace
+  (under 10 m²) stays out of the key facts. The dev server kept an old
+  `globals.css` after the font change (it recompiled only after a content
+  edit): check the served `--font-serif` before judging fonts in screenshots.
+- 2026-12-10 (owner's second review, every home) — The positive-word list is
+  a palette, not a quota: forced phrases ("Glass doors lead straight from the
+  living room…") and literal ones ("Bathroom with a bath", "shower screens
+  included") read badly. Captions stay empty; bathrooms are told by how many
+  and where; a plain photo invites the visitor to picture their own things.
+  Check repeats before hand-back (3-word phrases within a page, 4-word ones on
+  three or more pages). CAD plans must be redrawn readable: keep the
+  developer's geometry, remove tile grids, hatching and old labels, set room
+  names per language in separate files (`ownImages.file`/`fileEs`), and look
+  at them on the page at desktop size (labels under about 12 px were too
+  small). A home without an area chapter is unfinished: research the town
+  (area-places) and write its `story`. MLS points have no stated precision:
+  the pin reads "Approx. location", never "Development".
+- 2026-12-10 (self-review) — The town text and the home's own location text
+  said the same thing twice on one page ("Altea, Benidorm and the beaches are
+  a short drive away"; "a traditional Spanish town"). Read each page from top
+  to bottom with the area chapter included, and drop the weaker repeat. The
+  red Next.js "1 Issue" badge on previews was a dev-only React key warning
+  (server-rendered intro passed into the map's children list), now fixed.
+- 2026-12-10 (owner's third request) — "Make sure that built area and plot
+  area makes sense": N6033 showed a 189 m² built area for a ~100 m² single-level
+  layout. Check built, useful, plot and terrace against the plans for every
+  home before hand-back; withhold the figure that does not fit
+  (`withheldFacts` `built` / `useful`), add "over N floors" (`floors`) where a
+  villa's built area is close to or above its plot, and say why in
+  `privateChecks`. New section "Why we chose this home" (`why.reasons`): my
+  first draft used figures the page withholds (airport and golf distances for
+  N9577 and N9262) and "gated" where the page leaves it out. Read
+  `withheldDistances`, `withheldFacts` and `omitFeatures` before writing any
+  reason, and give each reason a new angle instead of repeating the intro cards.
+- 2026-12-11 — Owner: "replace the fake listings", leading with "the most
+  expensive and good looking properties and images". The home page now reads
+  each overlay's public `showcase` (rank, hero, intro pair, one-home story,
+  area photo; docs/listings-publishing.md). Real photographs only there;
+  reuse the home's own story passages, rewritten where a passage leans on a
+  scene the home page does not show ("one with each bedroom"). Approval is
+  his own plain words: the auto-mode check blocked `sync.mts approve` taken
+  from "get this on the website now". Ask him to approve the named homes and
+  area maps first.

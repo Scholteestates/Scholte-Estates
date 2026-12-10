@@ -6,7 +6,7 @@
     "lng": -0.717674,
     "source": "Nominatim: Ciudad Quesada, Urbanización Doña Pepa, Rojales, el Baix Segura / La Vega Baja, Alacant / Alicante, Comunitat Valenciana, 03170, España"
   },
-  "radiusM": 2000,
+  "radiusM": 4000,
   "places": [
     {
       "name": "Patagonia Grill House",
@@ -16,7 +16,7 @@
       "osm": "node/4887279855",
       "sourceUrl": "https://patagonia-steakhouse.com/",
       "sourceType": "official website",
-      "verifiedAt": "2026-11-27",
+      "verifiedAt": "2026-12-10",
       "note": {
         "en": "Argentinian grill house on Avenida de las Naciones, Ciudad Quesada; a second branch is in El Raso.",
         "es": "Parrilla argentina en la Avenida de las Naciones, Ciudad Quesada; tiene un segundo local en El Raso."
@@ -30,7 +30,7 @@
       "osm": "way/230337376",
       "sourceUrl": "https://www.dnsr.no/",
       "sourceType": "official website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
         "en": "Norwegian school on Avenida de Castilla: primary, lower secondary and upper secondary (VG1–VG3).",
         "es": "Colegio noruego en la Avenida de Castilla: primaria, secundaria y bachillerato noruego (VG1–VG3)."
@@ -44,7 +44,7 @@
       "osm": "node/1446110798",
       "sourceUrl": "https://www.consum.es/supermercados/rojales-dona-pepa/",
       "sourceType": "official website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
         "en": "Consum supermarket on Avenida de Salamanca, Urbanización Doña Pepa.",
         "es": "Supermercado Consum en la Avenida de Salamanca, Urbanización Doña Pepa."
@@ -58,10 +58,10 @@
       "osm": "way/171857885",
       "sourceUrl": "https://www.aquaparkrojales.es",
       "sourceType": "official website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
-        "en": "Water park with slides and children's pools; restaurant and free customer parking per its website.",
-        "es": "Parque acuático con toboganes y piscinas infantiles; restaurante y aparcamiento gratuito según su web."
+        "en": "Water park with slides and children's pools, a restaurant and free parking.",
+        "es": "Parque acuático con toboganes, piscinas infantiles, restaurante y aparcamiento gratuito."
       }
     },
     {
@@ -72,10 +72,10 @@
       "osm": "relation/3319596",
       "sourceUrl": "https://www.lamarquesagolf.es/",
       "sourceType": "official website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
-        "en": "18-hole golf course founded in 1989 as Quesada Golf Club; restaurant, pro shop and golf school per its website.",
-        "es": "Campo de golf de 18 hoyos fundado en 1989 como Quesada Golf Club; restaurante, tienda y escuela de golf según su web."
+        "en": "18-hole golf course founded in 1989 as Quesada Golf Club, with a restaurant, pro shop and golf school.",
+        "es": "Campo de golf de 18 hoyos fundado en 1989 como Quesada Golf Club, con restaurante, tienda y escuela de golf."
       }
     },
     {
@@ -86,10 +86,150 @@
       "osm": "way/261213256",
       "sourceUrl": "https://www.rojales.es/en/turismo_activo/parque-el-recorral/",
       "sourceType": "municipal website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
         "en": "Former livestock grove now covered in Aleppo pines; used for picnics and the San Isidro pilgrimage (romería).",
         "es": "Antiguo soto ganadero cubierto de pino carrasco; zona de excursiones y meriendas y sede de la romería de San Isidro."
+      }
+    },
+    {
+      "name": "Restaurante Goyos",
+      "category": "restaurant",
+      "lat": 38.064435,
+      "lng": -0.7257653,
+      "osm": "node/4713956891",
+      "sourceUrl": "https://restaurantegoyos.es/home/es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant on Calle Blanca whose story began in 1986 as a small ice-cream parlour; à la carte menu and a daily set menu.",
+        "es": "Restaurante de la calle Blanca cuya historia empezó en 1986 como pequeña heladería; carta y menú del día."
+      }
+    },
+    {
+      "name": "Jarana Gastrobar",
+      "category": "restaurant",
+      "lat": 38.0612718,
+      "lng": -0.6968074,
+      "osm": "node/2019599549",
+      "sourceUrl": "https://jaranagastro.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Mediterranean gastrobar on Plaza Lo Pepín: rice dishes at lunchtime, grilled dishes at night and tapas, set in a garden.",
+        "es": "Gastrobar mediterráneo en la plaza Lo Pepín: arroces a mediodía, brasas por la noche y tapas, rodeado de jardín."
+      }
+    },
+    {
+      "name": "Cervecería Don Carlos",
+      "category": "bar",
+      "lat": 38.0633483,
+      "lng": -0.7274823,
+      "osm": "node/2245051775",
+      "sourceUrl": "https://cerveceriadoncarlos.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Beer hall on Avenida de las Naciones, open since 2007 (first as La Amstelería), with a wide range of dishes to share.",
+        "es": "Cervecería en la Avenida de las Naciones, abierta desde 2007 (antes La Amstelería), con muchos platos para compartir."
+      }
+    },
+    {
+      "name": "Restaurante La Marquesa",
+      "category": "restaurant",
+      "lat": 38.0841507,
+      "lng": -0.7094172,
+      "osm": "node/1975887330",
+      "sourceUrl": "https://www.lamarquesagolf.es/restaurante/",
+      "sourceType": "golf club website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "La Marquesa Golf's restaurant: fusion and Mediterranean cooking and cocktails, with panoramic views over the course.",
+        "es": "Restaurante del club La Marquesa Golf: cocina fusión y mediterránea y coctelería, con vistas panorámicas al campo."
+      }
+    },
+    {
+      "name": "Laguna de La Mata",
+      "category": "nature",
+      "lat": 38.0339642,
+      "lng": -0.6890469,
+      "osm": "way/23032510",
+      "sourceUrl": "https://turismo.torrevieja.es/en/poi/lagunas-de-la-mata-y-torrevieja-natural-park",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Lagoon of the Lagunas de La Mata y Torrevieja Natural Park, with waymarked trails and viewpoints; flamingos and avocets.",
+        "es": "Laguna del Parque Natural de las Lagunas de La Mata y Torrevieja, con sendas señalizadas y miradores; flamencos y avocetas."
+      }
+    },
+    {
+      "name": "Molino de Viento de Rojales",
+      "category": "culture",
+      "lat": 38.0866746,
+      "lng": -0.7147582,
+      "osm": "node/6443661404",
+      "sourceUrl": "https://www.rojales.es/en/patrimonio_cultural/molino-de-viento/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Traditional windmill on a small hill that once ground the town's flour, refitted with its working mechanism; visits by appointment.",
+        "es": "Molino de viento tradicional sobre una pequeña loma, que molía la harina del pueblo y ha recuperado su mecanismo; visitas con cita."
+      }
+    },
+    {
+      "name": "Cuevas del Rodeo",
+      "category": "culture",
+      "lat": 38.0847085,
+      "lng": -0.7243176,
+      "osm": "node/6462014584",
+      "sourceUrl": "https://www.comunitatvalenciana.com/en/be-inspired/rodeo-caves",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Cave dwellings dug between the 18th and 20th centuries, now craft workshops with a small exhibition.",
+        "es": "Casas cueva excavadas entre los siglos XVIII y XX, hoy talleres artesanos con una pequeña exposición."
+      }
+    },
+    {
+      "name": "Centro de Salud de Rojales",
+      "category": "health",
+      "lat": 38.0854343,
+      "lng": -0.7289857,
+      "osm": "way/678101630",
+      "sourceUrl": "https://www.rojales.es/en/information/useful-phone-numbers/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public health centre on Avenida de la Constitución, Rojales, with an emergency phone line.",
+        "es": "Centro de salud público en la avenida de la Constitución, Rojales, con teléfono de urgencias."
+      }
+    },
+    {
+      "name": "CEIP Poeta Miguel Hernández",
+      "category": "school",
+      "lat": 38.0837813,
+      "lng": -0.7225806,
+      "osm": "way/185255393",
+      "sourceUrl": "https://portal.edu.gva.es/03008009/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Atalaya, Rojales.",
+        "es": "Colegio público de Educación Infantil y Primaria (CEIP) en la calle Atalaya, Rojales."
+      }
+    },
+    {
+      "name": "IES La Encantá",
+      "category": "school",
+      "lat": 38.0903653,
+      "lng": -0.7202593,
+      "osm": "way/194937333",
+      "sourceUrl": "https://portal.edu.gva.es/ieslaencanta/es/centro/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Rubén Darío, Rojales: ESO, Bachillerato and vocational training (FP).",
+        "es": "Instituto público (IES) en la calle Rubén Darío, Rojales: ESO, Bachillerato y Formación Profesional (FP)."
       }
     }
   ],
@@ -123,10 +263,6 @@
       "reason": "no name in OSM; cannot identify"
     },
     {
-      "name": "Centro de Salud de Rojales",
-      "reason": "verified, but about 2.5 km from the centre; listed under Rojales instead"
-    },
-    {
       "name": "The Club, Quesada",
       "reason": "Only a Facebook page and directories found; no own website or official source."
     },
@@ -141,14 +277,62 @@
     {
       "name": "Rose & Stein",
       "reason": "No venue website or official source found; only review directories. OSM node last edited 2019."
+    },
+    {
+      "name": "Punjabi Palace (La Marquesa)",
+      "reason": "Own website confirms Calle Quesada Ballester s/n, but OSM has two nodes about 100 m apart (node/4709763351, 2019; node/13602853734, 2026); map point doubtful."
+    },
+    {
+      "name": "Arrocería El Sarmiento (CV-905 km 2.8)",
+      "reason": "Own website confirms the Ciudad Quesada branch at Go-Karts Ciudad Quesada, but neither has an OSM element."
+    },
+    {
+      "name": "Shenanigans Irish Bar / Bar El Pirata (La Marquesa)",
+      "reason": "Only Facebook and review directories found; no own website or official source."
+    },
+    {
+      "name": "La Brisa, Da Silva's, BOKA, Pintxos y Tapas, Antica Italia, Coopers Arms",
+      "reason": "Well reviewed in directories, but no own website or official source found (Da Silva's only lists a defunct business.site page)."
+    },
+    {
+      "name": "Lawsons Bar",
+      "reason": "Own website (lawsonsbar.com) lists Av. de las Naciones 1B, but no matching OSM element was found."
+    },
+    {
+      "name": "Mercadillo de Rojales (weekly market)",
+      "reason": "No current town hall page gives its day and place (latest official notices Oct 2022 and Oct 2023: recinto ferial, no day). No weekly market found in Ciudad Quesada itself."
+    },
+    {
+      "name": "Commercial centres (Doña Pepa, Quesada / Avenida de las Naciones, La Marquesa, Lo Pepín)",
+      "reason": "No own website or official page describing them; shops verified individually instead."
+    },
+    {
+      "name": "ALDI (Avenida Salamanca) / Mercadona (C/ Valencia) / Lidl",
+      "reason": "Not re-checked against a store page; one supermarket (Consum) kept."
     }
   ],
+  "story": {
+    "heading": {
+      "en": "Life in Ciudad Quesada",
+      "es": "La vida en Ciudad Quesada"
+    },
+    "body": {
+      "en": [
+        "Ciudad Quesada is the residential side of Rojales, where families from Spain and all over Europe have made their home. La Marquesa Golf has been part of it for more than 35 years, and its restaurant looks out across the fairways. In summer, Aquapark Rojales has slides and pools for the children.",
+        "Restaurante Goyos has been open for four decades, Patagonia Grill House cooks Argentinian steaks, and for a beer with friends there is Cervecería Don Carlos on Avenida de las Naciones. For a walk there are the pine woods of El Recorral and the trails around the lagoon of La Mata, where you can spot flamingos, and the old town of Rojales has its cave houses and a restored windmill."
+      ],
+      "es": [
+        "Ciudad Quesada es la zona residencial de Rojales, donde se han instalado familias de España y de toda Europa. La Marquesa Golf forma parte de ella desde hace más de 35 años, y su restaurante da al campo. En verano, el Aquapark Rojales tiene toboganes y piscinas para los niños.",
+        "El Restaurante Goyos lleva cuatro décadas abierto, Patagonia Grill House prepara carnes argentinas a la brasa y, para tomar una cerveza con amigos, está la Cervecería Don Carlos, en la avenida de las Naciones. Para pasear están los pinos de El Recorral y los senderos de la laguna de La Mata, donde se pueden ver flamencos, y el casco antiguo de Rojales tiene sus cuevas y un molino de viento restaurado."
+      ]
+    }
+  },
   "research": {
     "by": "Claude (AI research assistant) for Scholte Estates",
     "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
   },
   "approval": {
     "approvedBy": "Christian Scholte",
-    "approvedAt": "2026-11-27"
+    "approvedAt": "2026-12-11"
   }
 }

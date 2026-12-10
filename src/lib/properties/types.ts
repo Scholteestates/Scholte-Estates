@@ -33,6 +33,8 @@ export interface PropertyImage {
   caption?: Localized;
   /** Atmosphere only: not a real, named or verified nearby place. */
   isIllustrative?: boolean;
+  /** A computer-generated visualisation of a real home (shown with a "Visualisation" badge). */
+  isRender?: boolean;
 }
 
 /**
@@ -82,6 +84,10 @@ export interface Property {
   features: Localized<string[]>;
   images: PropertyImage[];
   featured: boolean;
+  /** Real listings: order on the home page and in the property list (1 first). */
+  rank?: number;
+  /** Real listings: the photo shown beside the home page's area selector. */
+  areaImage?: PropertyImage;
   /** Optional ordered story chapters (guided tour). */
   story?: StoryChapter[];
   /** Illustrative neighbourhood scene (atmosphere only, always labelled). */

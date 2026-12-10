@@ -7,6 +7,10 @@ const nextConfig = (phase: string): NextConfig => ({
   pageExtensions: phase === PHASE_DEVELOPMENT_SERVER ? ["tsx", "ts", "preview.tsx", "preview.ts"] : ["tsx", "ts"],
   cacheComponents: true,
   partialPrefetching: true,
+  // No "N" badge on the local dev server, so private previews look like the
+  // live page (owner's request, 2026-12-10). Errors still show; production
+  // never has the badge.
+  devIndicators: false,
   // Published real homes (fetched before the build into the git-ignored
   // .published folder) are read by server code; ship the file with every
   // server route so a page rendered on request sees the same homes.

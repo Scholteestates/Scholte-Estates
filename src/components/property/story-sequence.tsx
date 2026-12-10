@@ -92,9 +92,13 @@ export function StorySequence({
   );
 }
 
-export function PicBadge({ text }: { text: string }) {
+/** Image tag ("Visualisation"). `compact`: smaller on phones, for small tiles such as the opening collage. */
+export function PicBadge({ text, compact }: { text: string; compact?: boolean }) {
+  const size = compact
+    ? "top-1.5 left-1.5 px-1.5 py-0.5 text-[0.5rem] tracking-[0.06em] md:top-3 md:left-3 md:px-3 md:py-1 md:text-[0.62rem] md:tracking-[0.16em]"
+    : "top-3 left-3 px-3 py-1 text-[0.62rem] tracking-[0.16em]";
   return (
-    <span className="absolute top-3 left-3 z-[1] rounded-full bg-forest-950/80 px-3 py-1 text-[0.62rem] font-semibold tracking-[0.16em] text-ivory-50 uppercase backdrop-blur-sm">
+    <span className={`absolute z-[1] rounded-full bg-forest-950/80 font-semibold whitespace-nowrap text-ivory-50 uppercase backdrop-blur-sm ${size}`}>
       {text}
     </span>
   );

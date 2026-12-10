@@ -30,8 +30,37 @@
   --color-ink: #1d2621;
   --color-muted: #59645d;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  /* "Scholte Hyphen" supplies only a straight hyphen; Cormorant's own hyphen is slanted (see the @font-face rules below). */
+  --font-serif: "Scholte Hyphen", var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
+ * A straight hyphen for the Cormorant Garamond headings (owner's review,
+ * 2026-12-10: the calligraphic hyphen looked crooked). Built from Cormorant's
+ * own en dash by scripts/fonts/straight-hyphen.py; the unicode-range keeps
+ * every other character in Cormorant.
+ */
+@font-face {
+  font-family: "Scholte Hyphen";
+  src: url("/fonts/scholte-hyphen-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+002D, U+2010-2011;
+}
+@font-face {
+  font-family: "Scholte Hyphen";
+  src: url("/fonts/scholte-hyphen-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+002D, U+2010-2011;
+}
+@font-face {
+  font-family: "Scholte Hyphen";
+  src: url("/fonts/scholte-hyphen-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+002D, U+2010-2011;
 }
 
 @layer base {
@@ -346,4 +375,17 @@
       animation-timeline: view();
     }
   }
+}
+
+/* Film of a home (src/components/property/film-dialog.tsx): the button on the
+ * opening photo arrives just after the headline and its ring breathes twice,
+ * then rests; the player fades in. Nothing moves with reduced motion. */
+.film-tile { animation: fade-up 0.9s var(--ease-out) 1.4s both; }
+.film-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; box-shadow: 0 0 0 0 rgb(252 250 245 / 0.55); animation: film-breathe 2.2s ease-out 2.2s 2; }
+@keyframes film-breathe { from { box-shadow: 0 0 0 0 rgb(252 250 245 / 0.55); } to { box-shadow: 0 0 0 14px rgb(252 250 245 / 0); } }
+.film-dialog[open] { animation: film-in 0.35s var(--ease-out) both; }
+.film-end { animation: film-in 0.5s var(--ease-out) both; }
+@keyframes film-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .film-tile, .film-ring::after, .film-dialog[open], .film-end { animation: none; }
 }

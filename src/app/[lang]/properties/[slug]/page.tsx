@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { townName } from "@/lib/listings/names";
 import { mailto, site } from "@/config/site";
 import { resolveLocale } from "@/i18n/page-params";
 import { pageMetadata } from "@/i18n/metadata";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/properties
   if (real) {
     // A published home: indexable, with its cover as the sharing image.
     const b = listingBasics(real, locale);
-    const meta = pageMetadata(locale, dict, `/properties/${real.slug}`, `${b.name} · ${real.supplied.town}`);
+    const meta = pageMetadata(locale, dict, `/properties/${real.slug}`, `${b.name} · ${townName(real.supplied.town)}`);
     const image = b.coverFile ? { url: listingMediaUrl(real.slug, b.coverFile), alt: b.coverAlt } : undefined;
     return { ...meta, description: b.summary, openGraph: { ...meta.openGraph, description: b.summary, images: image ? [image] : undefined } };
   }
@@ -68,7 +69,7 @@ export default async function PropertyPage({ params }: PageProps<"/[lang]/proper
   // A published real home: the same story builder as the private preview, without preview notices.
   const real = getPublishedListing(slug);
   if (real) {
-    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), unoptimized: false });
+    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), unoptimized: false, asOf: real.checkedAt });
     if (!built) notFound();
     return built.kind === "immersive" ? <ImmersiveStory v={built.view} /> : <PropertyStory v={built.view} />;
   }

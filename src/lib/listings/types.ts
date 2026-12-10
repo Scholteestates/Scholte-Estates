@@ -39,6 +39,8 @@ export interface SuppliedImage {
   url: string;
   /** Local file (private preview only), relative to the listing folder. */
   file?: string;
+  /** Spanish version of our own image (e.g. a plan with Spanish room names), from overlay `ownImages`. */
+  fileEs?: string;
   tags: string[];
 }
 
@@ -195,6 +197,15 @@ export interface PhotoClassification {
 
 export type ChapterKind = "living" | "kitchen" | "bedroom" | "bathroom" | "outdoor";
 
+/** One chapter of the home page's one-home preview: a photo of the home and a short passage. */
+export interface ShowcaseChapter {
+  /** Chapter name on the home page: "original" is "The home", "neighbourhood" is "The setting". */
+  kind: "original" | "kitchen" | "bedroom" | "bathroom" | "outdoor" | "neighbourhood";
+  image: number;
+  heading: Text;
+  body: Text;
+}
+
 export interface OverlayChapter {
   kind: ChapterKind;
   /** Photo id from the classification. */
@@ -238,7 +249,47 @@ export interface ListingOverlay {
    * short headline, then a composed sequence of scenes. When present, the
    * preview renders ImmersiveStory instead of the chapter template.
    */
-  hero?: { image: number; headline: Text; lead?: Text; /** "framed" for small supplied photos that would look soft full-width. */ layout?: "full" | "framed" | "cover" | "editorial" };
+  hero?: {
+    image: number;
+    headline: Text;
+    lead?: Text;
+    /** "framed" for small supplied photos that would look soft full-width; "mosaic" opens with a collage of `images`. */
+    layout?: "full" | "framed" | "cover" | "editorial" | "mosaic";
+    /** Mosaic opening (owner's review 2026-12-10): 3–5 photo ids, the first shown large. */
+    images?: number[];
+  };
+  /** Supplied features (English labels) left off the page, e.g. a feature the photos contradict. */
+  omitFeatures?: string[];
+  /** Shown instead of the supplied condition in the eyebrow and facts (e.g. "Renovated" for a renovated building the feed calls a new build). */
+  conditionLabel?: Text;
+  /**
+   * Supplied facts kept off the page because the supplier contradicts itself, like contradicted
+   * distances (e.g. the feed says key ready while its description gives 11 months from reservation;
+   * the feed says communal pool while the plans draw a private pool or none). The reason goes in
+   * `privateChecks`. "completion" hides the key-ready or expected-date line; "pool" hides the pool
+   * row and every pool feature; "terrace" hides the terrace size (e.g. a terrace figure equal to the
+   * built area while the plan draws far less). "built" and "useful" hide a floor area that does not
+   * fit the plan (a 189 m² built figure for a 100 m² single-level layout; a useful area that counts
+   * one floor of two): the figures left on the page must add up at a glance (owner, 2026-12-10).
+   */
+  withheldFacts?: ("completion" | "pool" | "terrace" | "built" | "useful")[];
+  /**
+   * Floors the built area is spread over, from the plans or the supplied description. Shown beside
+   * the built area ("over three floors") so a built area close to or above the plot size makes sense.
+   */
+  floors?: number;
+  /**
+   * "Why we chose this home" (owner's request, 2026-12-10): three short reasons this home made our
+   * selection, in our own voice, shown before the facts and the enquiry. Only true, checkable
+   * reasons (the home, its setting, its value); no figure the page does not support.
+   */
+  why?: { reasons: { title: Text; text: Text }[] };
+  /**
+   * Our own versions of supplied images (same subject, e.g. a photo edited or
+   * re-cropped by the agency), used in place of the feed file everywhere. The
+   * file lives beside the feed photos (images/<ref>/own-NN.jpg). Private.
+   */
+  ownImages?: { id: number; file: string; /** Spanish version (a plan with Spanish room names). */ fileEs?: string; note: string; by: string; at: string }[];
   /** Private review only (never shown publicly): the listing agency and its own reference (MLS Costa "Agents Ref"). */
   listingAgency?: { name: string; agentRef?: string };
   scenes?: OverlayScene[];
@@ -252,11 +303,34 @@ export interface ListingOverlay {
   privateChecks?: Text[];
   /** Larger gallery thumbnails (four columns) for a home with few, rich photos. */
   galleryLarge?: boolean;
+  /**
+   * A short film of the home (owner's request 2026-12-10): our own 16:9 edit
+   * made with AI video from the home's real photos, no sound. Shown behind a
+   * "Watch the film" button in the opening, never autoplayed. Preview: files
+   * beside the photos (images/<ref>/film.mp4); published: our copies in
+   * /listing-media/<slug>/ (scripts/listings/publish.mts).
+   */
+  film?: { file: string; /** Spanish captions. */ fileEs?: string; poster: string; seconds: number };
   notes?: string[];
   /** Public web address (slug), fixed at first publication; derived from type, town and reference when absent. */
   slug?: string;
   /** Listed first among the homes on the home page and in the property list. */
   featured?: boolean;
+  /**
+   * The home page (owner, 2026-12-11: lead with the most expensive and best-looking homes and
+   * photos). `rank` orders the homes on the home page and in the property list (1 first; homes
+   * without a rank follow, highest price first) and marks the home featured. Photo ids, real
+   * photographs only: `hero` for the opening slideshow, `intro` the two photos of the approach band
+   * (main, inset), `area` the picture beside the area selector, `story` the chapters of the
+   * one-home preview (the first ranked home with a story is shown).
+   */
+  showcase?: {
+    rank?: number;
+    hero?: number;
+    intro?: [number, number];
+    area?: number;
+    story?: ShowcaseChapter[];
+  };
   /**
    * Review flags a person has checked and cleared, with how (e.g. "not a
    * duplicate: other unit of the same development"). A new build in the MLS
@@ -339,7 +413,8 @@ export type OverlayScene =
   /** A floor plan with its measurements (example plans stay labelled). */
   | (SceneBase & { kind: "plan"; image: number; heading: Text; body: Text; rows: { label: Text; value: string }[]; note?: Text })
   /** Where the verified area map goes. */
-  | (SceneBase & { kind: "area" });
+  /** Where the verified area map goes; optional own heading and text replace the area profile's story. */
+  | (SceneBase & { kind: "area"; heading?: Text; story?: { en: string[]; es: string[] } });
 
 export interface Gap {
   area: "photos" | "chapters" | "facts" | "text" | "area" | "licence" | "consistency";
@@ -393,17 +468,18 @@ export type PublicSupplied = Pick<
   | "feedFormat"
 > & {
   source: Pick<ListingSource, "provider" | "providerRef" | "updatedAt">;
-  /** Our published copies only (see PublishedMedia). */
-  images: { id: number; file: string }[];
+  /** Our published copies only (see PublishedMedia); `fileEs` is the Spanish version of our own image. */
+  images: { id: number; file: string; fileEs?: string }[];
 };
 
 /**
  * Our story as published: every private field removed by name
  * (scripts/listings/lib/public.mts PRIVATE_OVERLAY_KEYS: listing agency, notes,
  * private checks, cleared-flag notes, slug, internal classifier names, omitted
- * photos and the reasons for withheld distances). Keep both lists in step.
+ * photos, the reasons for withheld distances and our own image versions, which
+ * are published as ordinary photos). Keep both lists in step.
  */
-export type PublicOverlay = Omit<ListingOverlay, "listingAgency" | "notes" | "privateChecks" | "flagsCleared" | "clearances" | "area" | "slug" | "classification" | "withheldDistances"> & {
+export type PublicOverlay = Omit<ListingOverlay, "listingAgency" | "notes" | "privateChecks" | "flagsCleared" | "clearances" | "area" | "slug" | "classification" | "withheldDistances" | "ownImages"> & {
   classification: { reviewedBy: string | null; photos: PhotoClassification[] };
   withheldDistances?: { key: string }[];
 };

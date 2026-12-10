@@ -10,10 +10,10 @@ import type { ListingOverlay, PublicClearances, PublicOverlay, PublicSupplied, S
 import { SLUG_RE } from "../../../src/lib/listings/record.mts";
 
 /** Overlay fields that never leave the Mac (private review, internal notes, our checks). */
-export const PRIVATE_OVERLAY_KEYS = ["listingAgency", "notes", "privateChecks", "flagsCleared", "clearances", "area", "slug", "classification", "withheldDistances"] as const;
+export const PRIVATE_OVERLAY_KEYS = ["listingAgency", "notes", "privateChecks", "flagsCleared", "clearances", "area", "slug", "classification", "withheldDistances", "ownImages"] as const;
 
 /** Supplied facts the page shows; `hideDescription` leaves the supplied text out entirely (e.g. it carries contact details). */
-export function toPublicSupplied(s: SuppliedListing, images: { id: number; file: string }[], opts: { hideDescription?: boolean } = {}): PublicSupplied {
+export function toPublicSupplied(s: SuppliedListing, images: { id: number; file: string; fileEs?: string }[], opts: { hideDescription?: boolean } = {}): PublicSupplied {
   return {
     source: { provider: s.source.provider, providerRef: s.source.providerRef, updatedAt: s.source.updatedAt },
     condition: s.condition,

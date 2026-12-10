@@ -10,6 +10,7 @@ export const cardLabels = (d: Dictionary): CardLabels => ({
   types: d.properties.types,
   condition: d.properties.condition,
   specs: d.properties.specs,
+  render: d.properties.listing.renderBadge,
 });
 
 export const filterLabels = (d: Dictionary): FilterLabels => ({

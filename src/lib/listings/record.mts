@@ -7,7 +7,7 @@
 import type { PublishedListing } from "./types.ts";
 
 export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-export const MEDIA_FILE_RE = /^[a-z0-9-]+\.(?:jpg|webp|png)$/;
+export const MEDIA_FILE_RE = /^[a-z0-9-]+\.(?:jpg|webp|png|mp4)$/;
 
 export function recordProblems(r: unknown): string[] {
   const p: string[] = [];
@@ -25,7 +25,8 @@ export function recordProblems(r: unknown): string[] {
   else if (x.media.some((m) => !m || typeof m.file !== "string" || !MEDIA_FILE_RE.test(m.file) || typeof m.sha256 !== "string" || !/^[0-9a-f]{64}$/.test(m.sha256))) p.push("bad media entry");
   else if (s && Array.isArray(s.images)) {
     const files = new Set(x.media.map((m) => m.file));
-    if (s.images.some((i) => !files.has(i.file))) p.push("a photo without its media file");
+    if (s.images.some((i) => !files.has(i.file) || (i.fileEs !== undefined && !files.has(i.fileEs)))) p.push("a photo without its media file");
+    if (o?.film && (!files.has(o.film.file) || !files.has(o.film.poster) || (o.film.fileEs !== undefined && !files.has(o.film.fileEs)))) p.push("a film without its media files");
   }
   return p;
 }

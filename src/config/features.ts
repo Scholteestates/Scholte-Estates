@@ -1,15 +1,16 @@
 /**
  * Demo listings switch.
  *
- * `true`  — show the ten fictional, clearly labelled demo properties
- *           (authorised for the local preview only).
+ * `true`  — show the ten fictional, clearly labelled demo properties.
  * `false` — remove every demo fixture from the site: hero image, featured
  *           and new-build carousels, the property browser and detail pages.
  *
- * Set this to false (or replace the data source) before any public launch.
+ * Switched off on 2026-12-11 with the first real homes (owner: "replace the
+ * fake listings"). The home page now shows the real homes' showcase photos
+ * (overlay `showcase`, docs/listings-publishing.md).
  */
 export const demoListings = {
-  enabled: true,
+  enabled: false,
 } as const;
 
 /**
