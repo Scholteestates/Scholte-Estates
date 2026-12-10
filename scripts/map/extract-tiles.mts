@@ -15,7 +15,8 @@ import path from "node:path";
 type Box = { name: string; west: number; south: number; east: number; north: number; minZoom: number; maxZoom: number };
 type Regions = { boxes: Box[]; detail: { maxZoom: number; detailRadiusKm: number; centres: { id: string; lat: number; lng: number; radiusKm?: number }[] } };
 
-const BUILD = process.argv[2] ?? "https://build.protomaps.com/20261126.pmtiles";
+// Protomaps keeps daily builds for a short time only: pass a current one if this one is gone (404).
+const BUILD = process.argv[2] ?? "https://build.protomaps.com/20261209.pmtiles";
 const OUT = path.join(process.cwd(), "public", "map", "tiles");
 const regions = JSON.parse(readFileSync(path.join(process.cwd(), "scripts", "map", "regions.json"), "utf8")) as Regions;
 

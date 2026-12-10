@@ -1,10 +1,10 @@
 {
-  "source": "https://build.protomaps.com/20261126.pmtiles",
+  "source": "https://build.protomaps.com/20261209.pmtiles",
   "basemapVersion": "4.15.2",
-  "osmReplicationTime": "2026-11-26T04:00:00Z",
+  "osmReplicationTime": "2026-12-09T04:00:00Z",
   "attribution": "© OpenStreetMap contributors (ODbL) · Protomaps",
   "minZoom": 5,
   "maxZoom": 15,
-  "extractedAt": "2026-11-26T22:49:21.894Z",
-  "tiles": 1467
+  "extractedAt": "2026-12-10T22:49:41.466Z",
+  "tiles": 2831
 }

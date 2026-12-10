@@ -54,12 +54,16 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith(".json"))) {
     radiusM: a.radiusM,
     places: a.places,
     rejected: a.rejected ?? [],
+    ...((a.story ?? prev?.story) ? { story: a.story ?? prev?.story } : {}),
     research: {
       by: "Claude (AI research assistant) for Scholte Estates",
       method: "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only.",
     },
-    // Re-importing changed places resets approval: the user approves again.
-    approval: prev && JSON.stringify(prev.places) === JSON.stringify(a.places) ? prev.approval : { approvedBy: null, approvedAt: null },
+    // Re-importing changed places or a changed area text resets approval: the user approves again.
+    approval:
+      prev && JSON.stringify(prev.places) === JSON.stringify(a.places) && JSON.stringify(prev.story ?? null) === JSON.stringify(a.story ?? prev.story ?? null)
+        ? prev.approval
+        : { approvedBy: null, approvedAt: null },
   };
   writeFileSync(path.join(OUT, `${a.id}.json`), JSON.stringify(profile, null, 2) + "\n");
   imported.push(profile);

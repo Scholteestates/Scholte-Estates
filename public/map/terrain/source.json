@@ -1,0 +1,9 @@
+{
+  "source": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "zoom": 12,
+  "encoding": "terrarium",
+  "stepMetres": 0.25,
+  "seaFlattened": true,
+  "attribution": "Terrain: SRTM data courtesy of the U.S. Geological Survey; ETOPO1 (NOAA); Mapzen terrain tiles",
+  "extractedAt": "2026-12-10"
+}
