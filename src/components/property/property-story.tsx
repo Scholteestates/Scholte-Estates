@@ -363,7 +363,7 @@ export function PropertyStory({ v }: { v: StoryView }) {
             <h2 id="facts-h" className="mt-4 text-3xl leading-tight text-forest-900 md:text-4xl">
               {v.facts.overview}
             </h2>
-            {v.facts.descriptionSource && (
+            {v.facts.descriptionSource && v.facts.description.length > 0 && (
               <p className="mt-6 text-[0.7rem] font-semibold tracking-[0.16em] text-gold-600 uppercase">{v.facts.descriptionSource}</p>
             )}
             <div className={v.facts.description.length > 1 ? "mt-3 space-y-3 leading-relaxed text-muted" : "mt-6 text-lg leading-relaxed text-muted"}>

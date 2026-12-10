@@ -9,7 +9,8 @@
  * eligibility: every gate a listing must pass before it may be published. Real
  * listings are never published automatically.
  */
-import type { Approval, CatalogueEntry, Eligibility, SuppliedListing } from "../../../src/lib/listings/types.ts";
+import type { Approval, CatalogueEntry, Eligibility, ListingOverlay, SuppliedListing } from "../../../src/lib/listings/types.ts";
+import { toPublicClearances, usableEnergy, withClearances } from "./public.mts";
 
 export interface ReviewFlag {
   kind: "contact-details" | "duplicate" | "new-build-in-resale-network" | "agency-branding" | "data";
@@ -72,7 +73,10 @@ export function reviewFlags(s: SuppliedListing, others: SuppliedListing[] = []):
 
 /**
  * All gates for publication. `globalSwitch` is the site-wide switch for real
- * listings (off until the agency registration is complete and Christian turns it on).
+ * listings (realListings.publish). Christian confirmed on 2026-12-09 that the
+ * agency has every permission it needs to publish; what remains here are the
+ * per-home gates. A blocker is resolved with the developer or listing agency
+ * (docs/listings-publishing.md, "Who to contact"), never by editing the facts.
  */
 export function eligibility(
   s: SuppliedListing,
@@ -81,25 +85,36 @@ export function eligibility(
   currentHash: string,
   flags: ReviewFlag[],
   globalSwitch: boolean,
+  overlay?: Pick<ListingOverlay, "flagsCleared" | "hideSuppliedDescription" | "classification" | "clearances">,
 ): Eligibility {
   const b: string[] = [];
-  if (!globalSwitch) b.push("Real listings are switched off site-wide (agency registration and Christian's go first).");
+  const c = toPublicClearances(overlay?.clearances);
+  const reminders: string[] = [];
+  if (!globalSwitch) b.push("Real listings are switched off site-wide (realListings.publish in src/config/features.ts).");
   if (!entry || entry.status !== "active") b.push(entry?.status === "withdrawn" ? `Missing from the last valid feed since ${entry.missingSince}: withdrawn from marketing (not marked sold).` : entry?.status === "sold" ? "Marked sold." : "Not in the catalogue.");
   if (!s.source.licence) b.push("No publication licence recorded for this provider.");
   if (s.source.provider === "mlscosta") {
-    b.push("MLS Costa: written confirmation that our private catalogue counts as 'own CRM' (instructions §3.2) is not recorded yet.");
-    b.push("MLS Costa: availability, price and the commission shared are not yet confirmed with the listing agency (ask using its Agents Ref).");
+    if (s.condition === "new-build") b.push("New build in MLS Costa, which is for resales only: never publish (report it to MLS Costa).");
+    reminders.push("Before sending this home to a client, confirm availability, price and the commission shared with the listing agency (its Agents Ref).");
   } else if (s.restrictions === null || s.restrictions === undefined) {
     b.push(s.marketing === "special"
       ? "SP (Special) reference: developer restrictions apply but this feed format (Kyero v3) does not say which. Switch the feed to REDSP v4 or check the reference in the RedSP platform."
       : "Publication restrictions unknown: Kyero v3 has no restrictions field. Switch the feed to REDSP v4 or check the reference in the RedSP platform.");
   } else {
-    if (s.restrictions.website) b.push("The developer does not allow this home on agency websites.");
-    if (s.restrictions.mandatoryContract) b.push("A contract with the developer is required before marketing: record it first.");
+    if (s.restrictions.website && !c?.website) b.push("The developer does not allow this home on agency websites: ask the developer (through RedSP) for written permission, then record it (overlay clearances.website).");
+    if (s.restrictions.mandatoryContract && !c?.contract) b.push("A contract with the developer is required before marketing: sign it (through RedSP), then record it (overlay clearances.contract).");
   }
-  if (!s.energy || /^(x|)$/i.test(s.energy.consumption) || /^(x|)$/i.test(s.energy.emissions)) b.push("No usable energy rating supplied (required in property advertising).");
+  if (!usableEnergy(withClearances(s, c).energy)) b.push("No usable energy rating supplied (a letter A–G for consumption and emissions is required in property advertising): ask the developer or listing agency for the certificate.");
+  if (!s.priceEur) b.push("No price supplied.");
+  if (overlay && !overlay.classification.reviewedBy) b.push("Photos and story not reviewed by a person yet (approve records the reviewer).");
   if (!approval) b.push("Not approved by a person.");
   else if (approval.factsHash !== currentHash) b.push(`Approval of ${approval.approvedAt.slice(0, 10)} lapsed: the supplier changed price or facts since. Review again.`);
-  for (const f of flags) if (f.kind !== "agency-branding") b.push(`Review flag: ${f.message}`);
-  return { publishable: b.length === 0, blockers: b };
+  const cleared = new Set((overlay?.flagsCleared ?? []).map((c) => c.kind));
+  for (const f of flags) {
+    if (f.kind === "agency-branding") continue; // a manual check, part of the person's approval
+    if (f.kind === "contact-details" && overlay?.hideSuppliedDescription) continue; // the supplied text is not shown
+    if (f.kind === "duplicate" && cleared.has("duplicate")) continue; // checked by a person (overlay.flagsCleared)
+    b.push(`Review flag: ${f.message}`);
+  }
+  return { publishable: b.length === 0, blockers: b, reminders };
 }

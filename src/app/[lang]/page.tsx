@@ -90,7 +90,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     scene: all.find((p) => p.reference === a.scene)?.neighbourhood,
     homes: all
       .filter((p) => (a.towns as readonly string[]).includes(p.town))
-      .map((p) => ({ slug: p.slug, name: p.name, town: p.town, priceEur: p.priceEur, isDemo: p.isDemo })),
+      .map((p) => ({ slug: p.slug, name: p.localName?.[locale] ?? p.name, town: p.town, priceEur: p.priceEur, isDemo: p.isDemo })),
   }));
   const showAreas = areaEntries.some((a) => a.scene);
 

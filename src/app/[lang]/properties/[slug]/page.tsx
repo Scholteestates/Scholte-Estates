@@ -17,19 +17,31 @@ import { PropertyStory, type RoomLayout, type StoryPicture, type StoryView } fro
 import type { GalleryItem } from "@/components/property/story-gallery";
 import { areaForPlace } from "@/lib/areas";
 import { buildAreaSection } from "@/lib/areas/view";
+import { ImmersiveStory } from "@/components/property/immersive-story";
+import { getPublishedListing, listingMediaUrl } from "@/lib/listings/published";
+import { buildListingView, listingBasics } from "@/lib/listings/view";
 
 // Every property page is prerendered; render blocking so unknown slugs return a real 404.
 export const instant = false;
 
 export function generateStaticParams() {
+  // Published real homes and demo homes (getAllProperties holds both).
   const slugs = getAllProperties().map((p) => ({ slug: p.slug }));
-  // Keep one placeholder so the route still builds when demo listings are off.
+  // Keep one placeholder so the route still builds when there are no listings.
   return slugs.length ? slugs : [{ slug: "none" }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/properties/[slug]">) {
   const { locale, dict } = await resolveLocale(params);
   const { slug } = await params;
+  const real = getPublishedListing(slug);
+  if (real) {
+    // A published home: indexable, with its cover as the sharing image.
+    const b = listingBasics(real, locale);
+    const meta = pageMetadata(locale, dict, `/properties/${real.slug}`, `${b.name} · ${real.supplied.town}`);
+    const image = b.coverFile ? { url: listingMediaUrl(real.slug, b.coverFile), alt: b.coverAlt } : undefined;
+    return { ...meta, description: b.summary, openGraph: { ...meta.openGraph, description: b.summary, images: image ? [image] : undefined } };
+  }
   const p = getPropertyBySlug(slug);
   if (!p) return {};
   const meta = pageMetadata(locale, dict, `/properties/${p.slug}`, `${p.name} · ${p.town}`);
@@ -52,6 +64,15 @@ const LAYOUT_FOR_KIND: Record<string, RoomLayout> = { kitchen: "a", bedroom: "b"
 export default async function PropertyPage({ params }: PageProps<"/[lang]/properties/[slug]">) {
   const { locale, dict } = await resolveLocale(params);
   const { slug } = await params;
+
+  // A published real home: the same story builder as the private preview, without preview notices.
+  const real = getPublishedListing(slug);
+  if (real) {
+    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), unoptimized: false });
+    if (!built) notFound();
+    return built.kind === "immersive" ? <ImmersiveStory v={built.view} /> : <PropertyStory v={built.view} />;
+  }
+
   const p = getPropertyBySlug(slug);
   if (!p) notFound();
 

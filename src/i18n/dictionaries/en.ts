@@ -218,6 +218,8 @@ export const en = {
       "The homes shown here are fictional examples with AI-generated images and example prices. They are not for sale. Real listings will replace them soon.",
     aiImage: "AI-generated demo image",
     examplePrice: "Example price",
+    priceForType: "Price for this type of home",
+    askingPrice: "Asking price",
     viewDetails: "View details",
     viewAll: "View all properties",
     noListings:
@@ -251,6 +253,9 @@ export const en = {
       townhouse: "Townhouse",
       bungalow: "Bungalow",
       plot: "Plot",
+      penthouse: "Penthouse",
+      "country-house": "Country house",
+      other: "Property",
     },
     condition: {
       "new-build": "New-build",

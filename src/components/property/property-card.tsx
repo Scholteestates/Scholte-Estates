@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/properties/helpers";
 import { BathIcon, BedIcon, AreaIcon, PinIcon } from "../icons";
 import { DemoBadge } from "./demo-badge";
 
-export type CardLabels = Pick<Dictionary["properties"], "demoBadge" | "examplePrice" | "types" | "condition" | "specs">;
+export type CardLabels = Pick<Dictionary["properties"], "demoBadge" | "examplePrice" | "priceForType" | "askingPrice" | "types" | "condition" | "specs">;
 
 export function PropertyCard({
   property: p,
@@ -21,6 +21,7 @@ export function PropertyCard({
   sizes?: string;
 }) {
   const img = p.images[0];
+  const priceCaption = p.isDemo ? labels.examplePrice : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
   return (
     <article className="group relative flex h-full flex-col bg-ivory-50">
       <div className="relative aspect-[3/2] overflow-hidden bg-ivory-200">
@@ -49,7 +50,7 @@ export function PropertyCard({
         </p>
         <h3 className="mt-3 text-[1.75rem] leading-tight text-forest-900">
           <Link href={`/${locale}/properties/${p.slug}`} className="after:absolute after:inset-0">
-            {p.name}
+            {p.localName?.[locale] ?? p.name}
           </Link>
         </h3>
         <p className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[0.92rem] leading-snug text-muted">{p.title[locale]}</p>
@@ -74,7 +75,7 @@ export function PropertyCard({
         <div className="mt-3 flex items-end justify-between gap-3">
           <p>
             <span className="block font-serif text-2xl text-forest-900">{formatPrice(p.priceEur, locale)}</span>
-            {p.isDemo && <span className="text-[0.7rem] tracking-wide text-muted">{labels.examplePrice}</span>}
+            {priceCaption && <span className="text-[0.7rem] tracking-wide text-muted">{priceCaption}</span>}
           </p>
           <span aria-hidden="true" className="mb-1 inline-flex size-9 items-center justify-center rounded-full border border-gold-400 text-gold-600 transition-colors group-hover:bg-forest-800 group-hover:text-ivory-50">
             →

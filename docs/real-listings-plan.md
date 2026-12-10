@@ -94,34 +94,19 @@ link, validates it and only then reconciles:
 
 Tested with failed, empty, invalid, too-small and partly-dropped feeds.
 
-### Unattended daily updates (proposal, not built yet)
+### Publishing and unattended daily updates (built 2026-12-10)
 
-Requirement: the daily update must run when the Mac is off, and a failure must be
-notified. Today `sync.mts` runs only on the Mac.
-
-Proposed: **Netlify** (already paid, already hosting the site), no new provider:
-
-1. A **scheduled function** runs daily (e.g. 05:00 Spain). It has a 30-second limit,
-   so it only starts a **background function** (15-minute limit, 1 GB memory;
-   available on credit-based plans) with a shared secret.
-2. The background function downloads the feed with `REDSP_FEED_URL` from Netlify
-   environment variables (secret, functions scope only), runs the same validation and
-   reconciliation code as `sync.mts`, and keeps the catalogue, approvals and run log in
-   a private **Netlify Blobs** store (readable only through our own site, never served).
-3. **Alerts:** an email to christian@scholteestates.com when a download fails, a feed is
-   rejected, a large withdrawal needs approval, or an approved listing changed. A
-   watchdog check also alerts if there has been no successful run for 30 hours (catches
-   a schedule that silently stopped). Email is sent through the existing Google
-   Workspace account (SMTP with an app password stored as a Netlify secret), so no new
-   provider; this needs the user to create the app password.
-4. The site is rebuilt (build hook) only when a **published** listing changes or is
-   withdrawn, to save production-deploy credits.
-
-Cost estimate: compute is billed per GB-hour (10 credits each); one ~1–2 minute run a
-day at 1 GB is roughly 10 credits a month, plus a production deploy only when
-published listings change. Scheduled functions run only on the production deploy, so
-the function is tested on a deploy preview by calling it by hand, and starts its
-schedule only after a merge to `main` (with `realListings.publish` still off).
+Christian confirmed on 2026-12-09 that the agency has every permission it needs
+to publish; `realListings.publish` is on. Publication, the gates, the daily check
+of published homes (Netlify scheduled + background function, e-mail alerts,
+watchdog) and every command are described in
+[`listings-publishing.md`](listings-publishing.md); the one-time set-up (Netlify
+token, build hook, Netlify keys, Google app password; done 2026-12-10) in
+[`listings-setup.md`](listings-setup.md). Differences from the earlier proposal:
+the daily check watches **published** homes only (the full private catalogue stays
+on the Mac with `sync.mts`), the background function is started with a one-time
+token kept in the store instead of a shared secret, and text-only supplier changes
+are batched into the next rebuild (at most a week) to save credits.
 
 ### MLS Costa
 

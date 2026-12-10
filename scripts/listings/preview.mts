@@ -187,7 +187,7 @@ async function runBuild() {
       catalogue: entry,
       reviewFlags: flags,
       approval,
-      eligibility: eligibility(s, entry, approval, factsHash(s), flags, publishSwitch),
+      eligibility: eligibility(s, entry, approval, factsHash(s), flags, publishSwitch, o),
     });
   }
   await writeFile(path.join(dir, "stories.json"), JSON.stringify(built, null, 2));
@@ -196,7 +196,7 @@ async function runBuild() {
   for (const b of built) {
     lines.push(`## ${b.supplied.source.providerRef} · ${b.overlay.name.en}`, "");
     lines.push(`Source: ${b.supplied.source.feedName}, listing updated ${b.supplied.source.updatedAt}. Built ${b.builtAt}.`, "");
-    if (b.eligibility) lines.push(`**Publication:** ${b.eligibility.publishable ? "allowed" : "blocked"}`, "", ...b.eligibility.blockers.map((x) => `- ${x}`), "");
+    if (b.eligibility) lines.push(`**Publication:** ${b.eligibility.publishable ? "allowed" : "blocked"}`, "", ...b.eligibility.blockers.map((x) => `- ${x}`), ...(b.eligibility.reminders ?? []).map((x) => `- Reminder: ${x}`), "");
     const chapters = b.overlay.chapters.map((c) => c.kind).join(", ") || "none";
     lines.push(`Chapters shown: arrival, ${chapters}, facts, gallery (${b.supplied.images.length} images).`, "");
     for (const area of ["licence", "facts", "photos", "chapters", "area", "text", "consistency"] as const) {

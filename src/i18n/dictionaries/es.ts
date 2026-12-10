@@ -220,6 +220,8 @@ export const es: Dictionary = {
       "Las viviendas que se muestran son ejemplos ficticios con imágenes generadas por IA y precios de ejemplo. No están en venta. Pronto las sustituiremos por anuncios reales.",
     aiImage: "Imagen de demostración generada por IA",
     examplePrice: "Precio de ejemplo",
+    priceForType: "Precio de este tipo de vivienda",
+    askingPrice: "Precio de venta",
     viewDetails: "Ver detalles",
     viewAll: "Ver todas las propiedades",
     noListings:
@@ -253,6 +255,9 @@ export const es: Dictionary = {
       townhouse: "Adosado",
       bungalow: "Bungalow",
       plot: "Parcela",
+      penthouse: "Ático",
+      "country-house": "Casa de campo",
+      other: "Inmueble",
     },
     condition: {
       "new-build": "Obra nueva",

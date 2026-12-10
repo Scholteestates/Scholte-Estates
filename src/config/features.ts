@@ -13,11 +13,13 @@ export const demoListings = {
 } as const;
 
 /**
- * Real provider listings (RedSP, MLS Costa) on the public site. Off until the
- * agency registration is complete and Christian switches it on; even then each
- * listing also needs a manual approval and must pass every gate in
- * scripts/listings/lib/review.mts (restrictions, energy rating, active in feed).
+ * Real provider listings (RedSP, MLS Costa) on the public site. Switched on
+ * 2026-12-09: Christian confirmed the agency has every permission it needs to
+ * publish. Each home still needs a manual approval, must pass every gate in
+ * scripts/listings/lib/review.mts (restrictions, energy rating, active in feed)
+ * and is published from the private store with scripts/listings/publish.mts
+ * (docs/listings-publishing.md). Off = no real listing renders anywhere.
  */
 export const realListings = {
-  publish: false,
+  publish: true,
 } as const;

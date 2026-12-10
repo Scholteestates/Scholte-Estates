@@ -94,3 +94,8 @@ process, so the next release starts with the lesson.
   feed, photos). Branch was force-pushed clean. Stage by name; check ignores.
 - 2026-11-26 — Dev server can serve stale CSS after edits; if a style change
   does not show, restart it with preview_stop / preview_start.
+- 2026-12-10 — Production builds now read published homes from Netlify Blobs
+  (`netlify/plugins/published-listings`). On every deploy preview, check the
+  log line "Published listings: N home(s) … from the "listings-preview" store".
+  If it says "could not be read", stop: a production build would fail. Builds
+  without a new commit (build hook, API) always run (netlify.toml `ignore`).

@@ -77,6 +77,7 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
             </h2>
             <ul className="mt-2 list-disc space-y-1 pl-4 text-muted">
               {(e?.blockers ?? ["Not evaluated."]).map((b) => <li key={b}>{b}</li>)}
+              {(e?.reminders ?? []).map((r) => <li key={r}>Reminder: {r}</li>)}
             </ul>
             {listing.reviewFlags && listing.reviewFlags.length > 0 && (
               <>

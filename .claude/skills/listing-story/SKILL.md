@@ -6,9 +6,11 @@ description: Turn a provider listing (RedSP or MLS Costa Kyero XML feed, or an o
 # Listing story: feed → reviewed property story
 
 Read `docs/real-listings-plan.md` first (§0: live RedSP subscription,
-7 Dec 2026). Publication waits for the estate-agent registration, the REDSP v4
-restrictions and Christian's approval; everything stays private and local
-until every gate in `scripts/listings/lib/review.mts` passes.
+7 Dec 2026), and `docs/listings-publishing.md` for publication. Christian
+confirmed all permissions on 2026-12-09; a home is published only when every
+gate in `scripts/listings/lib/review.mts` passes (developer restrictions or
+contract, energy rating, review flags, his approval). Start a batch of
+references with `node scripts/listings/publish.mts check REF...`.
 
 Daily data: `node scripts/listings/sync.mts run` (feed link from `.env.local`,
 never logged or committed); add a listing to the preview with
@@ -65,15 +67,22 @@ send desktop + mobile screenshots and a short scroll recording (Playwright
 script pattern in the scratchpad history: screenshots per viewport, video of
 scrolling chapters → facts → gallery). List the gap report's main items.
 
-## 5. Publishing (only when licensed)
+## 5. Publishing
 
-Record the licence clause and date in `source.licence`, switch the listing
-from preview to the public data source, keep labels, and release with the
-**release** skill. When the first real listing goes live, set
-`demoListings.enabled = false` (`src/config/features.ts`).
+After Christian's review: `sync.mts approve --provider … --ref … --by "Christian
+Scholte"` (also marks the photo labels reviewed), then `publish.mts publish
+REF... --to live --yes` (private Blobs store → one production build), then
+check `/en|es/properties/<slug>`. A blocker the developer or listing agency
+resolves in writing goes in the overlay `clearances` (who, what, when). Never
+move provider data or photos into Git or `public/`. When the first real listing
+goes live, set `demoListings.enabled = false` (`src/config/features.ts`) in the
+same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-09 — Christian: "I have all permissions I need". Do not re-ask about
+  registration or MLS own-CRM; per-home blockers go to the developer or listing
+  agency (the intake check lists whom to ask).
 - 2026-12-07 — RedSP appends the agency account number as a bare "(1223)" line
   to descriptions; the reader strips it. Floor plans can match a listing's plot
   and built area exactly and still be one of several units: keep them "example".

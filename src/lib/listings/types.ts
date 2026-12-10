@@ -148,6 +148,8 @@ export interface Approval {
 export interface Eligibility {
   publishable: boolean;
   blockers: string[];
+  /** Not blocking: things to do before sending the home to a client. */
+  reminders?: string[];
 }
 
 export type PhotoRoom =
@@ -243,6 +245,46 @@ export interface ListingOverlay {
   /** Questions still open for the buyer, shown with the facts (e.g. what the price includes). */
   openQuestions?: Text[];
   notes?: string[];
+  /** Public web address (slug), fixed at first publication; derived from type, town and reference when absent. */
+  slug?: string;
+  /** Listed first among the homes on the home page and in the property list. */
+  featured?: boolean;
+  /**
+   * Review flags a person has checked and cleared, with how (e.g. "not a
+   * duplicate: other unit of the same development"). A new build in the MLS
+   * resale network can never be cleared.
+   */
+  flagsCleared?: { kind: string; note: string; by: string; at: string }[];
+  /** Leave the supplied description off the page (e.g. it carries another agency's contact details). */
+  hideSuppliedDescription?: boolean;
+  /**
+   * Feed blockers resolved in writing with the developer or the listing agency
+   * (docs/listings-publishing.md, "Who to contact"). Recorded by a person from
+   * a written answer; never inferred. A new build in the MLS resale network
+   * cannot be cleared.
+   */
+  clearances?: {
+    /** Written permission to show the home on our website although the feed restricts it. */
+    website?: Clearance;
+    /** The developer's collaboration contract is signed (RedSP "mandatory contract"). */
+    contract?: Clearance;
+    /** Energy rating confirmed by the developer or listing agency when the feed has none. */
+    energy?: Clearance & { consumption: string; emissions: string };
+  };
+}
+
+/** Who confirmed what in writing, and when. */
+export interface Clearance {
+  note: string;
+  by: string;
+  at: string;
+}
+
+/** Clearances as kept with a published home: dates only, no notes. */
+export interface PublicClearances {
+  website?: string;
+  contract?: string;
+  energy?: { consumption: string; emissions: string; at: string };
 }
 
 /** Background of a scene: our ivory, the darker forest green or the logo beige. */
@@ -299,4 +341,92 @@ export interface BuiltListing {
   reviewFlags?: { kind: string; message: string }[];
   approval?: Approval;
   eligibility?: Eligibility;
+}
+
+// ---------------------------------------------------------------- published listings
+
+/**
+ * Supplied facts a public page may show: a whitelist. Never the address,
+ * provider ids, licence text, feed names or provider photo links.
+ */
+export type PublicSupplied = Pick<
+  SuppliedListing,
+  | "condition"
+  | "type"
+  | "typeSupplied"
+  | "town"
+  | "province"
+  | "locationDetail"
+  | "coordinates"
+  | "locationPrecision"
+  | "priceEur"
+  | "priceToEur"
+  | "bedrooms"
+  | "bathrooms"
+  | "builtM2"
+  | "usefulM2"
+  | "plotM2"
+  | "terraceM2"
+  | "pool"
+  | "parkingSpaces"
+  | "energy"
+  | "description"
+  | "features"
+  | "distances"
+  | "delivery"
+  | "feedFormat"
+> & {
+  source: Pick<ListingSource, "provider" | "providerRef" | "updatedAt">;
+  /** Our published copies only (see PublishedMedia). */
+  images: { id: number; file: string }[];
+};
+
+/**
+ * Our story as published: every private field removed by name
+ * (scripts/listings/lib/public.mts PRIVATE_OVERLAY_KEYS: listing agency, notes,
+ * private checks, cleared-flag notes, slug, internal classifier names, omitted
+ * photos and the reasons for withheld distances). Keep both lists in step.
+ */
+export type PublicOverlay = Omit<ListingOverlay, "listingAgency" | "notes" | "flagsCleared" | "clearances" | "area" | "slug" | "classification" | "withheldDistances"> & {
+  classification: { reviewedBy: string | null; photos: PhotoClassification[] };
+  withheldDistances?: { key: string }[];
+};
+
+/** One published photo: our re-encoded copy (metadata stripped), served from /listing-media/<slug>/<file>. */
+export interface PublishedMedia {
+  /** Photo id from the feed, as used by the overlay. */
+  id: number;
+  file: string;
+  width: number;
+  height: number;
+  bytes: number;
+  sha256: string;
+}
+
+/**
+ * A home on the public website. Stored privately on Netlify (Blobs, never in
+ * Git) by `scripts/listings/publish.mts` after approval, read by every build
+ * (`scripts/listings/fetch-published.mjs`) and kept current by the daily check.
+ */
+export interface PublishedListing {
+  schema: 1;
+  slug: string;
+  provider: Provider;
+  ref: string;
+  publishedAt: string;
+  approvedBy: string;
+  approvedAt: string;
+  /** Supplier facts hash at approval (scripts/listings/lib/feed.mts factsHash). */
+  approvedFactsHash: string;
+  /** Last change to this record: publication, re-publication or a daily supplier update. */
+  updatedAt: string;
+  /** Last daily check that found the listing in a valid feed and still allowed. */
+  checkedAt: string;
+  /** Supplier facts changed after approval (applied as supplied): a person re-reads the story. */
+  needsReview?: { since: string; changes: string[] };
+  /** Feed blockers resolved in writing (dates only); the daily check honours them. */
+  clearances?: PublicClearances;
+  supplied: PublicSupplied;
+  overlay: PublicOverlay;
+  media: PublishedMedia[];
 }

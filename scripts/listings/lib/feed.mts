@@ -92,6 +92,12 @@ const TYPES: Record<string, string> = {
   villa: "villa",
   semidetached: "villa",
   "semidetached villa": "villa",
+  "semi detached": "villa",
+  "penthouse penthouse": "penthouse",
+  "country house": "country-house",
+  finca: "country-house",
+  "quad villa": "townhouse",
+  land: "plot",
   "town house": "townhouse",
   townhouse: "townhouse",
   quad: "townhouse",
@@ -175,7 +181,7 @@ export const MLSCOSTA_LICENCE = {
     "Never share the feed link and never send these listings directly to property portals.",
     "No other agency's contact details or branding in descriptions or photos.",
     "Confirm availability, price and the commission shared with the listing agency (its Agents Ref) before sending a home to a client.",
-    "Our private catalogue as 'own CRM' (§3.2): ask MLS Costa to confirm in writing before publishing.",
+    "Publication permissions: confirmed by Christian Scholte on 2026-12-09 ('I have all permissions I need'). Our private catalogue is the agency's own system (§3.2); publication goes from there to our website only.",
   ],
 };
 
@@ -188,7 +194,7 @@ export const REDSP_LICENCE = {
     "Keep supplied prices and characteristics unchanged; our text adds context only.",
     "Never share the feed link or let other agencies copy the listings.",
     "SP (Special) references carry developer restrictions; check each before publishing.",
-    "The agency must be legally constituted to intermediate (registration in progress).",
+    "Publication permissions: confirmed by Christian Scholte on 2026-12-09 ('I have all permissions I need'). Per-home developer restrictions (website, mandatory contract) still apply and are checked daily.",
   ],
 };
 

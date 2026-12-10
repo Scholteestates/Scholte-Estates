@@ -585,37 +585,39 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
               </div>
             )}
 
-            <details className="group mt-12 border-t border-ivory-300 pt-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-forest-900">
-                <span>
-                  <span className="block text-2xl">{v.facts.descriptionTitle}</span>
-                  <span className="mt-1 block text-[0.7rem] font-semibold tracking-[0.16em] text-gold-600 uppercase">{v.facts.descriptionSource}</span>
-                </span>
-                <span aria-hidden="true" className="text-2xl text-gold-500 transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <div className="mt-5 space-y-3 leading-relaxed text-muted">
-                {v.facts.description.map((b, i) =>
-                  b.kind === "h" ? (
-                    <h4 key={i} className="pt-3 font-serif text-xl text-forest-900">
-                      {b.text}
-                    </h4>
-                  ) : b.kind === "ul" ? (
-                    <ul key={i} className="space-y-1.5">
-                      {b.items.map((it) => (
-                        <li key={it} className="flex gap-3">
-                          <span aria-hidden="true" className="mt-[0.7em] block h-px w-3 shrink-0 bg-gold-500" />
-                          {it}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p key={i}>{b.text}</p>
-                  ),
-                )}
-              </div>
-            </details>
+            {v.facts.description.length > 0 && (
+              <details className="group mt-12 border-t border-ivory-300 pt-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-forest-900">
+                  <span>
+                    <span className="block text-2xl">{v.facts.descriptionTitle}</span>
+                    <span className="mt-1 block text-[0.7rem] font-semibold tracking-[0.16em] text-gold-600 uppercase">{v.facts.descriptionSource}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-2xl text-gold-500 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div className="mt-5 space-y-3 leading-relaxed text-muted">
+                  {v.facts.description.map((b, i) =>
+                    b.kind === "h" ? (
+                      <h4 key={i} className="pt-3 font-serif text-xl text-forest-900">
+                        {b.text}
+                      </h4>
+                    ) : b.kind === "ul" ? (
+                      <ul key={i} className="space-y-1.5">
+                        {b.items.map((it) => (
+                          <li key={it} className="flex gap-3">
+                            <span aria-hidden="true" className="mt-[0.7em] block h-px w-3 shrink-0 bg-gold-500" />
+                            {it}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p key={i}>{b.text}</p>
+                    ),
+                  )}
+                </div>
+              </details>
+            )}
           </div>
 
           <aside className="lg:col-span-5">

@@ -23,8 +23,9 @@ import { mkdir, readFile, readdir, rename, rm, stat, writeFile, appendFile } fro
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Approval, CatalogueEntry, SuppliedListing } from "../../src/lib/listings/types.ts";
-import { child, factsHash, normalise, readFeed, txt } from "./lib/feed.mts";
+import { factsHash, normalise, txt } from "./lib/feed.mts";
 import { reviewFlags } from "./lib/review.mts";
+import { FEED_LIMITS, FeedRejected, validateFeed } from "./lib/validate.mts";
 
 const [, , command, ...rest] = process.argv;
 const args: Record<string, string[]> = {};
@@ -50,10 +51,7 @@ const files = {
   images: path.join(base, "images"),
 };
 
-/** Validation thresholds (see the safety rules above). */
-const MIN_BYTES = 100_000;
-const MIN_PROPERTIES = 100;
-const MIN_RATIO_OF_LAST = 0.7; // a feed with < 70% of the last valid count is suspicious
+/** Validation thresholds (see the safety rules above and lib/validate.mts). */
 const MAX_WITHDRAW_RATIO = 0.3; // withdrawing > 30% of active listings at once needs --accept-large-change
 const KEEP_SNAPSHOTS = 7;
 
@@ -74,8 +72,6 @@ function envValue(key: string): string | undefined {
   }
   return undefined;
 }
-
-class FeedRejected extends Error {}
 
 async function download(target: string) {
   const key = provider === "redsp" ? "REDSP_FEED_URL" : "MLSCOSTA_FEED_URL";
@@ -103,21 +99,11 @@ async function runSync() {
     if (one("file")) await writeFile(incoming, await readFile(path.resolve(one("file")!)));
     else await download(incoming);
 
-    // 2. Validate before touching anything.
+    // 2. Validate before touching anything (lib/validate.mts, shared with the daily check).
     const size = (await stat(incoming)).size;
-    if (size < MIN_BYTES) throw new FeedRejected(`feed too small (${size} bytes)`);
-    const xml = await readFile(incoming, "utf8");
-    if (!/^\s*<\?xml|^\s*<root/.test(xml)) throw new FeedRejected("not an XML feed");
-    const feed = readFeed(xml);
-    if (!feed.format) throw new FeedRejected("unknown feed format");
+    if (size < FEED_LIMITS.MIN_BYTES) throw new FeedRejected(`feed too small (${size} bytes)`);
+    const feed = validateFeed(await readFile(incoming, "utf8"), catalogue.lastValidCount);
     const props = feed.properties;
-    if (props.length < MIN_PROPERTIES) throw new FeedRejected(`only ${props.length} properties (minimum ${MIN_PROPERTIES})`);
-    if (catalogue.lastValidCount && props.length < catalogue.lastValidCount * MIN_RATIO_OF_LAST)
-      throw new FeedRejected(`only ${props.length} properties, under ${Math.round(MIN_RATIO_OF_LAST * 100)}% of the last valid feed (${catalogue.lastValidCount})`);
-    const refs = props.map((p) => txt(p, "ref"));
-    const incomplete = props.filter((p) => !txt(p, "ref") || !Number(txt(p, "price")) || !child(p, "images")).length;
-    if (incomplete > props.length * 0.05) throw new FeedRejected(`${incomplete} properties without reference, price or photos`);
-    if (new Set(refs).size !== refs.length) throw new FeedRejected("duplicate references in the feed");
 
     // 3. Reconcile against the catalogue.
     const readAt = now();
@@ -228,8 +214,16 @@ async function runApprove(revoke = false) {
     const e = c.entries[ref];
     if (!e) throw new Error(`${ref} is not in the catalogue`);
     if (!one("by")) throw new Error("--by <name> is required");
+    // Approval covers the whole story the person read: facts, photos and their labels.
+    const overlayFile = path.join(base, "overlays", `${ref}.json`);
+    if (!existsSync(overlayFile)) throw new Error(`${ref} has no story yet (overlays/${ref}.json): write it and review the preview before approving`);
+    const overlay = JSON.parse(await readFile(overlayFile, "utf8")) as { classification: { reviewedBy: string | null } };
+    if (!overlay.classification.reviewedBy) {
+      overlay.classification.reviewedBy = one("by")!;
+      await writeJson(overlayFile, overlay);
+    }
     approvals[ref] = { ref, approvedBy: one("by")!, approvedAt: now(), factsHash: e.factsHash };
-    console.log(`approved ${ref} by ${one("by")} (lapses if the supplier facts change)`);
+    console.log(`approved ${ref} by ${one("by")} (story and photo labels marked reviewed; lapses if the supplier facts change)`);
   }
   await writeJson(files.approvals, approvals);
 }
