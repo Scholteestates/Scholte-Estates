@@ -23,6 +23,8 @@ export function HeroCarousel({
   backLabel,
   planSrc,
   layout = "full",
+  lead,
+  viewing,
   labels,
 }: {
   start: string;
@@ -33,7 +35,11 @@ export function HeroCarousel({
   backLabel: string;
   planSrc?: string;
   /** "framed": small supplied photos shown near their own size beside the text instead of full-bleed. */
-  layout?: "full" | "framed";
+  layout?: "full" | "framed" | "cover" | "editorial";
+  /** One supporting line under the headline (editorial layout). */
+  lead?: string;
+  /** Label of a "request a private viewing" link to the enquiry panel. */
+  viewing?: string;
   labels: { prev: string; next: string; count: string; viewPhotos: string; viewPlan: string; explore: string };
 }) {
   const { items, open } = useViewer();
@@ -45,6 +51,8 @@ export function HeroCarousel({
 
   const btn = "inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors";
   const startIndex = items.findIndex((x) => x.src === start);
+  /** "\n" in the headline breaks it into lines that rise one after another. */
+  const lines = headline.split("\n");
   const controls = (
     <div className="flex items-center gap-2">
       <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className="grid size-11 place-items-center rounded-full bg-forest-950/65 text-lg text-ivory-50 backdrop-blur-sm hover:bg-forest-950">
@@ -58,6 +66,73 @@ export function HeroCarousel({
       </button>
     </div>
   );
+
+  if (layout === "editorial") {
+    /* The photograph at its own proportions, never wider than the screen height allows (small supplied photos stay sharp), with identity and actions on ivory below: nothing covers the house. */
+    const width = "mx-auto w-full max-w-[calc(68svh*800/515)]";
+    return (
+      <div className="bg-ivory-50">
+        <div className="container-page pt-3 md:pt-5">
+          <div className={width}>
+            <div className="mb-3 flex justify-end">
+              <Link href={backHref} className="rounded-full border border-ivory-300 px-3.5 py-1.5 text-xs text-forest-900 hover:border-forest-900">
+                <span aria-hidden="true">←</span> {backLabel}
+              </Link>
+            </div>
+            <div className={`relative aspect-[800/515] overflow-hidden ${plan ? "bg-white" : "bg-ivory-200"}`}>
+              <Image
+                key={it.src}
+                src={it.src}
+                alt={it.alt}
+                fill
+                preload={it.src === start}
+                unoptimized={it.unoptimized}
+                sizes="(min-width: 1280px) 1000px, 100vw"
+                className={`${i === startIndex ? "hero-image" : "swap-in"} ${plan ? "object-contain" : "object-cover"}`}
+              />
+              {it.badge && <span className="absolute top-3 left-3 rounded-full bg-forest-950/80 px-3 py-1 text-[0.62rem] font-semibold tracking-[0.16em] text-ivory-50 uppercase backdrop-blur-sm">{it.badge}</span>}
+              <div className="absolute right-3 bottom-3">{controls}</div>
+            </div>
+            <div className="hero-in grid gap-6 pt-7 pb-8 md:pt-9 lg:grid-cols-12 lg:items-end lg:gap-10">
+              <div className="lg:col-span-7">
+                <p className="hero-eyebrow text-[0.7rem] font-semibold tracking-[0.22em] text-gold-600 uppercase">{eyebrow}</p>
+                <h1 className="mt-3 text-[2.4rem] leading-[1.04] text-forest-900 md:text-[3.5rem] xl:text-[4rem]">
+                  {lines.map((ln, n) => (
+                    <span key={n} className="hero-line block overflow-hidden pb-[0.06em]">
+                      <span>{ln}</span>
+                    </span>
+                  ))}
+                </h1>
+                {lead && <p className="hero-lead mt-3 max-w-xl text-lg leading-relaxed text-forest-900/80">{lead}</p>}
+                <p className="hero-lead mt-3 flex items-center gap-2 text-sm text-muted">
+                  <PinIcon className="size-4 shrink-0 text-gold-500" />
+                  {place}
+                </p>
+              </div>
+              <div className="hero-search flex flex-wrap gap-2.5 lg:col-span-5 lg:justify-end">
+                <button type="button" onClick={(e) => open(it.src, e.currentTarget)} className={`${btn} bg-forest-900 text-ivory-50 hover:bg-forest-800`}>
+                  {labels.viewPhotos} <span className="font-normal tabular-nums opacity-70">{total}</span>
+                </button>
+                {viewing && (
+                  <a href="#facts" className={`${btn} bg-gold-400 text-forest-950 hover:bg-gold-300`}>
+                    {viewing}
+                  </a>
+                )}
+                {planSrc && (
+                  <button type="button" onClick={(e) => open(planSrc, e.currentTarget)} className={`${btn} border border-forest-900/30 text-forest-900 hover:border-forest-900`}>
+                    {labels.viewPlan}
+                  </button>
+                )}
+                <a href="#overview" className={`${btn} text-forest-900 underline decoration-gold-400 underline-offset-[6px]`}>
+                  {labels.explore} <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (layout === "framed") {
     return (
@@ -119,8 +194,15 @@ export function HeroCarousel({
     );
   }
 
+  const cover = layout === "cover";
   return (
-    <div className="relative h-[60svh] min-h-[24rem] overflow-hidden bg-forest-950 md:h-[calc(100svh-6.75rem-11rem)] md:min-h-[28rem] lg:h-[calc(100svh-7.25rem-9.5rem)]">
+    <div
+      className={`relative overflow-hidden bg-forest-950 ${
+        cover
+          ? "h-[calc(100svh-4.5rem)] min-h-[30rem] md:h-[calc(100svh-6.75rem)] md:min-h-[34rem] lg:h-[calc(100svh-7.25rem)]"
+          : "h-[60svh] min-h-[24rem] md:h-[calc(100svh-6.75rem-11rem)] md:min-h-[28rem] lg:h-[calc(100svh-7.25rem-9.5rem)]"
+      }`}
+    >
       <div className={`absolute inset-0 ${plan ? "bg-white" : ""}`}>
         <Image
           key={it.src}
@@ -130,11 +212,18 @@ export function HeroCarousel({
           preload={it.src === start}
           unoptimized={it.unoptimized}
           sizes="100vw"
-          className={`${i === startIndex ? "hero-image" : "swap-in"} ${plan ? "object-contain" : "object-cover object-[50%_72%]"}`}
+          className={`${i === startIndex ? "hero-image" : "swap-in"} ${plan ? "object-contain" : cover ? "object-cover object-[50%_60%]" : "object-cover object-[50%_72%]"}`}
         />
       </div>
       {/* Local gradients: under the text (bottom left) and the top bar only. */}
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-forest-950/80 via-forest-950/35 to-transparent md:bg-[radial-gradient(ellipse_75%_110%_at_0%_100%,rgb(16_32_24/0.88),rgb(16_32_24/0.55)_45%,transparent_80%)]" />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-x-0 bottom-0 ${
+          cover
+            ? "h-[80%] bg-[linear-gradient(to_top,rgb(16_32_24/0.92),rgb(16_32_24/0.62)_35%,rgb(16_32_24/0.2)_70%,transparent)]"
+            : "h-[62%] bg-gradient-to-t from-forest-950/80 via-forest-950/35 to-transparent md:bg-[radial-gradient(ellipse_75%_110%_at_0%_100%,rgb(16_32_24/0.88),rgb(16_32_24/0.55)_45%,transparent_80%)]"
+        }`}
+      />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-forest-950/45 to-transparent" />
 
       {/* Top bar: what this image is, and the way back. */}
@@ -150,12 +239,14 @@ export function HeroCarousel({
 
       <div className="absolute inset-x-0 bottom-0">
         <div className="container-page flex flex-col gap-5 pb-6 md:flex-row md:items-end md:justify-between md:pb-9">
-          <div className="hero-in max-w-2xl">
+          <div className={`hero-in ${cover ? "max-w-4xl" : "max-w-2xl"}`}>
             <p className="hero-eyebrow text-[0.7rem] font-semibold tracking-[0.22em] text-ivory-100 uppercase drop-shadow">{eyebrow}</p>
-            <h1 className="mt-3 text-[2.4rem] leading-[1] text-ivory-50 md:text-6xl xl:text-[4.25rem]">
-              <span className="hero-line">
-                <span>{headline}</span>
-              </span>
+            <h1 className={`mt-3 text-ivory-50 ${cover ? "text-[2.9rem] leading-[0.95] md:text-7xl xl:text-[6.5rem] xl:leading-[0.9]" : "text-[2.4rem] leading-[1] md:text-6xl xl:text-[4.25rem]"}`}>
+              {lines.map((ln, n) => (
+                <span key={n} className="hero-line block overflow-hidden pb-[0.06em]">
+                  <span>{ln}</span>
+                </span>
+              ))}
             </h1>
             <p className="hero-lead mt-3 flex items-center gap-2 text-sm text-ivory-100 md:text-base">
               <PinIcon className="size-4 shrink-0 text-gold-300" />

@@ -265,7 +265,7 @@ export function ViewerButton({ src, className, children }: { src?: string; class
 }
 
 /** The gallery grid with filters by kind; each thumbnail opens the shared viewer. */
-export function GalleryGrid() {
+export function GalleryGrid({ large = false }: { large?: boolean }) {
   const { items, labels, open } = useViewer();
   const [filter, setFilter] = useState<"all" | ViewerItem["group"]>("all");
   const shown = items.map((it, i) => ({ it, i })).filter(({ it }) => filter === "all" || it.group === filter);
@@ -281,7 +281,8 @@ export function GalleryGrid() {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2" role="group">
+      {/* A single image type needs no filter: "All" and "Photographs" would be the same set. */}
+      <div className={`flex flex-wrap gap-2 ${filters.length > 2 ? "" : "hidden"}`} role="group">
         {filters.map(([g, text, n]) => (
           <button
             key={g}
@@ -294,17 +295,17 @@ export function GalleryGrid() {
           </button>
         ))}
       </div>
-      <ul className="mt-6 grid grid-cols-3 gap-2 md:grid-cols-4 md:gap-3 lg:grid-cols-6">
+      <ul className={`grid ${filters.length > 2 ? "mt-6" : ""} ${large ? "grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-5" : "grid-cols-3 gap-2 md:grid-cols-4 md:gap-3 lg:grid-cols-6"}`}>
         {shown.map(({ it, i }) => (
           <li key={it.src}>
             <button type="button" onClick={(e) => open(it.src, e.currentTarget)} aria-label={fill(labels.open, { n: i + 1, total: items.length, title: it.label })} className="group block w-full text-left">
               <span className={`relative block aspect-[3/2] overflow-hidden ${it.group === "plan" ? "bg-white" : "bg-ivory-200"}`}>
-                <Image src={it.src} alt="" fill unoptimized={it.unoptimized} sizes="(min-width: 1024px) 200px, 33vw" className={`${it.group === "plan" ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.03]`} />
+                <Image src={it.src} alt="" fill unoptimized={it.unoptimized} sizes={large ? "(min-width: 1024px) 300px, 50vw" : "(min-width: 1024px) 200px, 33vw"} className={`${it.group === "plan" ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.03]`} />
                 {it.badge && (
                   <span className="absolute top-1.5 left-1.5 rounded-full bg-forest-900/80 px-1.5 py-0.5 text-[0.5rem] font-semibold tracking-[0.1em] text-ivory-50 uppercase">{it.badge}</span>
                 )}
               </span>
-              <span className="mt-1.5 flex items-baseline gap-2 text-[0.7rem]">
+              <span className={`mt-1.5 flex items-baseline gap-2 ${large ? "text-sm" : "text-[0.7rem]"}`}>
                 <span className="font-serif text-gold-600 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-forest-900 group-hover:underline group-hover:decoration-gold-400 group-hover:underline-offset-4">{it.label}</span>
               </span>
