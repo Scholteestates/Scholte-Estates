@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { PropertyImage } from "@/lib/properties/types";
 
 const INTERVAL = 8000;
 
+/** A hero photo of one of our homes: the caption names the home and links to it. */
+export type HeroSlide = PropertyImage & { link?: { href: string; label: string } };
+
 /**
- * Hero background: a few demo images cross-fading slowly, each with a gentle
- * pan. A pause control is always available; with reduced motion the first
- * image stays still and nothing advances.
+ * Hero background: a few photos of our homes cross-fading slowly, each with a
+ * gentle pan, and a small link to the home in view. A pause control is always
+ * available; with reduced motion the first image stays still and nothing
+ * advances.
  */
 export function HeroSlideshow({
   images,
@@ -19,7 +24,7 @@ export function HeroSlideshow({
   playLabel,
   caption,
 }: {
-  images: PropertyImage[];
+  images: HeroSlide[];
   locale: Locale;
   pauseLabel: string;
   playLabel: string;
@@ -96,7 +101,17 @@ export function HeroSlideshow({
             ))}
           </div>
         )}
-        {caption && <p className="hidden text-[0.65rem] tracking-wide text-ivory-100/75 md:block">{caption}</p>}
+        {images[index]?.link ? (
+          <Link
+            key={index}
+            href={images[index].link.href}
+            className="swap-in hidden items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-ivory-50/90 uppercase [text-shadow:0_1px_10px_rgba(0,0,0,0.45)] hover:text-gold-300 md:inline-flex"
+          >
+            {images[index].link.label} <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          caption && <p className="hidden text-[0.65rem] tracking-wide text-ivory-100/75 md:block">{caption}</p>
+        )}
       </div>
     </>
   );

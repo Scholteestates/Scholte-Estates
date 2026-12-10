@@ -115,6 +115,23 @@ Each section answers a different buyer question and uses a distinct composition.
 
 Quiet sections (2, 4 and 6) alternate with the stronger moments (1, 3, 5 and the contact panel).
 
+### Real homes on the home page (11 Dec 2026)
+
+The owner asked to replace the demo homes and lead with "the most expensive
+and good looking properties and images". The six sections stay as approved;
+their content now comes from the published homes' `showcase`
+(docs/listings-publishing.md):
+
+- **Hero:** one real photograph per top home (up to four, in rank order), each
+  with a small link naming the home ("Villa · Polop →") on desktop.
+- **Approach:** two photos of one home, its name linked underneath.
+- **One home, chapter by chapter:** four chapters from the most expensive
+  home's own story, with its price and facts.
+- **Homes to explore:** ranked homes first, then by price, highest first.
+  Render covers carry a "Visualisation" badge.
+- **Areas:** a photo of one of our homes in each area, named and linked,
+  instead of the illustrative scenes. Areas without homes are left out.
+
 ### Proportions
 
 - **Viewports.** Design for 1366 × 768, 1440 × 900 and 1920 × 1080. Each composition must fit below the scrolled header (80 px on desktop) at 768 px high.
@@ -153,7 +170,7 @@ Every real listing should eventually offer the following.
 
 - **Immediate overview.** Price, location, size, bedrooms, bathrooms and availability stay easy to find and compare. The story adds understanding around these facts and never replaces them.
 - **Guided visual tour.** Images follow a sensible route through the home. Each caption is specific: what the space is, a useful feature, how it connects to another room, or a practical consideration. No interchangeable marketing lines.
-- **Life in the spaces.** How the terrace, kitchen, living area, garden and other relevant spaces work. Use the actual property's material, and include known limitations or trade-offs.
+- **Life in the spaces.** How the terrace, kitchen, living area, garden and other relevant spaces work. Use the actual property's material. Known limitations are explained in conversation and kept in the private review panel, not on the page (§7).
 - **The neighbourhood.** The surrounding streets or area, with images and short context on the setting and day-to-day conveniences. Never imply that a generic regional photo shows the immediate surroundings.
 - **Places nearby.** Relevant restaurants, schools, shops, healthcare, beaches, transport and other useful places, with images and factual descriptions. Choose them to show practical life around the home.
 - **A useful next step.** Offer a viewing or a conversation based on the buyer's questions, and carry the listing reference through. Key details stay accessible throughout.
@@ -267,3 +284,94 @@ grouped (property / outdoor space / availability and costs) with a "still to
 confirm" list; enquiry buttons add the reference and page link automatically.
 Sticky index is short (Overview, Outdoors, Living, Bedrooms, Plan, Location,
 Facts) with a persistent "Photos" action.
+
+## 7. Owner's copy and image direction (10 Dec 2026)
+
+From the owner's critical review of the Cabo Roig drafts (RedSP N8681 and N8677,
+now the model stories). It applies to every listing on the site and replaces the
+public "still to confirm" list in §6 and the show-home and example-plan labels in
+`docs/real-listings-plan.md`.
+
+- **The page sells the home; we have the house.** The goal is that a visitor
+  contacts Scholte Estates. Nothing on the page makes them feel the home shown is
+  not the one for sale, or that a developer or another agency is the better
+  contact: no "show home", "example plan", "the developer says", "supplied",
+  "provisional", "to be confirmed" or furniture disclaimers. Details are explained
+  in conversation; caveats live in the private review panel (`privateChecks`).
+- **Spark the dream.** A visitor should think "I could live here": plain, warm
+  sentences about life in the home ("morning coffee in the sun, long evenings
+  outside").
+- **Positive, true words:** big, open, bright, light, modern, private, exclusive,
+  easy, included, spacious, central, friendly, new, special, extra, smooth, clean,
+  tidy, cosy, warm, sunny, where the photos and facts support them. Never phrasing
+  that makes a home sound small ("one room for living and dining").
+- **Simple numbers:** square metres or nothing; no room dimensions. The key facts
+  under the price show a terrace (in place of a plot) only from 10 m²; a
+  balcony-size terrace stays in the facts table.
+- **Contradicted facts stay off the page:** when the supplier contradicts itself
+  (key ready vs a build time, communal vs private pool), the page states neither
+  (`withheldFacts`) and the question goes to the developer.
+- **Plain, true titles:** lead with the home's real strength; never dress up
+  something ordinary (a building, a pool area, back stairs) as special.
+- **Images:** the best-looking photo for each role. Open with a collage of the
+  best interior photos (`hero.layout: "mosaic"`; villas may lead with their own
+  pool or terrace); exterior and development photos come last (at most two for
+  an apartment), with the floor plan. Leave out weak, confusing or unattractive
+  photos and any photo showing something this home does not have. Same-type
+  show-home photos are shown without a label; renders keep one small
+  "Visualisation" badge.
+- **Floor plans:** cropped to the home, without unit numbers, title blocks or key
+  plans (the feed never confirms which unit is offered), with m² only.
+- **Straight hyphens** in headings: the derived "Scholte Hyphen" font
+  (`scripts/fonts/straight-hyphen.py`) replaces Cormorant Garamond's slanted one.
+
+### Second review (10 Dec 2026, applies to every home)
+
+- **Natural, everyday words.** The positive words above are a palette, not a
+  checklist: use one only where it comes naturally. No forced word-play, no
+  over-explaining, and no idea or phrase repeated on a page (nor the same
+  formula on every page). Rejected examples: "Breakfast outside, right by the
+  living room" (sounds small); "Glass doors lead straight from the living room
+  to the covered terrace, with more sunny space beyond…" (forced).
+- **Not literal.** No captions that state the obvious ("Bathroom with a bath"):
+  photo captions stay empty and the text above the photos tells the story. Never
+  list fittings in a way that sounds mean ("shower screens included").
+- **Bathrooms by convenience:** how many there are and where (one with each
+  bedroom, one downstairs for guests), not what is in them.
+- **Let visitors furnish it themselves:** with a plain photo, invite them to
+  picture their own furniture, a plant or a painting rather than describing it.
+- **Confusing figures stay off the page:** two figures that look alike or
+  disagree with the plan (a terrace and a built area both 69 m²) are not shown
+  side by side; the question goes to `privateChecks`.
+- **Floor plans must be easy to read at a glance:** the developer's geometry,
+  cleaned (no tile grids, hatching, dimension text or unit codes), with plain
+  room names in the page's own language (Manrope on white pills, legible on a
+  desktop page). English and Spanish are separate files (`ownImages` `file` and
+  `fileEs`); on phones the full-size viewer's zoom shows the detail.
+- **The area chapter closes every real listing:** "Life in <town>", two short
+  paragraphs that name well-known checked places (restaurants, bars, shopping,
+  beaches, walks) so a visitor feels they already know the area. Plain and warm,
+  true to the places' own sources, stored as the area profile's `story` and
+  approved with its places (see the **area-places** skill). MLS points without a
+  stated precision show as "Approx. location".
+  The text gives the reason to go and the place cards give the facts: never the
+  same description in both, and nothing the listing's own text already says.
+  Place names appear on both language pages, so no English words in brackets.
+
+### Third request (10 Dec 2026, applies to every home)
+
+- **Floor areas add up at a glance.** Built area next to a smaller plot reads
+  "over three floors"; a built or useful figure that does not fit the plans is
+  withheld and asked about privately, never shown side by side with one that
+  contradicts it.
+- **"Why we chose this home":** three short, true reasons in our own voice,
+  signed by Christian, just before the facts and the enquiry. Each gives a new
+  angle (value against nearby homes, who the home suits, what it saves you)
+  instead of repeating the intro cards, and uses everyday words.
+- **Schools on the maps,** including the Norwegian schools in Rojales and
+  l'Alfàs del Pi for the towns around them; a reason mentions them where a home
+  is near one. Den Norske Skolen Albir (l'Albir, grades 1–10) has no
+  OpenStreetMap element yet, so it is named in the text but has no pin.
+- **Maps show relief** (self-hosted hillshade), and the Google option opens on
+  the satellite photo. Google cannot be the first map a visitor sees without
+  their consent.

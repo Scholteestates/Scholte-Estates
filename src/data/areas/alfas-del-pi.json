@@ -1,0 +1,322 @@
+{
+  "id": "alfas-del-pi",
+  "name": "L'Alfàs del Pi",
+  "centre": {
+    "lat": 38.56923,
+    "lng": -0.06955,
+    "source": "Nominatim: l'Albir, l'Alfàs del Pi, la Marina Baixa, Alacant / Alicante, Comunitat Valenciana, 03581, España"
+  },
+  "radiusM": 4500,
+  "places": [
+    {
+      "name": "Restaurante Enrique",
+      "category": "restaurant",
+      "lat": 38.577533,
+      "lng": -0.06628,
+      "osm": "node/6139262384",
+      "sourceUrl": "https://restauranteenrique.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant on Av. Óscar Esplá, Playa del Albir: rice dishes, fish and seafood; Mediterranean market cooking with fish-market produce.",
+        "es": "Restaurante en la Av. Óscar Esplá, playa del Albir: arroces, pescados y mariscos; cocina mediterránea de mercado con producto de lonja."
+      }
+    },
+    {
+      "name": "Casa Teo",
+      "category": "restaurant",
+      "lat": 38.572933,
+      "lng": -0.075366,
+      "osm": "node/12834383063",
+      "sourceUrl": "https://casa-teo.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Beer hall and rice restaurant for lovers of Spanish food, in the C.C. Monver Albir on Camí Vell d'Altea.",
+        "es": "Cervecería y arrocería para amantes de la comida española, en el C.C. Monver Albir (Camí Vell d'Altea)."
+      }
+    },
+    {
+      "name": "D·Origen Coffee Roasters",
+      "category": "cafe",
+      "lat": 38.574459,
+      "lng": -0.065852,
+      "osm": "node/11153593940",
+      "sourceUrl": "https://dorigencoffee.es/pages/dorigen-el-albir",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Speciality coffee shop that roasts its own coffee: breakfasts, brunch and artisan pastries; terrace, dogs welcome.",
+        "es": "Cafetería de especialidad con tueste propio: desayunos, brunch y bollería artesanal; terraza y perros bienvenidos."
+      }
+    },
+    {
+      "name": "GIÀ Restaurante",
+      "category": "restaurant",
+      "lat": 38.580424,
+      "lng": -0.101486,
+      "osm": "node/13531527192",
+      "sourceUrl": "https://giarestaurante.com/es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Contemporary Mediterranean restaurant with Amalfi Coast roots in l'Alfàs village: fresh pasta, Acquerello risotto, fish of the day.",
+        "es": "Restaurante mediterráneo contemporáneo con raíces amalfitanas en l'Alfàs: pasta fresca, risotto Acquerello y pescado del día."
+      }
+    },
+    {
+      "name": "Mercadillo de l'Albir",
+      "category": "market",
+      "lat": 38.573188,
+      "lng": -0.071596,
+      "osm": "node/12995178920",
+      "sourceUrl": "https://www.lalfas.es/concejalias/comercio/este-domingo-no-se-celebrara-el-mercadillo-de-lalbir-por-la-competicion-deportiva-x-millas-costa-blanca/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Weekly Sunday street market in l'Albir, organised by the l'Alfàs del Pi town council.",
+        "es": "Mercadillo semanal de los domingos en l'Albir, organizado por el Ayuntamiento de l'Alfàs del Pi."
+      }
+    },
+    {
+      "name": "Mercadillo municipal de l'Alfàs",
+      "category": "market",
+      "lat": 38.576568,
+      "lng": -0.097452,
+      "osm": "node/1831860380",
+      "sourceUrl": "https://www.lalfas.es/concejalias/sanidad/lalfas-acerca-la-vacunacion-contra-la-gripe-y-la-covid-al-mercadillo-este-viernes/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Municipal street market held every Friday on Avenida Constitución in l'Alfàs del Pi.",
+        "es": "Mercadillo municipal que se instala cada viernes en la avenida Constitución de l'Alfàs del Pi."
+      }
+    },
+    {
+      "name": "Consum l'Albir",
+      "category": "shop",
+      "lat": 38.571202,
+      "lng": -0.069299,
+      "osm": "way/426830063",
+      "sourceUrl": "https://www.consum.es/supermercados/lalfas-del-pi-albir/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Supermarket at Av. del Albir 67 with butcher and fish counters, fruit and veg, bakery and home delivery.",
+        "es": "Supermercado en la Av. del Albir 67 con carnicería al corte, pescadería, frutas y verduras, panadería y compra a domicilio."
+      }
+    },
+    {
+      "name": "Platja del Racó de l'Albir",
+      "category": "beach",
+      "lat": 38.574504,
+      "lng": -0.06436,
+      "osm": "relation/2172147",
+      "sourceUrl": "https://www.comunitatvalenciana.com/en/alacant-alicante/lalfas-del-pi/beaches/raco-de-l-albir-beach",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Half-kilometre urban pebble beach by the Paseo de las Estrellas: Blue Flag, accessible, lifeguards, showers, sunbed hire.",
+        "es": "Playa urbana de cantos de medio kilómetro junto al Paseo de las Estrellas: Bandera Azul, accesible, socorrismo, duchas y hamacas."
+      }
+    },
+    {
+      "name": "Parc Natural de la Serra Gelada",
+      "category": "nature",
+      "lat": 38.56998,
+      "lng": -0.064283,
+      "osm": "node/4889460691",
+      "sourceUrl": "https://www.comunitatvalenciana.com/en/alacant-alicante/altea/natural-landscapes/serra-gelada-natural-park",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Coastal natural park of cliffs over 300 m and islets between Benidorm, l'Alfàs and Altea; park centre on Camí Vell del Far.",
+        "es": "Parque natural costero de acantilados de más de 300 m e islotes entre Benidorm, l'Alfàs y Altea; centro en el Camí Vell del Far."
+      }
+    },
+    {
+      "name": "Far de l'Albir",
+      "category": "culture",
+      "lat": 38.563359,
+      "lng": -0.04979,
+      "osm": "relation/5212827",
+      "sourceUrl": "https://www.comunitatvalenciana.com/en/be-inspired/el-albir-lighthouse-trail",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Lighthouse at the end of a 2 km accessible trail in Serra Gelada, with a visitor centre and the Bombarda watchtower beside it.",
+        "es": "Faro al final de una senda accesible de 2 km en la Serra Gelada, con centro de interpretación y la torre Bombarda al lado."
+      }
+    },
+    {
+      "name": "Paseo de las Estrellas",
+      "category": "culture",
+      "lat": 38.573571,
+      "lng": -0.065239,
+      "osm": "way/31613771",
+      "sourceUrl": "https://www.lalfas.es/concejalias/cultura/miguel-rellan-luisa-gavasa-y-eduard-fernandez-ya-tienen-su-estrella-en-el-paseo-de-las-estrellas-de-lalfas/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Seafront promenade by Albir beach with stars for more than 60 film figures honoured by the l'Alfàs del Pi Film Festival.",
+        "es": "Paseo frente a la playa del Albir con estrellas de más de sesenta figuras del cine homenajeadas por el Festival de Cine de l'Alfàs."
+      }
+    },
+    {
+      "name": "Villa Romana de l'Albir",
+      "category": "culture",
+      "lat": 38.573537,
+      "lng": -0.066444,
+      "osm": "way/294814038",
+      "sourceUrl": "https://www.lalfas.es/concejalias/patrimonio/descubre-la-vida-en-la-antigua-aldea-romana-de-lalbir-con-una-nueva-ruta-guiada-este-domingo/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Remains of a Roman rural settlement, catalogued as the first open-air museum in the Comunitat Valenciana; guided walks held.",
+        "es": "Restos de un asentamiento rural romano, catalogado como primer Museo al Aire Libre de la Comunitat Valenciana; con rutas guiadas."
+      }
+    },
+    {
+      "name": "CEIP Racó de l'Albir",
+      "category": "school",
+      "lat": 38.577017,
+      "lng": -0.06894,
+      "osm": "way/199689544",
+      "sourceUrl": "https://portal.edu.gva.es/racodelalbir/",
+      "sourceType": "school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) in El Albir, Generalitat Valenciana, with a school canteen.",
+        "es": "Colegio público de infantil y primaria (CEIP) en El Albir, de la Generalitat Valenciana, con comedor escolar."
+      }
+    },
+    {
+      "name": "Den norske skole Costa Blanca",
+      "category": "school",
+      "lat": 38.5956828,
+      "lng": -0.1137642,
+      "osm": "way/1145460357",
+      "sourceUrl": "https://nsr.udir.no/enheter/U90099009",
+      "sourceType": "official register (Utdanningsdirektoratet, Norway)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Norwegian school on Carrer Riu Guadiana, El Oasis (l'Alfàs del Pi): primary, lower secondary and upper secondary (VG1–VG3).",
+        "es": "Colegio noruego en la calle Riu Guadiana, El Oasis (l'Alfàs del Pi): primaria, secundaria y bachillerato noruego (VG1–VG3)."
+      }
+    },
+    {
+      "name": "Costa Blanca International College",
+      "category": "school",
+      "lat": 38.5607967,
+      "lng": -0.0920525,
+      "osm": "way/666632659",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?codigoCentro=03013455",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Private international school with a foreign curriculum in Partida de Sanz, Benidorm: infant, primary, secondary and upper secondary.",
+        "es": "Colegio internacional privado de sistema extranjero en la Partida de Sanz (Benidorm): infantil, primaria, secundaria y Bachillerato."
+      }
+    },
+    {
+      "name": "IES l'Arabí",
+      "category": "school",
+      "lat": 38.5760238,
+      "lng": -0.097104,
+      "osm": "way/202429190",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?codigoCentro=03015117",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Av. de la Constitució, l'Alfàs del Pi, where CEIP Racó de l'Albir pupils go next: ESO, Bachillerato, FP.",
+        "es": "Instituto público (IES) en la Av. de la Constitució, l'Alfàs del Pi; recibe al alumnado del CEIP Racó de l'Albir. ESO, Bachillerato y FP."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Centro de Salud de l'Albir (Av. Sant Pere 13)",
+      "reason": "exists per the town hall, but not mapped in OSM, so no reliable map point"
+    },
+    {
+      "name": "Centro de Salud de l'Alfàs del Pi (village)",
+      "reason": "exists per the town hall, but not mapped in OSM"
+    },
+    {
+      "name": "El Mosset de l'Albir / M. Godoy / Arrocería El Nàutic de l'Albir / Noa Albir / Le Boulevard / Bar Tapas",
+      "reason": "no matching OSM element"
+    },
+    {
+      "name": "Único",
+      "reason": "only a Facebook page and a wine-route listing; no own website or official page"
+    },
+    {
+      "name": "Coco Loco Beach",
+      "reason": "its website domain no longer resolves; no other qualifying source"
+    },
+    {
+      "name": "La Estancia Parrilla",
+      "reason": "only a page on a third-party restaurant platform (eatbu), no own domain"
+    },
+    {
+      "name": "L'Alfassina / Mesón San Jordi",
+      "reason": "no own website or official page found"
+    },
+    {
+      "name": "Ozoa / Zero Zero",
+      "reason": "in Altea (separate profile); one has only a Facebook page, the other a script-only site with no readable content"
+    },
+    {
+      "name": "Club de Tenis CH2",
+      "reason": "own website loads no readable content, so it could not be confirmed"
+    },
+    {
+      "name": "Polideportivo Municipal de l'Alfàs del Pi",
+      "reason": "only unnamed sports pitches in OSM, no matching named element"
+    },
+    {
+      "name": "Golf course in l'Albir",
+      "reason": "OSM area is unnamed and no current official or club page was found"
+    },
+    {
+      "name": "Mercadona (C.C. Monver Albir)",
+      "reason": "no readable store page on its own site; Consum l'Albir verified instead"
+    },
+    {
+      "name": "Sjømannskirken i Albir (Norwegian church)",
+      "reason": "the website in OSM returns 404; not verified"
+    },
+    {
+      "name": "Torre Bombarda",
+      "reason": "verified (regional tourism site) but stands beside the lighthouse visitor centre; mentioned in that note instead"
+    },
+    {
+      "name": "Welcome l'Alfàs (town tourism site) venue pages",
+      "reason": "most pages returned a server error on 2026-12-10, so the town's own tourism listings could not be used"
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in El Albir",
+      "es": "La vida en l'Albir"
+    },
+    "body": {
+      "en": [
+        "El Albir is the seaside part of l'Alfàs del Pi, with a Blue Flag pebble beach and the Paseo de las Estrellas, the walk of fame of the town's film festival. An easy, accessible 2 km path through the Serra Gelada natural park leads to the lighthouse, and in 2026 it was named Spain's best Blue Trail.",
+        "Restaurante Enrique cooks fresh fish near the beach, Casa Teo is so well known that the nearby roundabout goes by its name, and mornings can start with breakfast or brunch at D·Origen. On Sundays there is a market in El Albir, and the Roman villa hosts film nights in July."
+      ],
+      "es": [
+        "L'Albir es la parte marinera de l'Alfàs del Pi, con una playa de cantos rodados con Bandera Azul y el Paseo de las Estrellas, que recuerda a los grandes nombres de su festival de cine. Un camino fácil y accesible por el Parque Natural de la Serra Gelada, de solo 2 km, lleva hasta el faro; en 2026 fue elegido mejor Sendero Azul de España.",
+        "El Restaurante Enrique prepara pescado fresco cerca de la playa, Casa Teo es tan conocida que la rotonda de al lado lleva su nombre, y el día puede empezar con un desayuno o un brunch en D·Origen. Los domingos hay mercadillo en l'Albir, y la Villa Romana organiza noches de cine en julio."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

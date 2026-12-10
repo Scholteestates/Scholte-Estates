@@ -1,0 +1,288 @@
+{
+  "id": "algorfa",
+  "name": "Algorfa",
+  "centre": {
+    "lat": 38.08621,
+    "lng": -0.79615,
+    "source": "Nominatim: Algorfa, el Baix Segura / La Vega Baja, Alicante"
+  },
+  "radiusM": 5100,
+  "places": [
+    {
+      "name": "La Finca Golf",
+      "category": "golf",
+      "lat": 38.0624897,
+      "lng": -0.7933294,
+      "osm": "way/27597549",
+      "sourceUrl": "https://www.lafincaresort.com/en/golf/la-finca-golf",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "18-hole, par-72 course opened in 2002 and designed by Pepe Gancedo; it has hosted the Junior European Championship.",
+        "es": "Campo de 18 hoyos y par 72, inaugurado en 2002 y diseñado por Pepe Gancedo; ha acogido el Campeonato de Europa Junior."
+      }
+    },
+    {
+      "name": "La Finca Club House",
+      "category": "restaurant",
+      "lat": 38.0587213,
+      "lng": -0.7974382,
+      "osm": "way/27597550",
+      "sourceUrl": "https://www.lafincaresort.com/en/restaurants/la-finca-club-house",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Club house by the 18th hole of La Finca Golf, with a terrace of over 250 m² serving salads, pizzas, sandwiches and burgers.",
+        "es": "Club house junto al hoyo 18 de La Finca Golf, con terraza de más de 250 m² y carta de ensaladas, pizzas, bocadillos y hamburguesas."
+      }
+    },
+    {
+      "name": "Frijolino",
+      "category": "restaurant",
+      "lat": 38.0575473,
+      "lng": -0.7964404,
+      "osm": "way/42990798",
+      "sourceUrl": "https://frijolino.com/en/frijolino-restaurant/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "La Finca Gourmet restaurant fusing Italian and Mexican cooking, on Avenida Antonio Pedrera Soler, with a terrace.",
+        "es": "Restaurante de La Finca Gourmet que fusiona cocina italiana y mexicana, en la avenida Antonio Pedrera Soler, con terraza."
+      }
+    },
+    {
+      "name": "Bombay Algorfa",
+      "category": "restaurant",
+      "lat": 38.0830818,
+      "lng": -0.7940776,
+      "osm": "node/10878019052",
+      "sourceUrl": "https://bombaycatral.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Indian restaurant on Calle Donantes, one of three Bombay restaurants; the group has cooked on the Costa Blanca since 2013.",
+        "es": "Restaurante indio en la calle Donantes, uno de los tres Bombay; el grupo cocina en la Costa Blanca desde 2013."
+      }
+    },
+    {
+      "name": "Mercadona (Almoradí)",
+      "category": "shop",
+      "lat": 38.1011582,
+      "lng": -0.7996328,
+      "osm": "way/1049462015",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=apartadosComerciales_coconut&id=25&mode=folder&order=asc&idNivel=202&title=alimentacin",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Supermarket on Avenida Comunidad Europea in Almoradí, in the Las Maromas area.",
+        "es": "Supermercado en la avenida Comunidad Europea de Almoradí, en la zona de Las Maromas."
+      }
+    },
+    {
+      "name": "Mercado semanal de Almoradí",
+      "category": "market",
+      "lat": 38.1092605,
+      "lng": -0.7916303,
+      "osm": "relation/13848226",
+      "sourceUrl": "https://www.almoradi.es/areas/fomento/mercado-semanal/",
+      "sourceType": "municipal website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Almoradí's Saturday market around Plaza de la Constitución: over a kilometre of stalls, of Provincial Tourist Interest since 2011.",
+        "es": "Mercado de los sábados de Almoradí, junto a la plaza de la Constitución: más de un km de puestos; Interés Turístico Provincial desde 2011."
+      }
+    },
+    {
+      "name": "El Hoyo del Serrano",
+      "category": "nature",
+      "lat": 38.0710624,
+      "lng": -0.7612859,
+      "osm": "way/206816394",
+      "sourceUrl": "https://www.algorfa.es/turismo_activo/ruta-la-caldera-del-gigante/",
+      "sourceType": "municipal website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Protected natural area of pine wood and gullies on the 17 km 'La Caldera del Gigante' walking route, which starts at Montemar.",
+        "es": "Paraje natural protegido de pinar y barrancos en la ruta senderista «La Caldera del Gigante», de 17 km, que parte de Montemar."
+      }
+    },
+    {
+      "name": "Sotos del Río",
+      "category": "park",
+      "lat": 38.0897336,
+      "lng": -0.7805173,
+      "osm": "way/693655572",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=subapartados_coconut&id_boto=164&title=sotos",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restored riverside groves on the Segura: a large 63,000 m² soto, picnic area with pergolas, playground and barbecues, two for paella.",
+        "es": "Sotos restaurados junto al Segura: un gran soto de 63.000 m², zona de picnic con pérgolas, juegos infantiles y barbacoas, dos para paellas."
+      }
+    },
+    {
+      "name": "Ermita de Algorfa",
+      "category": "culture",
+      "lat": 38.0859785,
+      "lng": -0.8045304,
+      "osm": "way/438772609",
+      "sourceUrl": "https://www.algorfa.es/patrimonio_cultural/ermita-de-algorfa/",
+      "sourceType": "municipal website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Neo-Gothic chapel of 1910 in two-colour local stone, built for the sixth Marquis of Algorfa beside the marquises' old palace.",
+        "es": "Ermita neogótica de 1910 en piedra de dos colores de la cantera local, construida para el sexto marqués de Algorfa junto a su palacio."
+      }
+    },
+    {
+      "name": "Club de Tenis Almoradí",
+      "category": "sport",
+      "lat": 38.0727328,
+      "lng": -0.7865741,
+      "osm": "way/185730486",
+      "sourceUrl": "https://www.ctalmoradi.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Tennis club on the CV-935 with tennis and padel courts, a pool, sauna, fitness classes and federation tournaments.",
+        "es": "Club de tenis en la CV-935 con pistas de tenis y pádel, piscina, sauna, clases dirigidas y torneos federados."
+      }
+    },
+    {
+      "name": "Vistabella Golf",
+      "category": "golf",
+      "lat": 38.0404831,
+      "lng": -0.8223782,
+      "osm": "relation/3333329",
+      "sourceUrl": "https://vistabellagolf.com/el-campo-de-golf/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "18-hole course designed by Manuel Piñero, with over 40 hectares of native Mediterranean trees and shrubs.",
+        "es": "Campo de 18 hoyos diseñado por Manuel Piñero, con más de 40 hectáreas de árboles y arbustos mediterráneos autóctonos."
+      }
+    },
+    {
+      "name": "Consultorio Auxiliar de Algorfa",
+      "category": "health",
+      "lat": 38.0863247,
+      "lng": -0.7953922,
+      "osm": "node/2008221651",
+      "sourceUrl": "https://orihuela.san.gva.es/es/algorfa",
+      "sourceType": "health department (Generalitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public local surgery (consultorio) of the Orihuela health department on Calle San José, with paediatric clinics.",
+        "es": "Consultorio auxiliar público del Departamento de Salud de Orihuela en la calle San José, con consulta de pediatría."
+      }
+    },
+    {
+      "name": "CEIP Miguel de Cervantes",
+      "category": "school",
+      "lat": 38.0857527,
+      "lng": -0.7951864,
+      "osm": "way/172932639",
+      "sourceUrl": "https://portal.edu.gva.es/colegiodealgorfa/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Miguel Hernández in the village.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle Miguel Hernández, en el pueblo."
+      }
+    },
+    {
+      "name": "IES Azud de Alfeitamí",
+      "category": "school",
+      "lat": 38.1127257,
+      "lng": -0.7861067,
+      "osm": "way/168562971",
+      "sourceUrl": "https://portal.edu.gva.es/iesazud/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Médico Julio García García, Almoradí: ESO, Bachillerato and vocational training (FP).",
+        "es": "Instituto público (IES) en la calle Médico Julio García García, Almoradí: ESO, Bachillerato y Formación Profesional (FP)."
+      }
+    },
+    {
+      "name": "Den norske skolen i Rojales",
+      "category": "school",
+      "lat": 38.0659979,
+      "lng": -0.7263738,
+      "osm": "way/230337376",
+      "sourceUrl": "https://www.dnsr.no/",
+      "sourceType": "official website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Norwegian school on Avenida de Castilla, Ciudad Quesada: primary, lower secondary and upper secondary (VG1–VG3).",
+        "es": "Colegio noruego en la Avenida de Castilla, Ciudad Quesada: primaria, secundaria y bachillerato noruego (VG1–VG3)."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Castillo de Montemar",
+      "reason": "Private residence; no venue website or official page showing it open as a venue."
+    },
+    {
+      "name": "Mercadillo El Zoco (Sunday market by the AP-7)",
+      "reason": "Own website (mercadilloelzoco.com), but no OpenStreetMap element (no marketplace mapped within 9 km). Used in the notes file instead."
+    },
+    {
+      "name": "Algorfa Wednesday market",
+      "reason": "The town hall mentions 'el mercadillo de los miércoles' but gives no location; the street (C/ Fernando de Rojas) comes only from a directory."
+    },
+    {
+      "name": "Misto and The Hub (La Finca Resort)",
+      "reason": "On the resort's website, but no OpenStreetMap elements."
+    },
+    {
+      "name": "Village bars and restaurants (The Vestry, Los Olivares, La Ermita, The Orange Tree, La Terraza, El Chiringuito, Alquibla, Mesón Algorfa)",
+      "reason": "No working own website or official listing found (The Vestry's site is dead; the town hall's food and leisure commerce pages list no businesses)."
+    },
+    {
+      "name": "Alldays supermarket (Calle Mayor)",
+      "reason": "In OpenStreetMap (node/6383230693), but no own-site or official source found."
+    },
+    {
+      "name": "La Marquesa Golf",
+      "reason": "About 7.7 km from the centre, beyond radius + 1.5 km."
+    },
+    {
+      "name": "Polideportivo Juan Carlos I",
+      "reason": "Left out to keep 14 places: confirmed by the town hall's municipal services page and OSM way/172932232 (with the municipal pool, way/681608515)."
+    },
+    {
+      "name": "Iglesia Parroquial de la Virgen del Carmen (Plaza de España)",
+      "reason": "Left out to keep 14 places: confirmed by the town hall and OSM way/190235815."
+    },
+    {
+      "name": "Restaurante Los Infantes",
+      "reason": "OSM places it on Calle Finlandia 6; the tourist office gives Calle Dinamarca. Different street, so the pin is doubtful."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Algorfa",
+      "es": "La vida en Algorfa"
+    },
+    "body": {
+      "en": [
+        "Algorfa is a traditional village among citrus groves and golf courses, with more than 300 days of sun a year and neighbours from all over Europe. On a hill at the edge of the village stands its neo-Gothic chapel, now well over a century old.",
+        "At La Finca, the large club house terrace is a relaxed spot for a bite to eat, and Bombay in the village serves Indian food. On Saturdays the big market in nearby Almoradí is worth the short drive, and walkers can set off from the Montemar pine wood on the Caldera del Gigante trail."
+      ],
+      "es": [
+        "Algorfa es un pueblo tradicional entre cítricos y campos de golf, con más de 300 días de sol al año y vecinos de toda Europa. Sobre una colina, junto al pueblo, se alza su ermita neogótica, que ya ha cumplido más de un siglo.",
+        "En La Finca, la amplia terraza de la casa club es un sitio tranquilo para comer algo, y Bombay sirve comida india en el pueblo. Los sábados merece la pena acercarse al gran mercado de la vecina Almoradí, y para caminar se puede salir del pinar de Montemar por la ruta de la Caldera del Gigante."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

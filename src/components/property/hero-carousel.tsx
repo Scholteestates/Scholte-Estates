@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { useViewer } from "@/components/property/gallery-viewer";
 import { PinIcon } from "@/components/icons";
+import { PicBadge } from "@/components/property/story-sequence";
+import { FilmTrigger, type HomeFilm } from "@/components/property/film-dialog";
 
 const fill = (tpl: string, v: Record<string, string | number>) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
@@ -23,8 +25,10 @@ export function HeroCarousel({
   backLabel,
   planSrc,
   layout = "full",
+  mosaic,
   lead,
   viewing,
+  film,
   labels,
 }: {
   start: string;
@@ -34,12 +38,16 @@ export function HeroCarousel({
   backHref: string;
   backLabel: string;
   planSrc?: string;
-  /** "framed": small supplied photos shown near their own size beside the text instead of full-bleed. */
-  layout?: "full" | "framed" | "cover" | "editorial";
+  /** "framed": small supplied photos shown near their own size beside the text instead of full-bleed. "mosaic": a collage of `mosaic`. */
+  layout?: "full" | "framed" | "cover" | "editorial" | "mosaic";
+  /** Mosaic opening: 2–5 photos, the first shown large; each opens the shared viewer. */
+  mosaic?: { src: string; alt: string; badge?: string; unoptimized?: boolean }[];
   /** One supporting line under the headline (editorial layout). */
   lead?: string;
   /** Label of a "request a private viewing" link to the enquiry panel. */
   viewing?: string;
+  /** Our film of the home: a "Watch the film" button on the opening photo. */
+  film?: HomeFilm;
   labels: { prev: string; next: string; count: string; viewPhotos: string; viewPlan: string; explore: string };
 }) {
   const { items, open } = useViewer();
@@ -66,6 +74,94 @@ export function HeroCarousel({
       </button>
     </div>
   );
+
+  if (layout === "mosaic" && mosaic && mosaic.length > 1) {
+    /*
+     * A collage of the home's best rooms (owner's review 2026-12-10): one large
+     * photo and two to four beside it, like a visit seen at a glance. Every tile
+     * opens the shared viewer at that photo; "View all photos" stays on the collage.
+     */
+    const [first, ...rest] = mosaic.slice(0, 5);
+    const allPhotos = "absolute right-3 bottom-3 items-center gap-2 rounded-full bg-ivory-50/95 px-4 py-2 text-sm font-semibold text-forest-900 shadow-sm backdrop-blur-sm hover:bg-white";
+    const tile: Record<number, string[]> = {
+      1: ["col-span-6 aspect-[4/3] md:col-span-2 md:row-span-2"],
+      2: ["col-span-3 aspect-[4/3] md:col-span-2", "col-span-3 aspect-[4/3] md:col-span-2"],
+      3: ["col-span-2 aspect-square md:col-span-2", "col-span-2 aspect-square md:col-span-1", "col-span-2 aspect-square md:col-span-1"],
+      4: ["col-span-3 aspect-[4/3] md:col-span-1", "col-span-3 aspect-[4/3] md:col-span-1", "col-span-3 aspect-[4/3] md:col-span-1", "col-span-3 aspect-[4/3] md:col-span-1"],
+    };
+    return (
+      <div className="bg-ivory-50">
+        <div className="container-page pt-3 md:pt-5">
+          <div className="mb-3 flex justify-end">
+            <Link href={backHref} className="rounded-full border border-ivory-300 px-3.5 py-1.5 text-xs text-forest-900 hover:border-forest-900">
+              <span aria-hidden="true">←</span> {backLabel}
+            </Link>
+          </div>
+          <div className="relative grid grid-cols-6 gap-1.5 md:h-[min(66svh,640px)] md:grid-cols-4 md:grid-rows-2 md:gap-2">
+            <div className="relative col-span-6 aspect-[4/3] md:col-span-2 md:row-span-2 md:aspect-auto">
+              <button type="button" onClick={(e) => open(first.src, e.currentTarget)} aria-label={first.alt} className="group absolute inset-0 overflow-hidden bg-ivory-200">
+                <Image src={first.src} alt={first.alt} fill preload unoptimized={first.unoptimized} sizes="(min-width: 768px) 50vw, 100vw" className="hero-image object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+                {first.badge && <PicBadge text={first.badge} />}
+              </button>
+              {/* The film waits on the main photo, where the eye lands first; it never plays by itself. */}
+              <FilmTrigger film={film} variant="tile" className="absolute top-3 left-3 z-10 md:top-auto md:bottom-3" />
+              {/* On phones the button sits on the large photo, leaving the small ones uncovered. */}
+              <button type="button" onClick={(e) => open(first.src, e.currentTarget)} className={`${allPhotos} inline-flex md:hidden`}>
+                {labels.viewPhotos} <span className="font-normal tabular-nums opacity-70">{total}</span>
+              </button>
+            </div>
+            {rest.map((p, n) => (
+              <button
+                key={p.src}
+                type="button"
+                onClick={(e) => open(p.src, e.currentTarget)}
+                aria-label={p.alt}
+                className={`group relative overflow-hidden bg-ivory-200 md:aspect-auto ${tile[rest.length][n]}`}
+              >
+                <Image src={p.src} alt={p.alt} fill unoptimized={p.unoptimized} sizes="(min-width: 768px) 25vw, 50vw" className="swap-in object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                {p.badge && <PicBadge text={p.badge} compact />}
+              </button>
+            ))}
+            <button type="button" onClick={(e) => open(first.src, e.currentTarget)} className={`${allPhotos} hidden md:inline-flex`}>
+              {labels.viewPhotos} <span className="font-normal tabular-nums opacity-70">{total}</span>
+            </button>
+          </div>
+          <div className="hero-in grid gap-6 pt-7 pb-8 md:pt-9 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-7">
+              <p className="hero-eyebrow text-[0.7rem] font-semibold tracking-[0.22em] text-gold-600 uppercase">{eyebrow}</p>
+              <h1 className="mt-3 text-[2.4rem] leading-[1.04] text-forest-900 md:text-[3.5rem] xl:text-[4rem]">
+                {lines.map((ln, n) => (
+                  <span key={n} className="hero-line block overflow-hidden pb-[0.06em]">
+                    <span>{ln}</span>
+                  </span>
+                ))}
+              </h1>
+              {lead && <p className="hero-lead mt-3 max-w-xl text-lg leading-relaxed text-forest-900/80">{lead}</p>}
+              <p className="hero-lead mt-3 flex items-center gap-2 text-sm text-muted">
+                <PinIcon className="size-4 shrink-0 text-gold-500" />
+                {place}
+              </p>
+            </div>
+            <div className="hero-search flex flex-wrap gap-2.5 lg:col-span-5 lg:justify-end">
+              {viewing && (
+                <a href="#facts" className={`${btn} bg-gold-400 text-forest-950 hover:bg-gold-300`}>
+                  {viewing}
+                </a>
+              )}
+              {planSrc && (
+                <button type="button" onClick={(e) => open(planSrc, e.currentTarget)} className={`${btn} border border-forest-900/30 text-forest-900 hover:border-forest-900`}>
+                  {labels.viewPlan}
+                </button>
+              )}
+              <a href="#overview" className={`${btn} text-forest-900 underline decoration-gold-400 underline-offset-[6px]`}>
+                {labels.explore} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (layout === "editorial") {
     /* The photograph at its own proportions, never wider than the screen height allows (small supplied photos stay sharp), with identity and actions on ivory below: nothing covers the house. */

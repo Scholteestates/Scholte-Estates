@@ -21,7 +21,7 @@ const { createHash } = require("node:crypto");
 const path = require("node:path");
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const FILE_RE = /^[a-z0-9-]+\.(?:jpg|webp|png)$/;
+const FILE_RE = /^[a-z0-9-]+\.(?:jpg|webp|png|mp4)$/;
 const SHA_RE = /^[0-9a-f]{64}$/;
 
 const usable = (r) =>

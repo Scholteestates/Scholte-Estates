@@ -34,7 +34,7 @@ export default async function ListingPreviewPage({ params }: Props) {
   const { locale, dict } = await resolveLocale(params);
   const l = getPreviewListing((await params).slug);
   if (!l) notFound();
-  const built = buildListingView(l, locale, dict, { mode: "preview", media: (file) => previewMediaUrl(l.dataset, file), unoptimized: true });
+  const built = buildListingView(l, locale, dict, { mode: "preview", media: (file) => previewMediaUrl(l.dataset, file), unoptimized: true, asOf: l.builtAt });
   if (!built) notFound();
   return (
     <>

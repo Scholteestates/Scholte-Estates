@@ -7,7 +7,10 @@ import { formatPrice } from "@/lib/properties/helpers";
 import { BathIcon, BedIcon, AreaIcon, PinIcon } from "../icons";
 import { DemoBadge } from "./demo-badge";
 
-export type CardLabels = Pick<Dictionary["properties"], "demoBadge" | "examplePrice" | "priceForType" | "askingPrice" | "types" | "condition" | "specs">;
+export type CardLabels = Pick<Dictionary["properties"], "demoBadge" | "examplePrice" | "priceForType" | "askingPrice" | "types" | "condition" | "specs"> & {
+  /** Badge for a cover that is a computer-generated visualisation. */
+  render: string;
+};
 
 export function PropertyCard({
   property: p,
@@ -41,6 +44,11 @@ export function PropertyCard({
             {labels.condition[p.condition]}
           </span>
         </div>
+        {img?.isRender && (
+          <span className="absolute right-4 bottom-3 rounded-full bg-forest-950/60 px-2.5 py-0.5 text-[0.6rem] font-semibold tracking-[0.14em] text-ivory-50 uppercase backdrop-blur-sm">
+            {labels.render}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col border border-t-0 border-ivory-200 px-5 pt-5 pb-4 transition-colors group-hover:border-gold-300">

@@ -45,6 +45,12 @@ export interface AreaProfile {
   radiusM: number;
   places: AreaPlace[];
   rejected?: { name: string; reason: string }[];
+  /**
+   * Our short text about life in the area, shown above the map on real listings (owner's request,
+   * 2026-12-10): plain, true and warm, naming the best-known checked places. Written from the
+   * places' own sources and official tourism pages; approved together with the places.
+   */
+  story?: { heading: { en: string; es: string }; body: { en: string[]; es: string[] } };
   /** Who checked the places (research method), and the user's approval. */
   research: { by: string; method: string };
   approval: { approvedBy: string | null; approvedAt: string | null };

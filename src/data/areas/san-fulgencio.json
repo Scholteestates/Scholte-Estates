@@ -6,7 +6,7 @@
     "lng": -0.718,
     "source": "Mean position of the checked village places (rounded)"
   },
-  "radiusM": 3000,
+  "radiusM": 5500,
   "places": [
     {
       "name": "CEIP José María Manresa Navarro",
@@ -16,10 +16,10 @@
       "osm": "way/562032719",
       "sourceUrl": "https://portal.edu.gva.es/ceipjosemariamanresanavarro/",
       "sourceType": "Conselleria school directory",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
-        "en": "Public primary school (CEIP) in the village; its website is hosted on the Conselleria d'Educació portal.",
-        "es": "Colegio público de primaria (CEIP) en el pueblo; su web está en el portal de la Conselleria d'Educació."
+        "en": "Public primary school (CEIP) in the village.",
+        "es": "Colegio público de primaria (CEIP) en el pueblo."
       }
     },
     {
@@ -30,7 +30,7 @@
       "osm": "way/1248941270",
       "sourceUrl": "https://portal.edu.gva.es/iesdesanfulgencio/",
       "sourceType": "Conselleria school directory",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
         "en": "Public secondary school: a section of IES La Encantá teaching ESO, years 1 to 4.",
         "es": "Instituto público: sección del IES La Encantá que imparte de 1.º a 4.º de ESO."
@@ -44,10 +44,10 @@
       "osm": "node/6332938771",
       "sourceUrl": "https://www.sanfulgencio.es/el-ayuntamiento/areas/sanidad-2/centros-medicos/",
       "sourceType": "municipal website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
-        "en": "Public medical consultorio (local surgery) in the village, listed by the town hall.",
-        "es": "Consultorio médico público del pueblo, según el listado del ayuntamiento."
+        "en": "Public medical consultorio (local surgery) in the village.",
+        "es": "Consultorio médico público del pueblo."
       }
     },
     {
@@ -58,10 +58,164 @@
       "osm": "relation/3319596",
       "sourceUrl": "https://www.lamarquesagolf.es/",
       "sourceType": "official website",
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-10",
       "note": {
-        "en": "18-hole golf course in Rojales, at the southern edge of the 3 km radius.",
-        "es": "Campo de golf de 18 hoyos en Rojales, en el límite sur del radio de 3 km."
+        "en": "18-hole golf course founded in 1989 as Quesada Golf Club, with a restaurant, pro shop and golf school.",
+        "es": "Campo de golf de 18 hoyos fundado en 1989 como Quesada Golf Club, con restaurante, tienda y escuela de golf."
+      }
+    },
+    {
+      "name": "Museo Arqueológico de San Fulgencio",
+      "category": "culture",
+      "lat": 38.1122503,
+      "lng": -0.719103,
+      "osm": "way/1278539200",
+      "sourceUrl": "https://www.comunitatvalenciana.com/en/alacant-alicante/san-fulgencio",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Municipal museum with three exhibition spaces of finds from the Iberian sites of La Escuera and El Oral (6th–3rd century BC).",
+        "es": "Museo municipal con tres salas de piezas de los yacimientos ibéricos de La Escuera y El Oral (siglos VI a III a. C.)."
+      }
+    },
+    {
+      "name": "Museo de la Huerta",
+      "category": "culture",
+      "lat": 38.1043756,
+      "lng": -0.7168579,
+      "osm": "way/685488785",
+      "sourceUrl": "https://www.rojales.es/en/patrimonio_cultural/museo-de-la-huerta/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Rojales farm museum in the 30,562 m² Hacienda de los Llanos: traditional farm work, original buildings and tools; visits by arrangement.",
+        "es": "Museo de la huerta de Rojales en la Hacienda de los Llanos (30.562 m²): labores del campo, edificios y aperos originales; visitas con cita."
+      }
+    },
+    {
+      "name": "Restaurante La Marquesa",
+      "category": "restaurant",
+      "lat": 38.0841507,
+      "lng": -0.7094172,
+      "osm": "node/1975887330",
+      "sourceUrl": "https://www.lamarquesagolf.es/restaurante/",
+      "sourceType": "golf club website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "La Marquesa Golf's restaurant: fusion and Mediterranean cooking and cocktails, with panoramic views over the course.",
+        "es": "Restaurante del club La Marquesa Golf: cocina fusión y mediterránea y coctelería, con vistas panorámicas al campo."
+      }
+    },
+    {
+      "name": "Bistro Rendezvous",
+      "category": "restaurant",
+      "lat": 38.1390283,
+      "lng": -0.6747109,
+      "osm": "way/170731884",
+      "sourceUrl": "https://bistrorendezvous.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "French bistro on Avenida de Londres, La Marina urbanisation: traditional bistro dishes and fresh fish, for lunch or dinner.",
+        "es": "Bistró francés en la Avenida de Londres, urbanización La Marina: cocina tradicional de bistró y pescado fresco, a mediodía o por la noche."
+      }
+    },
+    {
+      "name": "La Cañada",
+      "category": "restaurant",
+      "lat": 38.0886945,
+      "lng": -0.6523368,
+      "osm": "node/1831422886",
+      "sourceUrl": "https://lacañadaguardamar.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant beside Parque Reina Sofía in Guardamar: Mediterranean cooking with tapas, fish and seafood from the bay, and rice dishes.",
+        "es": "Restaurante junto al parque Reina Sofía de Guardamar: cocina mediterránea con tapas, pescado y marisco de la bahía y arroces."
+      }
+    },
+    {
+      "name": "Cervecería Don Carlos",
+      "category": "bar",
+      "lat": 38.0633483,
+      "lng": -0.7274823,
+      "osm": "node/2245051775",
+      "sourceUrl": "https://cerveceriadoncarlos.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Beer hall on Avenida de las Naciones, open since 2007 (first as La Amstelería), with a wide range of dishes to share.",
+        "es": "Cervecería en la Avenida de las Naciones, abierta desde 2007 (antes La Amstelería), con muchos platos para compartir."
+      }
+    },
+    {
+      "name": "Consum San Fulgencio",
+      "category": "shop",
+      "lat": 38.1315705,
+      "lng": -0.6782633,
+      "osm": "way/166831976",
+      "sourceUrl": "https://www.consum.es/supermercados/san-fulgencio-fco-quevedo-luis-gongora/",
+      "sourceType": "venue website (supermarket chain)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Consum supermarket on Avenida de Justo Antonio Quesada, San Fulgencio, with parking and butcher, fish, bakery and fruit counters.",
+        "es": "Supermercado Consum en la Avenida de Justo Antonio Quesada, San Fulgencio, con parking, carnicería, pescadería, panadería y frutería."
+      }
+    },
+    {
+      "name": "Platja dels Vivers",
+      "category": "beach",
+      "lat": 38.1041289,
+      "lng": -0.6438883,
+      "osm": "way/54057489",
+      "sourceUrl": "https://guardamarturismo.com/playas-de-guardamar/playa-vivers/",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Natural 1,210 m Blue Flag beach in Guardamar, between the Segura river mouth and La Babilònia, backed by dunes and pines.",
+        "es": "Playa natural de 1.210 m con Bandera Azul en Guardamar, entre la desembocadura del Segura y La Babilònia, con dunas y pinar."
+      }
+    },
+    {
+      "name": "Parque Alfonso XIII (La Pinada)",
+      "category": "nature",
+      "lat": 38.1002529,
+      "lng": -0.6486827,
+      "osm": "relation/7133669",
+      "sourceUrl": "https://guardamarturismo.com/naturaleza/dunas-y-pinada/",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "About 800 ha of pines, palms and eucalyptus planted on Guardamar's dunes from 1900; most trails are here, including a 6.5 km loop.",
+        "es": "Unas 800 ha de pinos, palmeras y eucaliptos plantados en las dunas desde 1900; reúne casi todas las rutas, con un circuito de 6,5 km."
+      }
+    },
+    {
+      "name": "Den norske skolen i Rojales",
+      "category": "school",
+      "lat": 38.0659979,
+      "lng": -0.7263738,
+      "osm": "way/230337376",
+      "sourceUrl": "https://www.dnsr.no/",
+      "sourceType": "official website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Norwegian school on Avenida de Castilla, Ciudad Quesada: primary, lower secondary and upper secondary (VG1–VG3).",
+        "es": "Colegio noruego en la Avenida de Castilla, Ciudad Quesada: primaria, secundaria y bachillerato noruego (VG1–VG3)."
+      }
+    },
+    {
+      "name": "IES La Encantá",
+      "category": "school",
+      "lat": 38.0903653,
+      "lng": -0.7202593,
+      "osm": "way/194937333",
+      "sourceUrl": "https://portal.edu.gva.es/ieslaencanta/es/centro/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Rubén Darío, Rojales: ESO, Bachillerato and vocational training (FP).",
+        "es": "Instituto público (IES) en la calle Rubén Darío, Rojales: ESO, Bachillerato y Formación Profesional (FP)."
       }
     }
   ],
@@ -117,14 +271,66 @@
     {
       "name": "TAPERIA AVENIDA",
       "reason": "No official source; OSM node is named 'Cafetería Avenida' (name mismatch); reviews mention changed hours."
+    },
+    {
+      "name": "Parque Natural El Hondo (El Fondo d'Elx-Crevillent)",
+      "reason": "Named by the official tourism site as a day trip from San Fulgencio, but the park (relation/10287452) is about 8.7 km away and its visitor centre (San Felipe Neri, Crevillent) about 10 km: beyond radius + 1.5 km. Kept in the notes file."
+    },
+    {
+      "name": "Weekly markets (village, Tuesday; La Marina, Thursday)",
+      "reason": "No current town hall page gives their day and place (latest official mentions: a 2019 notice and 2021 bus-service news); OSM 'Mercado Municipal' (way/165637637) in La Marina not confirmed."
+    },
+    {
+      "name": "Bars and restaurants in the village",
+      "reason": "No own website or official listing found for any village venue; the town hall's gastronomy page names no venues."
+    },
+    {
+      "name": "Philippe y Francine, Jimmy's, La Estación, Bavarius, Raizes, Tio Pepe, Goliat (La Marina)",
+      "reason": "Only review directories, social media or a site on a platform subdomain (metro.rest); no own-domain website or official source."
+    },
+    {
+      "name": "La Maka (Guardamar)",
+      "reason": "Own website sits behind a bot check and could not be read today; not re-verified."
+    },
+    {
+      "name": "Punjabi Palace (La Marquesa)",
+      "reason": "Own website confirms the address, but OSM has two nodes about 100 m apart (node/4709763351, node/13602853734); map point doubtful."
+    },
+    {
+      "name": "La Marina shopping centres (Bahía del Segura, Centro Comercial San Fulgencio, Bahía de Dunias) and Mercadona / Lidl / Aldi",
+      "reason": "No own or official page checked for them; Consum kept as the verified supermarket."
+    },
+    {
+      "name": "Iberian sites of La Escuera and El Oral",
+      "reason": "Described by the town hall and comunitatvalenciana.com, but no page states public access and La Escuera has no OSM element for the site; their finds are in the Museo Arqueológico (listed)."
+    },
+    {
+      "name": "Molino de Viento de Rojales, Cuevas del Rodeo, Aquapark Rojales, Restaurante Goyos, Jarana Gastrobar",
+      "reason": "Verified today for the Ciudad Quesada profile (about 3-6 km from here); left out to keep this list at 13. Available if wanted."
     }
   ],
+  "story": {
+    "heading": {
+      "en": "Life in San Fulgencio",
+      "es": "La vida en San Fulgencio"
+    },
+    "body": {
+      "en": [
+        "San Fulgencio sits among the green farmland of the Vega Baja, with its own museum of Iberian finds, a tapas route and a food fair that celebrates the local artichokes and broccoli.",
+        "The beaches of Guardamar are about 15 minutes away, among them Platja dels Vivers, with dunes and pine woods right behind the sand. In Guardamar itself, try the seafood and rice at La Cañada. Just to the south, La Marquesa Golf has its own restaurant, and Ciudad Quesada has plenty of bars and places to eat, Cervecería Don Carlos among them."
+      ],
+      "es": [
+        "San Fulgencio está rodeado por la huerta de la Vega Baja y tiene su propio museo de hallazgos íberos, una ruta de la tapa y una feria gastronómica dedicada a la alcachofa y el brócoli de la zona.",
+        "Las playas de Guardamar están a unos 15 minutos, entre ellas la Platja dels Vivers, con sus dunas y pinares justo detrás de la arena. En el propio Guardamar, pruebe el marisco y los arroces de La Cañada. Un poco más al sur, La Marquesa Golf tiene su propio restaurante, y en Ciudad Quesada hay muchos bares y sitios para comer, entre ellos la Cervecería Don Carlos."
+      ]
+    }
+  },
   "research": {
     "by": "Claude (AI research assistant) for Scholte Estates",
     "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
   },
   "approval": {
     "approvedBy": "Christian Scholte",
-    "approvedAt": "2026-11-27"
+    "approvedAt": "2026-12-11"
   }
 }

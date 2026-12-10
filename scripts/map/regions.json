@@ -5,25 +5,34 @@
       "west": -1.1,
       "south": 37.75,
       "east": 0.25,
-      "north": 38.85,
+      "north": 38.95,
       "minZoom": 5,
       "maxZoom": 10
     },
     {
       "name": "vega-baja-coast",
       "west": -0.96,
-      "south": 37.86,
-      "east": -0.6,
-      "north": 38.2,
+      "south": 37.83,
+      "east": -0.58,
+      "north": 38.22,
       "minZoom": 11,
       "maxZoom": 12
     },
     {
       "name": "marina-baixa",
-      "west": -0.26,
-      "south": 38.48,
-      "east": 0,
-      "north": 38.66,
+      "west": -0.31,
+      "south": 38.46,
+      "east": 0.03,
+      "north": 38.71,
+      "minZoom": 11,
+      "maxZoom": 12
+    },
+    {
+      "name": "denia",
+      "west": 0,
+      "south": 38.75,
+      "east": 0.22,
+      "north": 38.93,
       "minZoom": 11,
       "maxZoom": 12
     }
@@ -54,12 +63,6 @@
         "lat": 37.90053,
         "lng": -0.75756,
         "radiusKm": 5.6
-      },
-      {
-        "id": "ciudad-quesada",
-        "lat": 38.06445,
-        "lng": -0.71767,
-        "radiusKm": 5.3
       },
       {
         "id": "finestrat",
@@ -98,10 +101,58 @@
         "radiusKm": 4.3
       },
       {
+        "id": "alfas-del-pi",
+        "lat": 38.56923,
+        "lng": -0.06955,
+        "radiusKm": 7.8
+      },
+      {
+        "id": "algorfa",
+        "lat": 38.08621,
+        "lng": -0.79615,
+        "radiusKm": 9.5
+      },
+      {
+        "id": "almoradi",
+        "lat": 38.10966,
+        "lng": -0.79193,
+        "radiusKm": 10.5
+      },
+      {
+        "id": "cabo-roig",
+        "lat": 37.91501,
+        "lng": -0.72385,
+        "radiusKm": 7.5
+      },
+      {
+        "id": "ciudad-quesada",
+        "lat": 38.06445,
+        "lng": -0.71767,
+        "radiusKm": 7.2
+      },
+      {
+        "id": "polop",
+        "lat": 38.62268,
+        "lng": -0.12754,
+        "radiusKm": 7.4
+      },
+      {
         "id": "san-fulgencio",
         "lat": 38.115,
         "lng": -0.718,
-        "radiusKm": 6.6
+        "radiusKm": 9.6
+      },
+      {
+        "id": "torrevieja",
+        "lat": 37.97754,
+        "lng": -0.68284,
+        "radiusKm": 7.2
+      },
+      {
+        "id": "denia",
+        "lat": 38.84084,
+        "lng": 0.10611,
+        "radiusKm": 8
       }
     ]
   }

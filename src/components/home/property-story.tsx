@@ -15,8 +15,13 @@ export type StoryLabels = {
   kinds: Record<ImageKind, string>;
   illustrative: string;
   aiImage: string;
+  /** Badge for a computer-generated visualisation of a real home. */
+  render: string;
   demoBadge: string;
   examplePrice: string;
+  /** Price notes for real homes (as on the cards). */
+  priceForType: string;
+  askingPrice: string;
   viewHome: string;
   beds: string;
   baths: string;
@@ -102,7 +107,10 @@ export function PropertyStory({
     ...(p.plotAreaM2 ? ([[labels.plot, `${p.plotAreaM2} m²`]] as [string, string][]) : []),
   ];
   const href = `/${locale}/properties/${p.slug}`;
-  const photoNote = (c: ResolvedChapter) => (c.photo.isIllustrative ? labels.illustrative : labels.aiImage);
+  /** Only images that are not photographs of the home carry a note. */
+  const photoNote = (c: ResolvedChapter) =>
+    c.photo.isIllustrative ? labels.illustrative : c.photo.isAiGenerated ? labels.aiImage : c.photo.isRender ? labels.render : null;
+  const priceNote = p.isDemo ? labels.examplePrice : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
 
   const factsBlock = (
     <div className="border-t border-ivory-300 pt-4">
@@ -117,7 +125,7 @@ export function PropertyStory({
       <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
         <p>
           <span className="font-serif text-2xl text-forest-900">{formatPrice(p.priceEur, locale)}</span>
-          {p.isDemo && <span className="ml-2 text-xs text-muted">{labels.examplePrice}</span>}
+          {priceNote && <span className="ml-2 text-xs text-muted">{priceNote}</span>}
         </p>
         <Link href={href} className="group inline-flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.14em] text-forest-800 uppercase hover:text-gold-600">
           {labels.viewHome} <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
@@ -130,7 +138,8 @@ export function PropertyStory({
     <div className="flex items-center gap-3">
       {p.isDemo && <DemoBadge label={labels.demoBadge} />}
       <p className="font-serif text-2xl leading-none text-forest-900">
-        {p.name} <span className="ml-1 font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase">{p.town}</span>
+        {p.localName?.[locale] ?? p.name}
+        {p.isDemo && <span className="ml-1 font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase">{p.town}</span>}
       </p>
     </div>
   );
@@ -160,9 +169,9 @@ export function PropertyStory({
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest-950/70 to-transparent" />
             <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
               {p.isDemo && <DemoBadge label={labels.demoBadge} />}
-              {chapters[active]?.photo.isIllustrative && (
+              {(chapters[active]?.photo.isIllustrative || chapters[active]?.photo.isRender) && (
                 <span className="rounded-full bg-ivory-50/95 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.14em] text-forest-900 uppercase">
-                  {labels.illustrative.split("·")[0].trim()}
+                  {chapters[active].photo.isIllustrative ? labels.illustrative.split("·")[0].trim() : labels.render}
                 </span>
               )}
             </div>
@@ -222,9 +231,9 @@ export function PropertyStory({
                   <Image src={c.photo.src} alt={c.photo.alt[locale]} fill sizes="(min-width: 640px) 60vw, 86vw" className="object-cover" />
                   <div className="absolute top-3 left-3 flex gap-2">
                     {p.isDemo && <DemoBadge label={labels.demoBadge} />}
-                    {c.photo.isIllustrative && (
+                    {(c.photo.isIllustrative || c.photo.isRender) && (
                       <span className="rounded-full bg-ivory-50/95 px-2.5 py-1 text-[0.6rem] font-semibold tracking-[0.14em] text-forest-900 uppercase">
-                        {labels.illustrative.split("·")[0].trim()}
+                        {c.photo.isIllustrative ? labels.illustrative.split("·")[0].trim() : labels.render}
                       </span>
                     )}
                   </div>
@@ -235,7 +244,7 @@ export function PropertyStory({
                   </p>
                   <h3 className="mt-2 text-2xl leading-tight text-forest-900">{c.heading[locale]}</h3>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{c.body[locale]}</p>
-                  <p className="mt-2 text-[0.7rem] text-muted">{photoNote(c)}</p>
+                  {photoNote(c) && <p className="mt-2 text-[0.7rem] text-muted">{photoNote(c)}</p>}
                 </figcaption>
               </figure>
             ))}

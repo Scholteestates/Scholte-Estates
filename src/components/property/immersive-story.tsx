@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FilmProvider, FilmTrigger, type HomeFilm } from "@/components/property/film-dialog";
 import type { CSSProperties, ReactNode } from "react";
 import { StoryNav } from "@/components/property/story-nav";
 import { GalleryGrid, GalleryViewer, OpenInViewer, ViewerButton, type ViewerItem, type ViewerLabels } from "@/components/property/gallery-viewer";
@@ -6,7 +7,7 @@ import { EnquiryActions, HeroCarousel } from "@/components/property/hero-carouse
 import { PicBadge, StorySequence } from "@/components/property/story-sequence";
 import { AreaExplorer } from "@/components/area/area-explorer";
 import type { AreaSection } from "@/lib/areas/view";
-import type { DescBlock } from "@/components/property/property-story";
+import type { DescBlock, KeyFact } from "@/components/property/property-story";
 
 /**
  * Immersive property story (direction of 7 Dec 2026, refined after the
@@ -24,7 +25,7 @@ import type { DescBlock } from "@/components/property/property-story";
 export type ImmersivePicture = {
   src: string;
   alt: string;
-  /** Short badge: "Show home", "Render", "Example plan". */
+  /** Short badge, only for a computer visualisation (owner's direction 2026-12-10: photographs carry no label). */
   badge?: string;
   /** One short line under the image. */
   caption?: string;
@@ -59,17 +60,29 @@ export type ImmersiveView = {
   eyebrow: string;
   /** "Lo Marabú · Ciudad Quesada · Ref N8544". */
   place: string;
-  hero: { start: string; headline: string; lead?: string; layout?: "full" | "framed" | "cover" | "editorial"; /** Label of a "request a viewing" action that jumps to the enquiry panel. */ viewing?: string };
+  hero: {
+    start: string;
+    headline: string;
+    lead?: string;
+    layout?: "full" | "framed" | "cover" | "editorial" | "mosaic";
+    /** Label of a "request a viewing" action that jumps to the enquiry panel. */
+    viewing?: string;
+    /** Mosaic opening: the photos of the collage, the first shown large. */
+    mosaic?: { src: string; alt: string; badge?: string; unoptimized?: boolean }[];
+    /** Our film of the home, behind a "Watch the film" button. */
+    film?: HomeFilm;
+  };
   planSrc?: string;
   price: string;
   priceLabel: string;
   priceShort: string;
-  keyFacts: [string, string][];
+  keyFacts: KeyFact[];
+  /** Status beside the price: ["Key ready", ""] or ["Completion", "December 2026"]. */
   completion?: [string, string];
-  /** What the image badges mean, shown once under the opening. */
-  legend: { title: string; items: [string, string][]; note?: string; provisional?: string };
   scenes: ImmersiveScene[];
   area?: AreaSection;
+  /** Why this home made our selection: our reasons, signed, before the facts. */
+  why?: { eyebrow: string; heading: string; intro: string; reasons: { title: string; text: string }[]; name: string; role: string };
   viewer: { items: ViewerItem[]; labels: ViewerLabels };
   facts: {
     title: string;
@@ -81,7 +94,7 @@ export type ImmersiveView = {
     features: string[];
     featuresTitle: string;
     featuresNote?: string;
-    extra?: { title: string; items: [string, string][]; note: string };
+    extra?: { title: string; items: [string, string][]; note?: string };
     descriptionTitle: string;
     descriptionSource: string;
     description: DescBlock[];
@@ -560,11 +573,10 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
             <div className="lg:col-span-8">
               <figure data-reveal="mask">
                 <OpenInViewer src={s.image.src} label={s.image.openLabel ?? s.image.alt}>
-                  <div className="relative overflow-hidden bg-white p-2 md:p-4">
-                    <div className="relative aspect-[1.414/1]">
-                      <Image src={s.image.src} alt={s.image.alt} fill unoptimized={s.image.unoptimized} sizes="(min-width: 1024px) 800px, 100vw" className="object-contain" />
-                    </div>
-                    {s.image.badge && <PicBadge text={s.image.badge} />}
+                  {/* The drawing at its own proportions, as large as the screen allows: no empty sheet around a small plan. */}
+                  <div className="relative overflow-hidden bg-white p-3 md:p-6">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.image.src} alt={s.image.alt} loading="lazy" className="mx-auto block max-h-[72svh] w-auto max-w-full" />
                   </div>
                 </OpenInViewer>
                 {s.image.caption && <figcaption className={`mt-2.5 text-xs leading-relaxed ${t.muted}`}>{s.image.caption}</figcaption>}
@@ -603,7 +615,15 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
             <h2 id="area-h" className="mt-4 text-4xl leading-[1.05] text-forest-900 md:text-5xl">
               {v.area.heading}
             </h2>
-            <p className="mt-4 leading-relaxed text-muted">{v.area.lead}</p>
+            {v.area.story ? (
+              v.area.story.map((p, i) => (
+                <p key={i} className="mt-4 leading-relaxed text-muted">
+                  {p}
+                </p>
+              ))
+            ) : (
+              <p className="mt-4 leading-relaxed text-muted">{v.area.lead}</p>
+            )}
           </div>
         }
         footer={<p className="text-xs leading-relaxed text-muted">{v.area.method}</p>}
@@ -613,6 +633,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
 
   return (
     <GalleryViewer items={v.viewer.items} labels={v.viewer.labels}>
+      <FilmProvider film={v.hero.film}>
       {/* Arrive: a bright opening photo with manual controls. */}
       <section id="arrival" aria-label={v.hero.headline} className={`relative ${anchor}`}>
         <HeroCarousel
@@ -624,8 +645,10 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
           backLabel={v.backLabel}
           planSrc={v.planSrc}
           layout={v.hero.layout}
+          mosaic={v.hero.mosaic}
           lead={v.hero.lead}
           viewing={v.hero.viewing}
+          film={v.hero.film}
           labels={{ prev: v.labels.prev, next: v.labels.next, count: v.labels.count, viewPhotos: v.labels.viewPhotos, viewPlan: v.labels.viewPlan, explore: v.labels.explore }}
         />
 
@@ -645,10 +668,11 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
               </p>
             </div>
             <dl className="grid grid-cols-4 gap-x-3 gap-y-3 max-sm:grid-cols-2 max-sm:pr-14 md:col-span-7 lg:col-span-5">
-              {v.keyFacts.map(([k, val]) => (
+              {v.keyFacts.map(([k, val, note]) => (
                 <div key={k}>
                   <dt className="text-[0.6rem] tracking-[0.08em] text-muted uppercase">{k}</dt>
                   <dd className="mt-1 font-serif text-xl text-forest-900 md:text-2xl">{val}</dd>
+                  {note && <dd className="mt-0.5 text-xs text-muted">{note}</dd>}
                 </div>
               ))}
             </dl>
@@ -674,28 +698,14 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
         items={navItems}
         numbered={false}
         action={
-          <ViewerButton className="ml-2 inline-flex items-center gap-2 rounded-full bg-forest-900 px-4 py-1.5 text-[0.8rem] font-semibold text-ivory-50 hover:bg-forest-800">
+          <span className="ml-2 flex items-center gap-2">
+          <FilmTrigger film={v.hero.film} variant="nav" className="max-sm:hidden" />
+          <ViewerButton className="inline-flex items-center gap-2 rounded-full bg-forest-900 px-4 py-1.5 text-[0.8rem] font-semibold text-ivory-50 hover:bg-forest-800">
             {v.labels.photos} <span className="tabular-nums opacity-70">{v.viewer.items.length}</span>
           </ViewerButton>
+          </span>
         }
       />
-
-      {/* How to read the images, once. */}
-      <div className="border-b border-ivory-200 bg-ivory-50">
-        <div className="container-page flex flex-col gap-3 py-4 text-xs md:flex-row md:items-center md:gap-8">
-          <p className="font-semibold tracking-[0.16em] text-forest-900 uppercase">{v.legend.title}</p>
-          {v.legend.note && <p className="max-w-3xl leading-relaxed text-muted">{v.legend.note}</p>}
-          <ul className={`flex flex-wrap gap-x-6 gap-y-2 text-muted ${v.legend.items.length ? "" : "hidden"}`}>
-            {v.legend.items.map(([b, text]) => (
-              <li key={b} className="flex items-center gap-2">
-                <span className="rounded-full bg-forest-950/85 px-2.5 py-0.5 text-[0.6rem] font-semibold tracking-[0.14em] text-ivory-50 uppercase">{b}</span>
-                {text}
-              </li>
-            ))}
-          </ul>
-          {v.legend.provisional && <p className="text-muted md:ml-auto md:max-w-xs">{v.legend.provisional}</p>}
-        </div>
-      </div>
 
       {v.scenes.map((s, i) => {
         const id = sceneId(s, i);
@@ -706,6 +716,8 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
           </section>
         );
       })}
+
+      {v.why && <WhySection w={v.why} />}
 
       {/* Decide what to ask: the facts by buyer question, then the enquiry. */}
       <section id="facts" aria-labelledby="facts-h" className={`bg-ivory-100 ${anchor}`}>
@@ -756,7 +768,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
             {v.facts.extra && v.facts.extra.items.length > 0 && (
               <div className="mt-10">
                 <h3 className="text-2xl text-forest-900">{v.facts.extra.title}</h3>
-                <p className="mt-2 text-xs text-muted">{v.facts.extra.note}</p>
+                {v.facts.extra.note && <p className="mt-2 text-xs text-muted">{v.facts.extra.note}</p>}
                 <FactList items={v.facts.extra.items} />
               </div>
             )}
@@ -766,7 +778,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-forest-900">
                   <span>
                     <span className="block text-2xl">{v.facts.descriptionTitle}</span>
-                    <span className="mt-1 block text-[0.7rem] font-semibold tracking-[0.16em] text-gold-600 uppercase">{v.facts.descriptionSource}</span>
+                    {v.facts.descriptionSource && <span className="mt-1 block text-[0.7rem] font-semibold tracking-[0.16em] text-gold-600 uppercase">{v.facts.descriptionSource}</span>}
                   </span>
                   <span aria-hidden="true" className="text-2xl text-gold-500 transition-transform group-open:rotate-45">
                     +
@@ -829,7 +841,38 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
           </div>
         </div>
       </section>
+      </FilmProvider>
     </GalleryViewer>
+  );
+}
+
+/** Our reasons for choosing the home, in our own voice and signed: the last word before the facts and the enquiry. */
+function WhySection({ w }: { w: NonNullable<ImmersiveView["why"]> }) {
+  return (
+    <section id="why" aria-labelledby="why-h" className={`bg-brand-forest ${anchor}`}>
+      <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
+        <div data-reveal className="lg:col-span-5">
+          <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">{w.eyebrow}</p>
+          <h2 id="why-h" className="mt-4 text-4xl leading-[1.05] text-ivory-50 md:text-5xl">
+            {w.heading}
+          </h2>
+          <p className="mt-5 max-w-md leading-relaxed text-ivory-200/85">{w.intro}</p>
+          <p className="mt-8 font-serif text-2xl text-gold-300 italic">{w.name}</p>
+          <p className="mt-1 text-[0.7rem] tracking-[0.16em] text-ivory-200/70 uppercase">{w.role}</p>
+        </div>
+        <ul className="grid content-start gap-8 lg:col-span-7 lg:pt-3">
+          {w.reasons.map((r, i) => (
+            <li key={r.title} data-reveal style={{ "--reveal-delay": `${i * 0.1}s` } as CSSProperties} className="border-t border-ivory-50/15 pt-6">
+              <p className="flex items-center gap-4 font-serif text-2xl leading-tight text-ivory-50 md:text-[1.75rem]">
+                <span aria-hidden="true" className="h-px w-8 shrink-0 bg-gold-400" />
+                {r.title}
+              </p>
+              <p className="mt-3 max-w-xl leading-relaxed text-ivory-200/85 sm:pl-12">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

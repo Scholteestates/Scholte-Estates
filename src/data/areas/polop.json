@@ -1,0 +1,316 @@
+{
+  "id": "polop",
+  "name": "Polop",
+  "centre": {
+    "lat": 38.62268,
+    "lng": -0.12754,
+    "source": "Nominatim: Polop, la Marina Baixa, Alacant / Alicante, Comunitat Valenciana, 03520, España"
+  },
+  "radiusM": 4000,
+  "places": [
+    {
+      "name": "El Xato",
+      "category": "restaurant",
+      "lat": 38.617242,
+      "lng": -0.12316,
+      "osm": "node/10549568041",
+      "sourceUrl": "https://lanucia.es/Actualidad/Noticia/35475",
+      "sourceType": "town hall (La Nucía)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Michelin-starred restaurant in neighbouring La Nucía, also awarded a Repsol Sun.",
+        "es": "Restaurante con estrella Michelin en la vecina La Nucía, también con un Sol Repsol."
+      }
+    },
+    {
+      "name": "El Molí de Xirles",
+      "category": "restaurant",
+      "lat": 38.633469,
+      "lng": -0.137704,
+      "osm": "way/328967668",
+      "sourceUrl": "https://www.restaurantemolidexirles.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant in a 19th-century flour mill by a stream in Xirles: rice dishes and meats grilled over wood, large terrace.",
+        "es": "Restaurante en un antiguo molino harinero del siglo XIX junto a un riachuelo en Xirles: arroces, carnes a la brasa de leña y terraza."
+      }
+    },
+    {
+      "name": "Ca l'Àngels",
+      "category": "restaurant",
+      "lat": 38.622829,
+      "lng": -0.132978,
+      "osm": "node/7924844086",
+      "sourceUrl": "https://polop.org/turismo/bares-y-restaurantes/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant on C/ Gabriel Miró in Polop.",
+        "es": "Restaurante en la C/ Gabriel Miró de Polop."
+      }
+    },
+    {
+      "name": "Bar la Font",
+      "category": "bar",
+      "lat": 38.62207,
+      "lng": -0.128516,
+      "osm": "node/4727662713",
+      "sourceUrl": "https://polop.org/turismo/bares-y-restaurantes/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Bar on Plaza la Purísima in Polop.",
+        "es": "Bar en la plaza de la Purísima de Polop."
+      }
+    },
+    {
+      "name": "Els Xorros",
+      "category": "bar",
+      "lat": 38.621755,
+      "lng": -0.131416,
+      "osm": "node/7745330875",
+      "sourceUrl": "https://polop.org/turismo/bares-y-restaurantes/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Bar on C/ Ermita in Polop.",
+        "es": "Bar en la C/ Ermita de Polop."
+      }
+    },
+    {
+      "name": "Rastro de La Nucía",
+      "category": "market",
+      "lat": 38.599122,
+      "lng": -0.136704,
+      "osm": "node/12996505240",
+      "sourceUrl": "https://www.lanucia.es/Concejalia-5-Comercio-y-Empresa",
+      "sourceType": "town hall (La Nucía)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Sunday market in La Nucía for second-hand goods, antiques and general items.",
+        "es": "Rastro dominical en La Nucía: segunda mano, antigüedades y objetos variados."
+      }
+    },
+    {
+      "name": "Lidl La Nucía",
+      "category": "shop",
+      "lat": 38.60398,
+      "lng": -0.130093,
+      "osm": "way/291868985",
+      "sourceUrl": "https://www.lidl.es/s/es-ES/tiendas/la-nucia/c-guadalest-45/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Supermarket on C/ Guadalest: fresh fruit and veg, in-store bakery, fresh fish and meat; parking and EV charging point.",
+        "es": "Supermercado en la C/ Guadalest: fruta y verdura fresca, panadería, pescado fresco y carne; parking y punto de recarga eléctrica."
+      }
+    },
+    {
+      "name": "Ponoig (Ponotx)",
+      "category": "nature",
+      "lat": 38.612857,
+      "lng": -0.1763,
+      "osm": "node/1249811223",
+      "sourceUrl": "https://polop.org/turismo/polop/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Monte Ponoig (1,181 m), the steep, rocky massif west of Polop, continuous with the Puig Campana range.",
+        "es": "Monte Ponoig (1.181 m), macizo rocoso y de fuertes pendientes al oeste de Polop, en continuidad con la sierra del Puig Campana."
+      }
+    },
+    {
+      "name": "El Castellet",
+      "category": "nature",
+      "lat": 38.62772,
+      "lng": -0.157159,
+      "osm": "node/10609142499",
+      "sourceUrl": "https://polop.org/turismo/rutas-senderistas/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Hilltop reached on the Polop – El Castellet walk, a route of medium difficulty.",
+        "es": "Cerro al que lleva la ruta Polop – El Castellet, de dificultad media."
+      }
+    },
+    {
+      "name": "Castell de Polop",
+      "category": "culture",
+      "lat": 38.622911,
+      "lng": -0.125838,
+      "osm": "way/483043511",
+      "sourceUrl": "https://polop.org/turismo/castillo-de-polop/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Castle of Islamic origin from the early 12th century on the hill above the town; sections of its walls and a cistern remain.",
+        "es": "Castillo de origen musulmán de principios del siglo XII en el cerro que domina el pueblo; conserva tramos de muralla y un aljibe."
+      }
+    },
+    {
+      "name": "Font dels Xorros",
+      "category": "culture",
+      "lat": 38.622146,
+      "lng": -0.131012,
+      "osm": "way/572390657",
+      "sourceUrl": "https://www.comunitatvalenciana.com/en/alacant-alicante/polop",
+      "sourceType": "tourism office",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Pedestrian square with 221 water spouts fed by the Terrer and Garrofer springs; the Gabriel Miró House Museum is nearby.",
+        "es": "Plaza peatonal con 221 caños que traen el agua de los manantiales del Terrer y el Garrofer; cerca está la Casa Museo Gabriel Miró."
+      }
+    },
+    {
+      "name": "Ciudad Deportiva Camilo Cano",
+      "category": "sport",
+      "lat": 38.602504,
+      "lng": -0.123876,
+      "osm": "relation/20402464",
+      "sourceUrl": "https://www.ciudaddeportivacamilocano.com/instalaciones-lista/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "La Nucía's sports city: Olympic stadium, indoor and outdoor pools, tennis and padel courts, gym, climbing wall and bike park.",
+        "es": "Ciudad deportiva de La Nucía: estadio olímpico, piscina climatizada y exterior, pistas de tenis y pádel, gimnasio, rocódromo y bike park."
+      }
+    },
+    {
+      "name": "Centre de Salut de la Nucia",
+      "category": "health",
+      "lat": 38.619405,
+      "lng": -0.122766,
+      "osm": "node/4737103921",
+      "sourceUrl": "https://www.lanucia.es/Concejalia-19-Sanidad",
+      "sourceType": "town hall (La Nucía)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public health centre of La Nucía on Av. Portvilla, with an out-of-hours (atención continuada) service.",
+        "es": "Centro de salud público de La Nucía en la Av. Portvilla, con servicio de atención continuada."
+      }
+    },
+    {
+      "name": "CEIP Sant Roc",
+      "category": "school",
+      "lat": 38.614079,
+      "lng": -0.135473,
+      "osm": "way/664387315",
+      "sourceUrl": "https://portal.edu.gva.es/ceipsantroc/",
+      "sourceType": "school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) in Polop, Generalitat Valenciana; infant classes for ages 0-3 and 3-6, and primary.",
+        "es": "Colegio público de infantil y primaria (CEIP) en Polop, de la Generalitat Valenciana; infantil de 0-3 y 3-6 años, y primaria."
+      }
+    },
+    {
+      "name": "IES Rodolfo Llopis",
+      "category": "school",
+      "lat": 38.6551547,
+      "lng": -0.1199331,
+      "osm": "way/457884771",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?codigoCentro=03014496",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on C/ Ausiàs March, Callosa d'en Sarrià, where Polop's CEIP Sant Roc pupils go next: ESO, Bachillerato, FP.",
+        "es": "Instituto público (IES) en la C/ Ausiàs March, Callosa d'en Sarrià; recibe al alumnado del CEIP Sant Roc de Polop. ESO, Bachillerato y FP."
+      }
+    },
+    {
+      "name": "Den norske skole Costa Blanca",
+      "category": "school",
+      "lat": 38.5956828,
+      "lng": -0.1137642,
+      "osm": "way/1145460357",
+      "sourceUrl": "https://nsr.udir.no/enheter/U90099009",
+      "sourceType": "official register (Utdanningsdirektoratet, Norway)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Norwegian school in l'Alfàs del Pi (Carrer Riu Guadiana, El Oasis): primary, lower secondary and upper secondary (VG1–VG3).",
+        "es": "Colegio noruego en l'Alfàs del Pi (calle Riu Guadiana, El Oasis): primaria, secundaria y bachillerato noruego (VG1–VG3)."
+      }
+    },
+    {
+      "name": "Elian's British School",
+      "category": "school",
+      "lat": 38.5874447,
+      "lng": -0.1456859,
+      "osm": "way/699344117",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?codigoCentro=03016894",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Private foreign-system school in Urbanización El Copet, La Nucía: nursery and infant classes, primary, secondary and upper secondary.",
+        "es": "Colegio privado de sistema extranjero en la urbanización El Copet (La Nucía): infantil de 0 a 6 años, primaria, secundaria y Bachillerato."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Centro de Salud de Polop (Avda. Sagi Barba 12)",
+      "reason": "confirmed by polop.org but not mapped in OSM; La Nucía's health centre, which polop.org names for out-of-hours care, is listed instead"
+    },
+    {
+      "name": "Casa Museo Gabriel Miró / tourist office",
+      "reason": "verified (polop.org, comunitatvalenciana.com; OSM way/483069251) but only about 25 m from Font dels Xorros, so the points would overlap; mentioned in that note; can be added"
+    },
+    {
+      "name": "Vía Ferrata del Ponotx",
+      "reason": "verified (polop.org reopening page; OSM way/532378505 'Ferrata del Ponoig') but left out to keep the mix; can be added"
+    },
+    {
+      "name": "Heladería Cano / Bar El Castell / Bar Polmar / Bar San Francisco / Pub el Lloc",
+      "reason": "listed by polop.org and matched in OSM, but left out to keep the mix; can be added"
+    },
+    {
+      "name": "La Tasca (Plaza la Purísima 15)",
+      "reason": "the OSM point on that square is named 'Tasca l'Albarda'; not clearly the same name"
+    },
+    {
+      "name": "Lo Bò / La taberna de Polop / Café la Plaça / Cafetería Centro Social l'Alberca",
+      "reason": "listed by polop.org but no matching OSM element"
+    },
+    {
+      "name": "Tandi (Tandy) supermarket, C/ Nou d'Octubre",
+      "reason": "only directories and a 2022 town hall PDF; no current own or official page"
+    },
+    {
+      "name": "Mercadona La Nucía / Maxi Dia Polop",
+      "reason": "no readable store page on their own sites; Lidl La Nucía verified instead"
+    },
+    {
+      "name": "Mercadillo de Polop / Rastro de Polop",
+      "reason": "only town hall news from 2021-2023; no current page with day and place"
+    },
+    {
+      "name": "Fonts de l'Algar (Callosa d'en Sarrià)",
+      "reason": "about 5 km from Polop centre in another municipality; not researched further"
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Polop",
+      "es": "La vida en Polop"
+    },
+    "body": {
+      "en": [
+        "Polop is a hilltop town that grew up around its castle, with the rocky Ponoig behind it and the sea about 6 km away. Its emblem is the Font dels Xorros, a square where water runs from 221 spouts, with the Gabriel Miró House Museum nearby.",
+        "For a special dinner, El Xato in nearby La Nucía holds a Michelin star, and El Molí de Xirles is a lovely spot for lunch, in an old mill out in the countryside. The Ponoig and the trail to El Castellet are there for walking, at La Nucía's sports city you can swim or play tennis, and Altea, Benidorm and the beach at El Albir are 15 to 20 minutes by car."
+      ],
+      "es": [
+        "Polop es un pueblo en lo alto de una colina que creció alrededor de su castillo, con el Ponoig a su espalda y el mar a unos 6 km. Su emblema es la Font dels Xorros, una plaza donde el agua sale por 221 caños, con la Casa Museo Gabriel Miró muy cerca.",
+        "Para una cena especial, El Xato, en la cercana La Nucía, tiene una estrella Michelin, y El Molí de Xirles, un viejo molino en pleno campo, es un sitio precioso para comer. El Ponoig y la ruta de El Castellet invitan a caminar, en la Ciudad Deportiva de La Nucía se puede nadar o jugar al tenis, y Altea, Benidorm y la playa de l'Albir quedan a 15 o 20 minutos en coche."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

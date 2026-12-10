@@ -105,3 +105,8 @@ process, so the next release starts with the lesson.
   placeholder would have failed the preview build (caught before the push).
   Before pushing, search the files to commit for every value in `.env.local`
   and for the placeholder, printing file names only.
+- 2026-12-11 — Both feed servers (xml.redsp.net and MLS Costa) answered the
+  Mac with a 12 KB "One moment, please..." bot check page. The sync rejected
+  the feeds and changed nothing. Never try to get past it. Publish within the
+  36 h freshness window of the last good feed, or wait until the check clears
+  (the daily check runs from Netlify's own network).

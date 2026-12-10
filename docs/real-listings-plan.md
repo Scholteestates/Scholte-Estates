@@ -63,15 +63,17 @@ Costa account are issued. A private import of the real RedSP feed runs locally;
   "sn" (no number). Our maps label the pin "Development (approx.)" and measure
   distances from that point. An exact pin needs the plot/unit from the developer.
 - **Delivery data:** a `delivery_date` is filled for every listing, including past
-  dates (back to 2010) for key-ready homes, so it is shown only as "supplier's
-  estimate, to be confirmed". `months_to_deliver` is 0 for 1,101 listings (= not
+  dates (back to 2010) for key-ready homes, so the page shows it only while it
+  lies ahead ("Expected ‹month year›"; key-ready homes say "Key ready") and the
+  date is confirmed with the developer privately. `months_to_deliver` is 0 for 1,101 listings (= not
   given). `key_ready` means some units of that type are ready, "maybe not the price
   advertised" (spec).
 - **`price_to` is 0 on every listing:** treated as not supplied. `price` stays a
   "from" price.
 - **Floor plans:** a plan may show a specific unit number, but the feed never says
-  which unit is available. Plans are labelled "Example plan" and are not described
-  as the available unit until the developer confirms it.
+  which unit is available. Plans are cropped to the home with unit numbers,
+  letters and title blocks removed (10 Dec 2026), so they show the layout without
+  naming a unit until the developer confirms which one is offered.
 
 ### Daily import and safety
 
@@ -124,15 +126,25 @@ are batched into the next rebuild (at most a week) to save credits.
   room chapter, verified information for the area chapter. Unsupported chapters are
   omitted (never filled with generic text or another home's photos) and listed in the
   listing's **gap report** so they can be completed later.
-- **Supplied vs verified, always labelled.**
-  - *Supplied*: facts, photos, descriptions and the provider's own "nearby" figures
-    (e.g. "Beach: 17000 Meters" in the RedSP features). Labelled "Supplied by the
-    developer / listing agency", with the feed date. Never presented as verified.
+- **Supplied vs verified, kept apart** (page labels revised 10 Dec 2026, see
+  `docs/website-direction.md` §7).
+  - *Supplied*: facts, photos and descriptions of the home. Stated plainly on the
+    page without "supplied by" attribution (we have the house); the feed date and
+    source stay in the private review panel. Never presented as checked by us.
+    The provider's own "nearby" figures are shown as plain distances when they
+    are consistent; contradictory ones are withheld (`withheldDistances`). The
+    same goes for a fact the supplier contradicts itself on (`withheldFacts`:
+    `completion` when the feed says key ready but the description gives a build
+    time, `pool` when the feed and the plans disagree): the page says nothing
+    about it and the question goes in `privateChecks` until the developer answers.
   - *Verified*: what Scholte Estates checked itself (places, distances, area facts,
-    own photos). Labelled "Verified by Scholte Estates on ‹date›", with the source.
-  - Our captions describe only what the supplied photo and facts show.
-- **One home per tour.** Renders are labelled "Computer-generated image", show homes
-  "Show home", floor plans "Floor plan"; they are never presented as the actual unit.
+    own photos), with the check date ("Places checked ‹date›").
+  - Our captions describe only what the photo and facts show.
+- **One home per tour.** Renders carry one small "Visualisation" badge. Photos of
+  the same type in the same development (show home) are shown without a label, but
+  any photo showing something this home does not have (a garden, a private pool, a
+  bigger model, another layout) is left out. Floor plans show the layout without a
+  unit number. Another house is never presented as this one.
 - **No invented facts.** Missing data stays missing ("on request").
 - **Provider data is private until licensed.** The RedSP trial feed is used only for
   private compatibility testing (kept outside the repository); none of its properties

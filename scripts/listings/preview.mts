@@ -18,6 +18,7 @@ import { mkdir, readFile, readdir, writeFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Approval, BuiltListing, CatalogueEntry, Gap, ListingOverlay, SuppliedListing } from "../../src/lib/listings/types.ts";
+import { withOwnImages } from "./lib/own-images.mts";
 import { factsHash, normalise, readFeed, txt } from "./lib/feed.mts";
 import { eligibility, reviewFlags } from "./lib/review.mts";
 
@@ -94,14 +95,14 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
   if (unclassified.length) gaps.push({ area: "photos", message: `Photos not yet classified: ${unclassified.join(", ")}.` });
   if (!o.classification.reviewedBy) gaps.push({ area: "photos", message: `Photo classification by ${o.classification.by} has not been reviewed by a person yet.` });
   const unclear = o.classification.photos.filter((c) => c.origin === "unclear").map((c) => c.id);
-  if (unclear.length) gaps.push({ area: "photos", message: `Photo or render unclear for images ${unclear.join(", ")}: ask the provider; labelled "may be a computer-generated image" meanwhile.` });
+  if (unclear.length) gaps.push({ area: "photos", message: `Photo or render unclear for images ${unclear.join(", ")}: ask the provider before publishing (a render gets the "Visualisation" badge; a photograph gets no label).` });
   const examples = o.classification.photos.filter((c) => c.example).map((c) => c.id);
-  if (examples.length) gaps.push({ area: "consistency", message: `Drawing(s) ${examples.join(", ")} not linked to this unit by the feed: shown as an example; unit number, floor level and room sizes from it stay provisional until the provider confirms.` });
+  if (examples.length) gaps.push({ area: "consistency", message: `Drawing(s) ${examples.join(", ")} not linked to this unit by the feed: show the layout without its unit number or floor (crop it to the home in ownImages) and ask the developer which unit is offered.` });
   const builder = o.classification.photos.filter((c) => c.builderHome).map((c) => c.id);
   if (builder.length) gaps.push({ area: "photos", message: `Images ${builder.join(", ")} are photographs of a villa the builder completed elsewhere, not this home (not built yet); labelled "Completed example". Ask the builder where it is and which model it is.` });
   for (const c of o.classification.photos.filter((c) => c.omitReason)) gaps.push({ area: "photos", message: `Image ${c.id} left out of the story and gallery: ${c.omitReason}` });
   const others = o.classification.photos.filter((c) => c.otherUnit && c.origin !== "render" && !c.builderHome).map((c) => c.id);
-  if (others.length) gaps.push({ area: "photos", message: `Images ${others.join(", ")} appear to show other units or the wider development, not necessarily this home; labelled as such.` });
+  if (others.length) gaps.push({ area: "photos", message: `Images ${others.join(", ")} show another unit (show home) or the development; shown without a label (owner's direction 2026-12-10), so check that none shows something this home does not have.` });
 
   for (const kind of o.scenes ? [] : (["living", "kitchen", "bedroom", "bathroom", "outdoor"] as const)) {
     const chapter = o.chapters.find((c) => c.kind === kind);
@@ -155,6 +156,7 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
   if (!s.plotM2 && s.type !== "apartment") gaps.push({ area: "facts", message: "Plot size not supplied (feed value 0)." });
 
   for (const w of o.withheldDistances ?? []) gaps.push({ area: "consistency", message: `Supplied ${w.key} distance withheld: ${w.reason}` });
+  for (const k of o.withheldFacts ?? []) gaps.push({ area: "consistency", message: `Supplied ${k} withheld from the page: the supplier contradicts itself (reason in the private checks).` });
   for (const n of o.notes ?? []) gaps.push({ area: "consistency", message: n });
   return gaps;
 }
@@ -180,7 +182,7 @@ async function runBuild() {
     const flags = (review[ref]?.flags as ReturnType<typeof reviewFlags> | undefined) ?? reviewFlags(s);
     built.push({
       slug: `${s.source.provider}-${ref.toLowerCase()}`,
-      supplied: s,
+      supplied: withOwnImages(s, o, dir),
       overlay: o,
       gaps: gapsFor(s, o),
       builtAt: new Date().toISOString(),
@@ -198,7 +200,9 @@ async function runBuild() {
     lines.push(`Source: ${b.supplied.source.feedName}, listing updated ${b.supplied.source.updatedAt}. Built ${b.builtAt}.`, "");
     if (b.eligibility) lines.push(`**Publication:** ${b.eligibility.publishable ? "allowed" : "blocked"}`, "", ...b.eligibility.blockers.map((x) => `- ${x}`), ...(b.eligibility.reminders ?? []).map((x) => `- Reminder: ${x}`), "");
     const chapters = b.overlay.chapters.map((c) => c.kind).join(", ") || "none";
-    lines.push(`Chapters shown: arrival, ${chapters}, facts, gallery (${b.supplied.images.length} images).`, "");
+    const shown = b.overlay.classification.photos.filter((c) => !c.omitReason).length;
+    const story = b.overlay.scenes ? `story (${b.overlay.scenes.map((sc) => sc.kind).join(", ")})` : `arrival, ${chapters}`;
+    lines.push(`Shown: ${story}, facts, gallery (${shown} of ${b.supplied.images.length} images).`, "");
     for (const area of ["licence", "facts", "photos", "chapters", "area", "text", "consistency"] as const) {
       const items = b.gaps.filter((g) => g.area === area);
       if (!items.length) continue;

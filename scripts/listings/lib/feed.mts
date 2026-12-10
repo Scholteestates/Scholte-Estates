@@ -146,7 +146,27 @@ export const FEATURES: Record<string, Text> = {
   "Independent kitchen": { en: "Separate kitchen", es: "Cocina independiente" },
   Parking: { en: "Parking", es: "Aparcamiento" },
   Storage: { en: "Storage", es: "Trastero" },
+  "Pool-Communal": { en: "Communal pool", es: "Piscina comunitaria" },
+  "Pool-Private": { en: "Private pool", es: "Piscina privada" },
+  /** Pool of unstated type: dropped when the feed also says communal or private (see dedupeFeatures). */
+  "Swimming pool": { en: "Swimming pool", es: "Piscina" },
+  Lift: { en: "Lift", es: "Ascensor" },
+  Terrace: { en: "Terrace", es: "Terraza" },
+  Furnished: { en: "Furnished", es: "Amueblado" },
+  "Home appliances": { en: "Appliances", es: "Electrodomésticos" },
+  Intercom: { en: "Intercom", es: "Portero automático" },
 };
+
+/** One chip per feature: feeds repeat themselves ("Lift" and "Elevator/Lift", "Swimming pool" next to "Pool-Communal"). */
+export function dedupeFeatures(features: Text[]): Text[] {
+  const typedPool = features.some((f) => f.en === "Private pool" || f.en === "Communal pool");
+  const seen = new Set<string>();
+  return features.filter((f) => {
+    if ((typedPool && f.en === "Swimming pool") || seen.has(f.en)) return false;
+    seen.add(f.en);
+    return true;
+  });
+}
 const FEATURES_LOWER: Record<string, Text> = Object.fromEntries(Object.entries(FEATURES).map(([k, v]) => [k.toLowerCase(), v]));
 /** Marketing words, not features: never shown. */
 const IGNORED_FEATURES = new Set(["luxurious", "luxury", "exclusive"]);
@@ -234,6 +254,7 @@ export function normaliseKyero(p: XNode, feedName: string, readAt: string, provi
   }
 
   const typeSupplied = txt(p, "type");
+  features.splice(0, features.length, ...dedupeFeatures(features));
   const pool = features.some((f) => f.en === "Private pool")
     ? "private"
     : features.some((f) => f.en === "Communal pool") || txt(p, "pool") === "1"

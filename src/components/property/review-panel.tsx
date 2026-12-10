@@ -67,7 +67,18 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
                     : [r.website && "no website", r.mandatoryContract && "developer contract required", r.nationalPortals && "no national portals", r.internationalPortals && "no international portals", r.socialNetworks && "no social media", r.onlyInternationalClients && "international clients only"].filter(Boolean).join(", ") || "none"}
                 </dd>
               </div>
-              <div><dt className="inline font-medium text-ink">Labels on the page: </dt><dd className="inline">supplied facts and descriptions are marked as supplied (by the developer or the listing agency); renders, show-home photos and example plans are labelled; distances to checked places are ours.</dd></div>
+              <div><dt className="inline font-medium text-ink">Labels on the page: </dt><dd className="inline">supplied facts are stated plainly, without attribution (owner&apos;s direction, 10 Dec 2026); renders carry a small &quot;Visualisation&quot; badge; photographs, same-type show-home photos included, carry no label; plans show the layout without a unit number; caveats stay in this panel; distances to checked places are ours.</dd></div>
+              <div><dt className="inline font-medium text-ink">Photo classification: </dt><dd className="inline">{listing.overlay.classification.reviewedBy ? `reviewed by ${listing.overlay.classification.reviewedBy}` : "not reviewed yet (approval marks it reviewed)"}</dd></div>
+              {listing.overlay.ownImages && listing.overlay.ownImages.length > 0 && (
+                <div>
+                  <dt className="font-medium text-ink">Our own images (replace the feed file): </dt>
+                  <dd>
+                    <ul className="mt-1 list-disc space-y-1 pl-4">
+                      {listing.overlay.ownImages.map((o) => <li key={o.id}>Image {o.id}: {o.note} ({o.by}, {o.at})</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
 
@@ -97,7 +108,7 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
             <div className="mt-2 max-h-80 space-y-3 overflow-y-auto pr-2 text-muted">
               {listing.overlay.privateChecks && listing.overlay.privateChecks.length > 0 && (
                 <div>
-                  <p className="font-medium text-ink">To confirm with the listing agency (private)</p>
+                  <p className="font-medium text-ink">To confirm with the {s.source.provider === "mlscosta" ? "listing agency" : "developer"} (private)</p>
                   <ul className="mt-1 list-disc space-y-1 pl-4">
                     {listing.overlay.privateChecks.map((q) => <li key={q.en}>{q.en}</li>)}
                   </ul>

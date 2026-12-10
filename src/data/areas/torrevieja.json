@@ -1,0 +1,308 @@
+{
+  "id": "torrevieja",
+  "name": "Torrevieja",
+  "centre": {
+    "lat": 37.97754,
+    "lng": -0.68284,
+    "source": "Nominatim: Torrevieja, el Baix Segura / La Vega Baja, Alacant / Alicante (relation 341237)"
+  },
+  "radiusM": 4500,
+  "places": [
+    {
+      "name": "Pizza Nº1",
+      "category": "restaurant",
+      "lat": 37.9771489,
+      "lng": -0.6701717,
+      "osm": "node/5224412924",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/pizza-no1",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Italian restaurant on the front line of Playa del Cura for over 35 years: sea-view terrace, pizzas, homemade pasta and paellas.",
+        "es": "Restaurante italiano en primera línea de la Playa del Cura desde hace más de 35 años: terraza al mar, pizzas, pasta casera y paellas."
+      }
+    },
+    {
+      "name": "Marisquería Mar de Levante",
+      "category": "restaurant",
+      "lat": 37.976847,
+      "lng": -0.6762266,
+      "osm": "node/6576998495",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/marisqueria-mar-de-levante",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Seafood restaurant near Plaza de la Ermita with paellas, seafood rice dishes, fish and shellfish stews, octopus and oysters.",
+        "es": "Marisquería junto a la Plaza de la Ermita con paellas, arroces marineros, calderetas de pescado y marisco, pulpo y ostras."
+      }
+    },
+    {
+      "name": "Tasca Nueva Bahía",
+      "category": "restaurant",
+      "lat": 37.9758266,
+      "lng": -0.6787539,
+      "osm": "node/10898889334",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/tasca-nueva-bahia",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Spanish and Mediterranean tavern serving tapas and sharing boards of meats, cured meats, cheeses and fish.",
+        "es": "Tasca de cocina española y mediterránea con tapas y tablas para compartir de carnes, embutidos, quesos y pescados."
+      }
+    },
+    {
+      "name": "El Charro Negro",
+      "category": "restaurant",
+      "lat": 37.9762259,
+      "lng": -0.680018,
+      "osm": "node/6006741685",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/el-charro-negro",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Mexican restaurant on Plaza Castelar in the centre, running for over 25 years, with handmade traditional Mexican dishes.",
+        "es": "Restaurante mexicano en la Plaza Castelar, en pleno centro, con más de 25 años de trayectoria y platos mexicanos artesanales."
+      }
+    },
+    {
+      "name": "Ramë",
+      "category": "bar",
+      "lat": 37.9761796,
+      "lng": -0.6838265,
+      "osm": "node/2584948308",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/rame-restaurant-cocktails-bar",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Fusion restaurant and cocktail bar beside the Teatro Municipal: Mediterranean, Japanese and Latin American dishes and sushi.",
+        "es": "Restaurante de cocina fusión y coctelería junto al Teatro Municipal: platos mediterráneos, japoneses y latinoamericanos y sushi."
+      }
+    },
+    {
+      "name": "Mercadillo de Torrevieja",
+      "category": "market",
+      "lat": 37.9952521,
+      "lng": -0.681374,
+      "osm": "relation/14503849",
+      "sourceUrl": "https://turismo.torrevieja.es/es/que-hacer/compras",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Weekly Friday street market on Avenida Delfina Viudes, next to the water park, with fresh produce, clothes and accessories.",
+        "es": "Mercadillo semanal de los viernes en la Avenida Delfina Viudes, junto al parque acuático, con productos frescos, ropa y complementos."
+      }
+    },
+    {
+      "name": "Playa del Cura",
+      "category": "beach",
+      "lat": 37.9767504,
+      "lng": -0.669399,
+      "osm": "way/151884902",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/playa-del-cura",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Central 375 m beach of fine sand with sunbeds, water activities and assisted bathing; hosts the summer Habaneras on the Beach concert.",
+        "es": "Playa céntrica de 375 m de arena fina con hamacas, actividades acuáticas y baño asistido; acoge en verano las Habaneras en la Playa."
+      }
+    },
+    {
+      "name": "Playa de los Locos",
+      "category": "beach",
+      "lat": 37.9824433,
+      "lng": -0.6609373,
+      "osm": "way/159304970",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/playa-de-los-locos",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "760 m fine-sand beach with a beach bar, sunbeds, play area and assisted bathing; named after an early-1900s sanatorium.",
+        "es": "Playa de 760 m de arena fina con chiringuito, hamacas, juegos infantiles y baño asistido; su nombre viene de un antiguo sanatorio."
+      }
+    },
+    {
+      "name": "Paseo Juan Aparicio",
+      "category": "park",
+      "lat": 37.974823,
+      "lng": -0.676214,
+      "osm": "way/712670745",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/paseo-juan-aparicio",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Seafront promenade, also called Paseo de las Rocas, with sheltered bathing areas and the La Bella Lola and Hombre del Mar monuments.",
+        "es": "Paseo marítimo, también llamado Paseo de las Rocas, con zonas de baño resguardadas y los monumentos a La Bella Lola y al Hombre del Mar."
+      }
+    },
+    {
+      "name": "Laguna Rosa (Laguna de Torrevieja)",
+      "category": "nature",
+      "lat": 37.995707,
+      "lng": -0.7248924,
+      "osm": "relation/14660913",
+      "sourceUrl": "https://turismo.torrevieja.es/es/que-hacer/las-salinas",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Pink salt lagoon of the Lagunas de La Mata y Torrevieja natural park, with flamingos and white salt mounds; bathing is not allowed.",
+        "es": "Laguna salada rosa del Parque Natural de las Lagunas de La Mata y Torrevieja, con flamencos y montañas de sal; no se permite el baño."
+      }
+    },
+    {
+      "name": "Museo del Mar y la Sal",
+      "category": "culture",
+      "lat": 37.9768306,
+      "lng": -0.6843614,
+      "osm": "node/4303817890",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/museo-del-mar-y-la-sal",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Ethnological museum opened in 1995 on the town's salt and sea heritage: salt works, fishing, boat-building and ship models.",
+        "es": "Museo etnológico inaugurado en 1995 sobre la herencia salinera y marinera: salinas, pesca, carpintería de ribera y maquetas de barcos."
+      }
+    },
+    {
+      "name": "Eras de la Sal",
+      "category": "culture",
+      "lat": 37.9755739,
+      "lng": -0.685228,
+      "osm": "way/320790561",
+      "sourceUrl": "https://turismo.torrevieja.es/es/poi/eras-de-la-sal",
+      "sourceType": "tourism office (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "18th-century salt-loading complex on Paseo Vistalegre, traditional stage of the International Habaneras and Polyphony Contest.",
+        "es": "Conjunto del siglo XVIII para embarcar la sal, en el Paseo Vistalegre; escenario tradicional del Certamen Internacional de Habaneras."
+      }
+    },
+    {
+      "name": "Real Club Náutico de Torrevieja",
+      "category": "sport",
+      "lat": 37.975243,
+      "lng": -0.6828836,
+      "osm": "node/1613725911",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/torrevieja/nautica/real-club-nautico-de-torrevieja",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Yacht club and marina on Paseo Vista Alegre with a pool and a certified sailing school; it hosts regattas and fishing contests.",
+        "es": "Club náutico y puerto deportivo en el Paseo Vista Alegre con piscina y escuela de vela homologada; organiza regatas y concursos de pesca."
+      }
+    },
+    {
+      "name": "C.S.I. Torrevieja La Loma",
+      "category": "health",
+      "lat": 37.9846421,
+      "lng": -0.6735296,
+      "osm": "relation/14977423",
+      "sourceUrl": "https://torrevieja.san.gva.es/es/c.s.i.-torrevieja-la-loma",
+      "sourceType": "health department (Departamento de Salud de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public integrated health centre of the Torrevieja health department on Calle Virgen del Mar, with an urgent-care service.",
+        "es": "Centro sanitario integrado público del departamento de salud de Torrevieja, en la calle Virgen del Mar, con servicio de urgencias."
+      }
+    },
+    {
+      "name": "CEIP Habaneras",
+      "category": "school",
+      "lat": 37.9889877,
+      "lng": -0.6829691,
+      "osm": "relation/14667658",
+      "sourceUrl": "https://torrevieja.es/es/centros-educativos/ceip-habaneras",
+      "sourceType": "town hall (Ayuntamiento de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Avenida Delfina Viudes, with a school canteen and school transport.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la avenida Delfina Viudes, con comedor y transporte escolar."
+      }
+    },
+    {
+      "name": "IES Torrevigía",
+      "category": "school",
+      "lat": 37.9987714,
+      "lng": -0.6959225,
+      "osm": "relation/14340449",
+      "sourceUrl": "https://portal.edu.gva.es/iestorrevigia/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Efrén Gutiérrez Mateo: ESO, Bachillerato and vocational courses in IT and gardening.",
+        "es": "Instituto público (IES) en la calle Efrén Gutiérrez Mateo: ESO, Bachillerato y FP de informática y jardinería."
+      }
+    },
+    {
+      "name": "IES Las Lagunas",
+      "category": "school",
+      "lat": 37.9942276,
+      "lng": -0.6744069,
+      "osm": "way/179258631",
+      "sourceUrl": "https://portal.edu.gva.es/ieslaslagunas/centro/contacto/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Avenida de las Cortes Valencianas: ESO, Bachillerato and vocational courses.",
+        "es": "Instituto público (IES) en la avenida de las Cortes Valencianas: ESO, Bachillerato y ciclos de FP."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Kiosko Gloria (Playa de los Locos)",
+      "reason": "Listed by the tourism office, but its official pin is about 420 m from both OSM 'Kiosco Gloria' nodes; map point doubtful."
+    },
+    {
+      "name": "Luz de Mar",
+      "reason": "Tourism office and own website give Av. Alfredo Nobel 2, but the OSM element there is 'Restaurante 222' with another phone; doubtful."
+    },
+    {
+      "name": "Pirrín Arroces",
+      "reason": "Tourism office gives Avenida de la Purísima 21; the only OSM element is on Calle Goleta, about 460 m from the official pin."
+    },
+    {
+      "name": "Costa Canalla, Restaurante HB, Jax",
+      "reason": "Listed by the tourism office, but no matching OSM element."
+    },
+    {
+      "name": "Marina Salinas",
+      "reason": "Own website confirms the marina, but there is no matching OSM element."
+    },
+    {
+      "name": "Pailebote Pascual Flores",
+      "reason": "The tourism office says the historic schooner is not permanently moored in Torrevieja and opens only in some periods."
+    },
+    {
+      "name": "Bahía restaurant (Paseo de la Libertad)",
+      "reason": "Own website did not respond; no official listing checked."
+    },
+    {
+      "name": "La Mata venues (Vela Beach, Kiosko Pura Vida, La Fusión, Felisa, natural-park visitor centre)",
+      "reason": "Covered by the separate La Mata profile; not duplicated."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Torrevieja",
+      "es": "La vida en Torrevieja"
+    },
+    "body": {
+      "en": [
+        "Torrevieja's centre runs right down to the sea: town beaches like Playa del Cura, the seafront promenades and the marina are all a short walk from the shopping streets. Salt and the sea shape the town, from the pink lagoon where flamingos feed to the Eras de la Sal, home of the international habanera song contest.",
+        "Pizza Nº1 has looked out over Playa del Cura for decades, Mar de Levante specialises in seafood and rice dishes, and Ramë, beside the theatre, pairs cocktails with Mediterranean and Japanese cooking. Stroll along Paseo Juan Aparicio to La Bella Lola, walk the breakwater out to the lighthouse, browse the Friday market or take a boat to the island of Tabarca."
+      ],
+      "es": [
+        "El centro de Torrevieja llega hasta el mar: playas urbanas como la del Cura, los paseos marítimos y el puerto deportivo están a pocos pasos de las calles comerciales. La sal y el mar marcan la ciudad, desde la laguna rosa donde se alimentan los flamencos hasta las Eras de la Sal, escenario del Certamen Internacional de Habaneras.",
+        "Pizza Nº1 lleva décadas asomada a la playa del Cura, Mar de Levante es una marisquería que también prepara arroces, y Ramë, al lado del teatro, acompaña sus cócteles con cocina mediterránea y japonesa. Pasee por el paseo Juan Aparicio hasta La Bella Lola, recorra el dique hasta el faro, dé una vuelta por el mercadillo de los viernes o tome un barco a la isla de Tabarca."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

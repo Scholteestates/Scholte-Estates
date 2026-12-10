@@ -1,0 +1,310 @@
+{
+  "id": "cabo-roig",
+  "name": "Cabo Roig",
+  "centre": {
+    "lat": 37.91501,
+    "lng": -0.72385,
+    "source": "Nominatim: Cabo Roig, Urbanización La Zenia II, Orihuela, 03189 (node 248463036)"
+  },
+  "radiusM": 5000,
+  "places": [
+    {
+      "name": "La Mirada",
+      "category": "restaurant",
+      "lat": 37.924674,
+      "lng": -0.722599,
+      "osm": "node/2428260754",
+      "sourceUrl": "https://www.zeniaplaya.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Mediterranean restaurant by La Zenia beach with a sea-view terrace, pool and direct beach access: rice dishes, fish and tapas.",
+        "es": "Restaurante mediterráneo junto a la playa de La Zenia con terraza al mar, piscina y acceso directo a la playa: arroces, pescado y tapas."
+      }
+    },
+    {
+      "name": "Alejandro's",
+      "category": "restaurant",
+      "lat": 37.9257773,
+      "lng": -0.7295189,
+      "osm": "node/4225082789",
+      "sourceUrl": "https://www.alejandros-restaurant.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Family-run bar restaurant in La Zenia since 1999: Mediterranean food with an international touch, terrace breakfasts, live music.",
+        "es": "Bar restaurante familiar en La Zenia desde 1999: cocina mediterránea con toque internacional, desayunos en terraza y música en directo."
+      }
+    },
+    {
+      "name": "Rosie Maguire's",
+      "category": "bar",
+      "lat": 37.9134582,
+      "lng": -0.7393009,
+      "osm": "node/12345987801",
+      "sourceUrl": "https://www.rosiemaguires.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Irish bar and kitchen with live Irish music, home-style dishes and cocktails, a courtyard and a rooftop bar.",
+        "es": "Bar irlandés con cocina, música irlandesa en directo, platos caseros y cócteles, patio y terraza en la azotea."
+      }
+    },
+    {
+      "name": "Fish Bowl",
+      "category": "restaurant",
+      "lat": 37.900064,
+      "lng": -0.750565,
+      "osm": "node/1950355721",
+      "sourceUrl": "https://fishbowl.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant set inside a roundabout in Dehesa de Campoamor, serving fresh seafood, meats, creative dishes and cocktails.",
+        "es": "Restaurante situado dentro de una rotonda en Dehesa de Campoamor, con marisco fresco, carnes, platos creativos y cócteles."
+      }
+    },
+    {
+      "name": "Zenia Boulevard",
+      "category": "shop",
+      "lat": 37.9302819,
+      "lng": -0.735986,
+      "osm": "way/1122451568",
+      "sourceUrl": "https://zeniaboulevard.es/como-llegar",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Shopping centre in La Zenia with shops, restaurants and leisure, with direct access from the AP-7 motorway and the N-332.",
+        "es": "Centro comercial en La Zenia con tiendas, restaurantes y ocio, con acceso directo desde la autopista AP-7 y la N-332."
+      }
+    },
+    {
+      "name": "Consum La Zenia",
+      "category": "shop",
+      "lat": 37.9254087,
+      "lng": -0.7303633,
+      "osm": "way/27911725",
+      "sourceUrl": "https://www.consum.es/en/supermarkets/orihuela-la-zenia/",
+      "sourceType": "venue website (supermarket chain)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Consum supermarket on the Villamartín road in La Zenia, with butcher, fish counter, bakery, parking and home delivery.",
+        "es": "Supermercado Consum en la carretera de Villamartín (La Zenia), con carnicería, pescadería, panadería, aparcamiento y envío a domicilio."
+      }
+    },
+    {
+      "name": "La Caleta (Playa de Cabo Roig)",
+      "category": "beach",
+      "lat": 37.9136257,
+      "lng": -0.7288975,
+      "osm": "way/27297772",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/la-caleta-1",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "387 m cove sheltered by the cape, with calm water, a beach bar, summer lifeguards and accessible facilities; Blue Flag.",
+        "es": "Cala de 387 m resguardada por el cabo, de aguas tranquilas, con chiringuito, socorristas en verano y servicios accesibles; Bandera Azul."
+      }
+    },
+    {
+      "name": "Cala Capitán",
+      "category": "beach",
+      "lat": 37.9199338,
+      "lng": -0.722314,
+      "osm": "way/61737963",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/cala-capitan",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Fine-sand cove with clear water facing the small Isla del Carmen; beach bar, amphibious chair for accessible bathing, Blue Flag.",
+        "es": "Cala de arena fina y aguas cristalinas frente a la pequeña isla del Carmen; chiringuito, silla anfibia y Bandera Azul."
+      }
+    },
+    {
+      "name": "Calas de Aguamarina",
+      "category": "nature",
+      "lat": 37.9070457,
+      "lng": -0.7419554,
+      "osm": "way/128169025",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/playa-de-calas-de-aguamarina",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Quiet coves of rock and golden sand with visible fossil formations and a protected plant micro-reserve; Blue Flag.",
+        "es": "Calas tranquilas de roca y arena dorada con formaciones fósiles visibles y una microrreserva de flora protegida; Bandera Azul."
+      }
+    },
+    {
+      "name": "Torre de Cabo Roig",
+      "category": "culture",
+      "lat": 37.912144,
+      "lng": -0.72485,
+      "osm": "way/405893368",
+      "sourceUrl": "https://www.orihuela.es/playas/",
+      "sourceType": "town hall (Ayuntamiento de Orihuela)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Watchtower on the cape, a protected Site of Cultural Interest (BIC), used in the 16th century to watch the coast for pirate raids.",
+        "es": "Torre vigía del cabo, declarada Bien de Interés Cultural, que en el siglo XVI servía para vigilar la costa ante ataques piratas."
+      }
+    },
+    {
+      "name": "Villamartín Golf",
+      "category": "golf",
+      "lat": 37.9382703,
+      "lng": -0.7596867,
+      "osm": "way/27249332",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/golf/villamartin",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Long-established 18-hole course designed by John Putman, with mature trees and lakes along the fairways.",
+        "es": "Campo de 18 hoyos de gran solera diseñado por John Putman, con arbolado maduro y lagos a lo largo del recorrido."
+      }
+    },
+    {
+      "name": "Las Ramblas Golf",
+      "category": "golf",
+      "lat": 37.9193796,
+      "lng": -0.7747283,
+      "osm": "way/27249484",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/golf/las-ramblas",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "18-hole course by Pepe Gancedo laid out through pine-covered ravines, with views of the Mediterranean.",
+        "es": "Campo de 18 hoyos de Pepe Gancedo trazado entre ramblas y pinares, con vistas al Mediterráneo."
+      }
+    },
+    {
+      "name": "C.S. Orihuela Costa",
+      "category": "health",
+      "lat": 37.9113121,
+      "lng": -0.7409429,
+      "osm": "way/350668904",
+      "sourceUrl": "https://torrevieja.san.gva.es/es/c.s.-orihuela-costa",
+      "sourceType": "health department (Departamento de Salud de Torrevieja)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public health centre of the Torrevieja health department at C/ Mar 1, Aguamarina, with an urgent-care service.",
+        "es": "Centro de salud público del departamento de salud de Torrevieja en la C/ Mar 1 (Aguamarina), con servicio de urgencias."
+      }
+    },
+    {
+      "name": "CEIP Los Dolses",
+      "category": "school",
+      "lat": 37.9376198,
+      "lng": -0.7398595,
+      "osm": "way/203678092",
+      "sourceUrl": "https://portal.edu.gva.es/03015567/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Nicolás de Bussi, with a class for two-year-olds.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle Nicolás de Bussi, con aula para niños de 2 años."
+      }
+    },
+    {
+      "name": "IES Playa Flamenca",
+      "category": "school",
+      "lat": 37.9378171,
+      "lng": -0.7434608,
+      "osm": "way/331736214",
+      "sourceUrl": "https://portal.edu.gva.es/iesplayaflamenca/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Orégano: ESO, Bachillerato and vocational courses in commerce and dietetics.",
+        "es": "Instituto público (IES) en la calle Orégano: ESO, Bachillerato y ciclos de FP de comercio y dietética."
+      }
+    },
+    {
+      "name": "CEIP Número 20",
+      "category": "school",
+      "lat": 37.9333429,
+      "lng": -0.7511123,
+      "osm": "way/331384399",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?lang=es&codigoCentro=03021750",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle del Níspero in Orihuela Costa.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle del Níspero, en Orihuela Costa."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Restaurante Cabo Roig (marina)",
+      "reason": "Listed by the Orihuela tourism office (C/ El Torreón s/n), but no OSM element with that name or address; the nearest node has another name."
+    },
+    {
+      "name": "Puerto Deportivo Marina Cabo Roig",
+      "reason": "Official tourism page exists, but OSM has only unnamed piers there; the BIC tower beside it is listed instead."
+    },
+    {
+      "name": "Beach bars at La Caleta and Cala Capitán",
+      "reason": "Operator site blocked by a bot check, official address did not match OSM, seasonal; mentioned in the beach notes instead."
+    },
+    {
+      "name": "La Bahía de Cabo Roig",
+      "reason": "Only a social-media page; no own website or current official listing."
+    },
+    {
+      "name": "Numbar 5",
+      "reason": "Only on an apparently unmaintained official restaurant list; own website does not resolve."
+    },
+    {
+      "name": "Restaurante Los Cúcalos",
+      "reason": "Only on the same old official list; its linked website is a directory."
+    },
+    {
+      "name": "Nautilus",
+      "reason": "Its domain now shows an unrelated casino page."
+    },
+    {
+      "name": "WOW Beach",
+      "reason": "Own website behind a verification wall; could not be checked."
+    },
+    {
+      "name": "Pizzería El Gato, Red Palm Café, Cine de verano Cabo Roig",
+      "reason": "Own websites do not resolve."
+    },
+    {
+      "name": "Mercadillo de Aguamarina",
+      "reason": "Only a 2024 town-hall news item about a summer night market; no current official page."
+    },
+    {
+      "name": "Playa Flamenca Saturday market",
+      "reason": "Directory sources only; no town-hall page."
+    },
+    {
+      "name": "GR 92 coastal trail (stage E22)",
+      "reason": "A pin for a 21 km trail is arbitrary; it sat 90 m from the watchtower pin. The coastal path is named in the area text instead."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Cabo Roig",
+      "es": "La vida en Cabo Roig"
+    },
+    "body": {
+      "en": [
+        "Cabo Roig sits on the Orihuela Costa, where sandy coves meet a rocky shore and the sun shines on more than 300 days a year. On either side of the old watchtower lie La Caleta and Cala Capitán, two Blue Flag coves where the water is crystal clear, and a coastal path follows the sea to La Zenia and beyond.",
+        "For lunch by the sea there is La Mirada on La Zenia beach, and family-run Alejandro's has been welcoming guests for more than 25 years. Evenings can end with a drink and live music at Rosie Maguire's. Zenia Boulevard, the big shopping centre, is close by, and the Villamartín and Las Ramblas golf courses are a few minutes inland."
+      ],
+      "es": [
+        "Cabo Roig está en la Costa de Orihuela, donde las calas de arena se alternan con la costa rocosa y el sol brilla más de 300 días al año. A ambos lados de la antigua torre vigía están La Caleta y Cala Capitán, dos calas con Bandera Azul y aguas transparentes, y un sendero sigue la costa hasta La Zenia y más allá.",
+        "Para comer junto al mar está La Mirada, en la playa de La Zenia, y Alejandro's, un restaurante familiar, lleva más de 25 años recibiendo a sus clientes. La noche puede acabar con una copa y música en directo en Rosie Maguire's. Zenia Boulevard, el gran centro comercial de la zona, está muy cerca, y los campos de golf de Villamartín y Las Ramblas quedan a pocos minutos hacia el interior."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

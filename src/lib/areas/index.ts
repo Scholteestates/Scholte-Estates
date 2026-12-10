@@ -20,6 +20,19 @@ const AREA_FOR_PLACE: Record<string, string> = {
   Campoamor: "campoamor",
   Finestrat: "finestrat",
   Altea: "altea",
+  "Lomas de Cabo Roig": "cabo-roig",
+  "Cabo Roig": "cabo-roig",
+  Torrevieja: "torrevieja",
+  Almoradi: "almoradi",
+  "Almoradí": "almoradi",
+  Algorfa: "algorfa",
+  "La Finca Golf": "algorfa",
+  "Alfas del Pi": "alfas-del-pi",
+  "L'Alfàs del Pi": "alfas-del-pi",
+  "El Albir": "alfas-del-pi",
+  Polop: "polop",
+  Denia: "denia",
+  "Dénia": "denia",
 };
 
 export function getArea(id: string): AreaProfile | undefined {

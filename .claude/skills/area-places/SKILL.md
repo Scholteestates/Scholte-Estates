@@ -91,3 +91,47 @@ first-party). Keep the total well under ~50 MB.
   places; a re-check dropped 21. Apply the standard in the first brief.
 - 2026-11-27 — La Noria Árabe (Benijófar) had no OSM element of its own; the
   agent used the neighbouring mill. Doubtful point → drop.
+- 2026-12-10 — Real listings show the profile's `story` ("Life in <town>",
+  two short paragraphs naming checked places). Every name and claim in it must
+  come from a kept place or the notes' official sources: "the place for",
+  "everyone meets at", "every spring" were cut as unsupported. Notes say what
+  the place is, not who listed it ("per its website", "listed by the town
+  hall" removed: the source link shows it), and leave out off-putting detail
+  (an industrial estate next to a home). A pin on a long trail (GR 92) or a
+  pin whose OSM street differs from the source (Los Infantes) → drop. Import
+  only from a clean folder: the importer reads every `.json` in it. Changing a
+  live profile's places or text resets its approval, which hides it on the live
+  site until the owner approves again. Before re-cutting tiles, check that the
+  Protomaps build in the script still exists (daily builds expire) and
+  that every area's bounds have z12–15 tiles.
+- 2026-12-10 (self-review before hand-back) — The area texts repeated their own
+  place notes word for word (Rosie Maguire's "live Irish music… rooftop bar",
+  Casa Teo, La Finca, Goyos, El Molí de Xirles, Pizza Nº1). Compare 3-word
+  phrases between `story` and every note, and between `story` and the listing
+  page, then reword the text (never the verified notes); names may repeat.
+  "A good choice" / "the place for" are claims: invite instead ("try…",
+  "for a beer with friends there is…"). Names show on both language pages: no
+  English in brackets ("(Sunday)"); approved La Mata still has one. The map's
+  opening view refits when the centred home label would be cut off.
+- 2026-12-10 — Schools (owner: "add schools to the maps too"): take state
+  schools from the Conselleria portal (portal.edu.gva.es) or the town hall.
+  Foreign-curriculum schools often have no OSM element (Skandinaviska Skolan,
+  El Limonar, Willow): leave them off and tell the owner instead of guessing a
+  pin. The Norwegian school serves a wide area, so a town's research radius may
+  be widened for it (Algorfa 5.1 km, Almoradí 6.1 km). Any import that changes
+  `regions.json` needs `extract-tiles.mts` and `extract-terrain.mts` re-run.
+  The same check found pins in approved profiles that had gone stale (Playa
+  Flamenca IES, Los Balcones CEIP Amanecer): re-check schools once a year.
+  For Norwegian schools, the national school register (nsr.udir.no) gives the
+  status and a point: check that point against the OSM street of the address
+  before quoting a distance (Den Norske Skolen Albir: 32 m, so N9059's reason
+  could say "about 1 km"). The regional guide (xacen.gva.es) says which IES a
+  primary feeds; use that IES, not merely the nearest one.
+- 2026-12-11 — `extract-tiles.mts` deletes and rewrites ~2,800 files in
+  `public/map/tiles`. Afterwards the running dev server picked up edits to
+  `src/app/globals.css` minutes late (component edits came through at once), so
+  pages mixed new markup with old styles. After a tile re-cut, check that the
+  served stylesheet contains a CSS change (fetch the root CSS chunk) before
+  judging screenshots. The home label now hangs below the point when it would
+  hide the first place's pin (Polop on a phone); a stem-and-dot label was tried
+  and dropped.

@@ -1,0 +1,330 @@
+{
+  "id": "almoradi",
+  "name": "Almoradí",
+  "centre": {
+    "lat": 38.10966,
+    "lng": -0.79193,
+    "source": "Nominatim: Almoradí, el Baix Segura / La Vega Baja, Alicante"
+  },
+  "radiusM": 6100,
+  "places": [
+    {
+      "name": "Mercado semanal de Almoradí",
+      "category": "market",
+      "lat": 38.1092605,
+      "lng": -0.7916303,
+      "osm": "relation/13848226",
+      "sourceUrl": "https://www.almoradi.es/areas/fomento/mercado-semanal/",
+      "sourceType": "municipal website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Saturday market around Plaza de la Constitución: over a kilometre of stalls, of Provincial Tourist Interest since 2011.",
+        "es": "Mercado de los sábados junto a la plaza de la Constitución: más de un kilómetro de puestos, de Interés Turístico Provincial desde 2011."
+      }
+    },
+    {
+      "name": "Restaurante El Cruce",
+      "category": "restaurant",
+      "lat": 38.1215543,
+      "lng": -0.7984569,
+      "osm": "node/1955829314",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=subapartados_coconut&id_boto=172&title=asociacin-de-restaurantes",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant on Camino de Catral, a member of Almoradí's restaurant association.",
+        "es": "Restaurante en el Camino de Catral, miembro de la asociación de restaurantes de Almoradí."
+      }
+    },
+    {
+      "name": "Bar Restaurante Angelín",
+      "category": "restaurant",
+      "lat": 38.1167339,
+      "lng": -0.7971622,
+      "osm": "node/1983774314",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=subapartados_coconut&id_boto=172&title=asociacin-de-restaurantes",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Bar and restaurant on Camino de Catral, a member of Almoradí's restaurant association.",
+        "es": "Bar restaurante en el Camino de Catral, miembro de la asociación de restaurantes de Almoradí."
+      }
+    },
+    {
+      "name": "Gastro Moon",
+      "category": "restaurant",
+      "lat": 38.1123215,
+      "lng": -0.7917751,
+      "osm": "node/11306010786",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=apartadosComerciales_coconut&group=no&id=22&mode=list&order=asc&idNivel=170&title=dnde-comer",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant on Calle San José, in the centre of Almoradí.",
+        "es": "Restaurante en la calle San José, en el centro de Almoradí."
+      }
+    },
+    {
+      "name": "Mercadona",
+      "category": "shop",
+      "lat": 38.1011582,
+      "lng": -0.7996328,
+      "osm": "way/1049462015",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=apartadosComerciales_coconut&id=25&mode=folder&order=asc&idNivel=202&title=alimentacin",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Supermarket on Avenida Comunidad Europea, in the Las Maromas area.",
+        "es": "Supermercado en la avenida Comunidad Europea, en la zona de Las Maromas."
+      }
+    },
+    {
+      "name": "Panadería Sixto",
+      "category": "shop",
+      "lat": 38.0903215,
+      "lng": -0.7632441,
+      "osm": "node/2461544371",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=apartadosComerciales_coconut&id=25&mode=folder&order=asc&idNivel=202&title=alimentacin",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Bakery on Calle Las Hoyas in Las Heredades.",
+        "es": "Panadería en la calle Las Hoyas, en Las Heredades."
+      }
+    },
+    {
+      "name": "Sotos del Río",
+      "category": "park",
+      "lat": 38.0897336,
+      "lng": -0.7805173,
+      "osm": "way/693655572",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=subapartados_coconut&id_boto=164&title=sotos",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restored riverside groves on the Segura: a large 63,000 m² soto, picnic area with pergolas, playground and barbecues, two for paella.",
+        "es": "Sotos restaurados junto al Segura: un gran soto de 63.000 m², zona de picnic con pérgolas, juegos infantiles y barbacoas, dos para paellas."
+      }
+    },
+    {
+      "name": "El Hoyo del Serrano",
+      "category": "nature",
+      "lat": 38.0710624,
+      "lng": -0.7612859,
+      "osm": "way/206816394",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=subapartados_coconut&id_boto=177&title=hoyo-serrano",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Privately owned protected natural area (1994): about 85 ha of pine wood, gullies and pools between Algorfa and Almoradí.",
+        "es": "Paraje natural protegido (1994) de titularidad privada: unas 85 ha de pinar, barrancos y pozas entre Algorfa y Almoradí."
+      }
+    },
+    {
+      "name": "Teatro Cortés",
+      "category": "culture",
+      "lat": 38.1108495,
+      "lng": -0.7893518,
+      "osm": "way/184035435",
+      "sourceUrl": "https://www.turismoalmoradi.com/almoradi/web_php/index.php?contenido=subapartados_coconut&id_boto=162&title=teatro-corts",
+      "sourceType": "tourism office (Ayuntamiento de Almoradí)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "480-seat theatre opened in 1908, a small copy of Madrid's Teatro Apolo, still in use as a theatre and cinema.",
+        "es": "Teatro de 480 butacas inaugurado en 1908, copia en pequeño del Teatro Apolo de Madrid, aún en uso como teatro y cine."
+      }
+    },
+    {
+      "name": "Ciudad Deportiva de Almoradí",
+      "category": "sport",
+      "lat": 38.1228428,
+      "lng": -0.7951248,
+      "osm": "way/184852994",
+      "sourceUrl": "https://www.almoradi.es/areas/deportes/instalaciones-deportivas/",
+      "sourceType": "municipal website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Municipal sports grounds: indoor hall, fitness room, padel and tennis courts, and outdoor pools with a café-restaurant.",
+        "es": "Ciudad deportiva municipal: pabellón cubierto, sala de fitness, pistas de pádel y tenis, y piscinas al aire libre con cafetería-restaurante."
+      }
+    },
+    {
+      "name": "La Finca Golf",
+      "category": "golf",
+      "lat": 38.0624897,
+      "lng": -0.7933294,
+      "osm": "way/27597549",
+      "sourceUrl": "https://www.lafincaresort.com/en/golf/la-finca-golf",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "18-hole, par-72 course at La Finca resort in Algorfa, opened in 2002 and designed by Pepe Gancedo.",
+        "es": "Campo de 18 hoyos y par 72 en el resort La Finca (Algorfa), inaugurado en 2002 y diseñado por Pepe Gancedo."
+      }
+    },
+    {
+      "name": "Centro de Salud de Almoradí",
+      "category": "health",
+      "lat": 38.1047006,
+      "lng": -0.7993761,
+      "osm": "way/184484923",
+      "sourceUrl": "https://orihuela.san.gva.es/es/almoradi",
+      "sourceType": "health department (Generalitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public health centre on Calle Mayor: family doctors, paediatrics, nursing, X-ray, rehabilitation and out-of-hours care.",
+        "es": "Centro de salud público en la calle Mayor: medicina de familia, pediatría, enfermería, radiología, rehabilitación y atención continuada."
+      }
+    },
+    {
+      "name": "CEIP de Almoradí – Heredades",
+      "category": "school",
+      "lat": 38.0911225,
+      "lng": -0.7623041,
+      "osm": "way/690881338",
+      "sourceUrl": "https://portal.edu.gva.es/03002381/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Avenida de Los Llanos in Las Heredades.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la avenida de Los Llanos, en Las Heredades."
+      }
+    },
+    {
+      "name": "CEIP Canales y Martínez",
+      "category": "school",
+      "lat": 38.1072334,
+      "lng": -0.7869147,
+      "osm": "way/184516565",
+      "sourceUrl": "https://portal.edu.gva.es/canalesymartinez/centro/contacto/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Comunidad Valenciana, Almoradí.",
+        "es": "Colegio público de Educación Infantil y Primaria (CEIP) en la calle Comunidad Valenciana, Almoradí."
+      }
+    },
+    {
+      "name": "CEIP Pascual Andreu",
+      "category": "school",
+      "lat": 38.1132183,
+      "lng": -0.7975248,
+      "osm": "way/184506171",
+      "sourceUrl": "https://www.almoradi.es/areas/educacion/centros-educativos/",
+      "sourceType": "town hall",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Las Palmeras, Almoradí.",
+        "es": "Colegio público de Educación Infantil y Primaria (CEIP) en la calle Las Palmeras, Almoradí."
+      }
+    },
+    {
+      "name": "IES Antonio Sequeros",
+      "category": "school",
+      "lat": 38.1080473,
+      "lng": -0.7859044,
+      "osm": "way/184020643",
+      "sourceUrl": "https://portal.edu.gva.es/iesantoniosequeros/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Comunidad Valenciana, Almoradí: ESO, Bachillerato and vocational training (FP).",
+        "es": "Instituto público (IES) en la calle Comunidad Valenciana, Almoradí: ESO, Bachillerato y Formación Profesional (FP)."
+      }
+    },
+    {
+      "name": "IES Azud de Alfeitamí",
+      "category": "school",
+      "lat": 38.1127257,
+      "lng": -0.7861067,
+      "osm": "way/168562971",
+      "sourceUrl": "https://portal.edu.gva.es/iesazud/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Médico Julio García García, Almoradí: ESO, Bachillerato and vocational training (FP).",
+        "es": "Instituto público (IES) en la calle Médico Julio García García, Almoradí: ESO, Bachillerato y Formación Profesional (FP)."
+      }
+    },
+    {
+      "name": "Den norske skolen i Rojales",
+      "category": "school",
+      "lat": 38.0659979,
+      "lng": -0.7263738,
+      "osm": "way/230337376",
+      "sourceUrl": "https://www.dnsr.no/",
+      "sourceType": "official website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Norwegian school on Avenida de Castilla, Ciudad Quesada: primary, lower secondary and upper secondary (VG1–VG3).",
+        "es": "Colegio noruego en la Avenida de Castilla, Ciudad Quesada: primaria, secundaria y bachillerato noruego (VG1–VG3)."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Restaurante El Buey (Calle La Reina 94)",
+      "reason": "Well known (restaurant association member, tourism office listing), but OpenStreetMap has no element at or within 60 m of its address or the tourism office's map point."
+    },
+    {
+      "name": "Restaurante Silvino (Avda. Príncipe de España 8)",
+      "reason": "Restaurant association member, but the OSM building at no. 8 is 'Bazar Fu Gui' (way/186525836) and no element is named Silvino: map point doubtful."
+    },
+    {
+      "name": "Museo del Terremoto (Calle La Reina 33)",
+      "reason": "Official museum site (museodelterremoto.almoradi.es), but no OpenStreetMap element; used in the notes file instead."
+    },
+    {
+      "name": "Azud de Alfeitamí",
+      "reason": "Late-16th-century weir on the tourism office's pages, but no matching OpenStreetMap element."
+    },
+    {
+      "name": "Consultorio Auxiliar de Heredades (Avda. Los Llanos 22)",
+      "reason": "Listed by the Orihuela health department (orihuela.san.gva.es/es/heredades), but no OpenStreetMap element."
+    },
+    {
+      "name": "Restaurante La Alcachofa (Camino de Catral 87)",
+      "reason": "The OSM node at that address is named 'El Rey' (node/1955875905): map point doubtful."
+    },
+    {
+      "name": "Bar Murciano, Mesón Sorolla, El Kiosko el Paseo",
+      "reason": "On the 2026 artichoke tapas route, but no OSM element (Bar Murciano, Mesón Sorolla) or two ambiguous OSM nodes (El Kiosko el Paseo)."
+    },
+    {
+      "name": "Casino de Almoradí (Calle Tomás Capdepón 1)",
+      "reason": "Left out, not a verification failure: the 1882 society and its 1908 building are confirmed (tourism office; OSM way/185873398, restaurant node/1965618980), but its bar-restaurant's current name is unclear (2025 'Bar-Restaurante Casino', 2026 'Casino Vinoteca C&J'). Used in the notes file."
+    },
+    {
+      "name": "Iglesia Parroquial de San Andrés",
+      "reason": "Left out to keep 14 places: confirmed by the tourism office (id_boto=160) and OSM way/42994548; the market pin already marks the main square beside it."
+    },
+    {
+      "name": "Restaurante Los Infantes",
+      "reason": "OSM places it on Calle Finlandia 6; the tourist office gives Calle Dinamarca. Different street, so the pin is doubtful."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Almoradí",
+      "es": "La vida en Almoradí"
+    },
+    "body": {
+      "en": [
+        "Almoradí is a market town in the green farmland of the Segura river, known for its artichokes. Every Saturday the market takes over the streets of the centre, and the grand old Teatro Cortés still shows plays and films.",
+        "The artichoke has its own congress here, with a tapas route and tasting menus at restaurants such as El Cruce and Angelín. Along the river, the Sotos del Río have picnic areas and barbecues, the 18 km Ruta del Agua leads through the countryside on foot or by bike, and La Finca Golf is just down the road."
+      ],
+      "es": [
+        "Almoradí es una ciudad de mercado en plena huerta del Segura, conocida por sus alcachofas. Cada sábado el mercado llena de puestos las calles del centro, y el histórico Teatro Cortés sigue programando funciones y películas.",
+        "La alcachofa tiene aquí su propio congreso, con ruta de la tapa y menús de degustación en restaurantes como El Cruce o Angelín. Junto al río, los Sotos del Río tienen zonas de pícnic y barbacoas, la Ruta del Agua, de 18 km, recorre el campo a pie o en bici, y La Finca Golf está muy cerca."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

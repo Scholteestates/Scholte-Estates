@@ -6,13 +6,13 @@ import { site, tel } from "@/config/site";
 import { resolveLocale } from "@/i18n/page-params";
 import { pageMetadata } from "@/i18n/metadata";
 import { cardLabels, filterLabels } from "@/i18n/property-labels";
-import { getAllProperties, getFilterOptions, getHeroImages, getStoryProperty, storyImage } from "@/lib/properties";
+import { getAllProperties, getFilterOptions, getHeroImages, getShowcase, getStoryProperty, storyImage } from "@/lib/properties";
 import { Photo } from "@/components/photo";
 import { ContactButtons } from "@/components/contact-buttons";
 import { ArrowIcon, PhoneIcon } from "@/components/icons";
 import { HeroSearch } from "@/components/property/hero-search";
 import { DemoNotice } from "@/components/property/demo-badge";
-import { HeroSlideshow } from "@/components/home/hero-slideshow";
+import { HeroSlideshow, type HeroSlide } from "@/components/home/hero-slideshow";
 import { PropertyStory, type ResolvedChapter } from "@/components/home/property-story";
 import { CuratedHomes } from "@/components/home/curated-homes";
 import { AreaExplorer, type AreaEntry } from "@/components/home/area-explorer";
@@ -65,33 +65,46 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { home, landing: l, services, area, process, cta, properties: t } = dict;
 
   const all = getAllProperties();
-  const heroImages = getHeroImages(3);
-  const story = getStoryProperty();
-  const storyChapters: ResolvedChapter[] = story
-    ? STORY_KINDS.flatMap((kind) => {
-        const c = story.story?.find((ch) => ch.kind === kind);
-        const photo = c && storyImage(story, c.image);
-        return c && photo ? [{ ...c, photo }] : [];
-      })
-    : [];
-  const introHome = all.find((p) => p.reference === "SE-DEMO-007") ?? all[0];
-  const introMain = introHome?.images.find((i) => i.kind === "original") ?? introHome?.images[0] ?? null;
-  const introInset = introHome?.images.find((i) => i.kind === "outdoor") ?? null;
+  const homeHref = (slug: string) => `/${locale}/properties/${slug}`;
+  const homeName = (p: { name: string; localName?: Record<string, string> }) => p.localName?.[locale] ?? p.name;
+  /* Real homes lead (overlay.showcase, chosen and ranked per home); the demo fixtures only fill in while their switch is on. */
+  const showcase = getShowcase();
+  const heroImages: HeroSlide[] = showcase.hero.length
+    ? showcase.hero.map(({ home, ...img }) => ({ ...img, link: { href: homeHref(home.slug), label: `${t.types[home.type]} · ${home.town}` } }))
+    : getHeroImages(3);
+  const story = showcase.story?.home ?? getStoryProperty();
+  const storyChapters: ResolvedChapter[] =
+    showcase.story?.chapters ??
+    (story
+      ? STORY_KINDS.flatMap((kind) => {
+          const c = story.story?.find((ch) => ch.kind === kind);
+          const photo = c && storyImage(story, c.image);
+          return c && photo ? [{ ...c, photo }] : [];
+        })
+      : []);
+  const introHome = showcase.intro?.home ?? all.find((p) => p.reference === "SE-DEMO-007") ?? all[0];
+  const introMain = showcase.intro?.main ?? introHome?.images.find((i) => i.kind === "original") ?? introHome?.images[0] ?? null;
+  const introInset = showcase.intro ? showcase.intro.inset : (introHome?.images.find((i) => i.kind === "outdoor") ?? null);
   const curated = [...all].sort((a, b) => Number(b.featured) - Number(a.featured));
   const { towns, types } = getFilterOptions(all);
   const labels = cardLabels(dict);
   const hasDemo = all.some((p) => p.isDemo);
 
-  const areaEntries: AreaEntry[] = areaConfig.map((a) => ({
-    id: a.id,
-    name: area.places[a.place]?.name ?? a.id,
-    body: area.places[a.place]?.body ?? "",
-    map: a.map,
-    scene: all.find((p) => p.reference === a.scene)?.neighbourhood,
-    homes: all
-      .filter((p) => (a.towns as readonly string[]).includes(p.town))
-      .map((p) => ({ slug: p.slug, name: p.localName?.[locale] ?? p.name, town: p.town, priceEur: p.priceEur, isDemo: p.isDemo })),
-  }));
+  const areaEntries: AreaEntry[] = areaConfig.map((a) => {
+    const here = all.filter((p) => (a.towns as readonly string[]).includes(p.town));
+    /* A photo of one of our homes there (overlay.showcase.area, else the first home's cover); demo: its illustrative scene. */
+    const pictured = here.find((p) => p.areaImage) ?? here.find((p) => !p.isDemo);
+    const scene = pictured ? (pictured.areaImage ?? pictured.images[0]) : all.find((p) => p.reference === a.scene)?.neighbourhood;
+    return {
+      id: a.id,
+      name: area.places[a.place]?.name ?? a.id,
+      body: area.places[a.place]?.body ?? "",
+      map: a.map,
+      scene,
+      ...(pictured ? { sceneHome: { name: homeName(pictured), href: homeHref(pictured.slug) } } : {}),
+      homes: here.map((p) => ({ slug: p.slug, name: homeName(p), town: p.town, priceEur: p.priceEur, isDemo: p.isDemo })),
+    };
+  });
   const showAreas = areaEntries.some((a) => a.scene);
 
   const steps = [0, 1, 2, 3, 5].map((i) => process.steps[i]).filter(Boolean);
@@ -169,10 +182,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           ) : (
             <Photo slot={media.intro} locale={locale} variant="hills" className="aspect-[4/5]" />
           )}
-          {introMain?.isAiGenerated && (
+          {introMain?.isAiGenerated ? (
             <p className="mt-3 text-[0.7rem] tracking-wide text-muted">
               {introHome?.name} · {t.aiImage}
             </p>
+          ) : (
+            introHome &&
+            !introHome.isDemo && (
+              <Link href={homeHref(introHome.slug)} className="mt-3 inline-flex items-center gap-1.5 text-[0.72rem] tracking-wide text-muted hover:text-gold-600">
+                {homeName(introHome)} <span aria-hidden="true">→</span>
+              </Link>
+            )
           )}
         </div>
 
@@ -221,8 +241,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   kinds: l.kinds,
                   illustrative: l.illustrative,
                   aiImage: t.aiImage,
+                  render: t.listing.renderBadge,
                   demoBadge: t.demoBadge,
                   examplePrice: t.examplePrice,
+                  priceForType: t.priceForType,
+                  askingPrice: t.askingPrice,
                   viewHome: l.viewHome,
                   beds: t.specs.beds,
                   baths: t.specs.baths,
@@ -293,6 +316,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   homes: l.areaHomes,
                   noHomes: l.areaNoHomes,
                   illustrative: l.illustrative,
+                  render: t.listing.renderBadge,
                   demoBadge: t.demoBadge,
                   examplePrice: t.examplePrice,
                 }}

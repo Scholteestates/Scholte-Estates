@@ -1,5 +1,6 @@
 import { demoListings } from "@/config/features";
 import { getPublishedProperties } from "@/lib/listings/published";
+export { getShowcase } from "@/lib/listings/published";
 import type { Property } from "./types";
 import demoData from "@/data/demo-properties.json";
 

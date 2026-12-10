@@ -43,6 +43,9 @@ export type StoryRoom = {
 /** A block of description text: paragraph, small heading or list. */
 export type DescBlock = { kind: "p" | "h"; text: string } | { kind: "ul"; items: string[] };
 
+/** A key fact under the price: label, value and an optional short note under the value ("over three floors"). */
+export type KeyFact = [label: string, value: string, note?: string];
+
 export type StoryView = {
   backHref: string;
   backLabel: string;
@@ -55,7 +58,7 @@ export type StoryView = {
   priceNotes: string[];
   /** Small facts under the price (e.g. the energy rating). */
   priceFacts?: [string, string][];
-  keyFacts: [string, string][];
+  keyFacts: KeyFact[];
   /** Longer notice under the arrival scene (demo or preview notice). */
   notice?: string;
   cover: StoryPicture;
@@ -82,7 +85,7 @@ export type StoryView = {
     detailsTitle: string;
     specs: [string, string][];
     /** Extra fact list, e.g. the provider's own distances. */
-    extra?: { title: string; items: [string, string][]; note: string };
+    extra?: { title: string; items: [string, string][]; note?: string };
   };
   contact: {
     notice?: string;
@@ -205,10 +208,11 @@ export function PropertyStory({ v }: { v: StoryView }) {
               ) : null}
             </div>
             <dl className="mt-5 grid grid-cols-2 gap-3 border-t sm:grid-cols-4 border-ivory-300 pt-5">
-              {v.keyFacts.map(([k, val]) => (
+              {v.keyFacts.map(([k, val, note]) => (
                 <div key={k}>
                   <dt className="text-[0.65rem] tracking-[0.08em] text-muted uppercase">{k}</dt>
                   <dd className="mt-1 font-serif text-xl text-forest-900">{val}</dd>
+                  {note && <dd className="mt-0.5 text-xs text-muted">{note}</dd>}
                 </div>
               ))}
             </dl>
@@ -408,7 +412,7 @@ export function PropertyStory({ v }: { v: StoryView }) {
             {v.facts.extra && v.facts.extra.items.length > 0 && (
               <>
                 <h3 className="mt-12 text-2xl text-forest-900">{v.facts.extra.title}</h3>
-                <p className="mt-2 text-xs text-muted">{v.facts.extra.note}</p>
+                {v.facts.extra.note && <p className="mt-2 text-xs text-muted">{v.facts.extra.note}</p>}
                 <FactList items={v.facts.extra.items} />
               </>
             )}

@@ -1,0 +1,306 @@
+{
+  "id": "denia",
+  "name": "Dénia",
+  "centre": {
+    "lat": 38.84084,
+    "lng": 0.10611,
+    "source": "Nominatim: Dénia, la Marina Alta, Alacant / Alicante, Comunitat Valenciana, España"
+  },
+  "radiusM": 5500,
+  "places": [
+    {
+      "name": "Quique Dacosta Restaurante",
+      "category": "restaurant",
+      "lat": 38.8537366,
+      "lng": 0.0851032,
+      "osm": "node/3415767161",
+      "sourceUrl": "https://quiquedacosta.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Chef Quique Dacosta's restaurant at C/ Rascassa 1, serving a creative tasting menu that changes each season.",
+        "es": "Restaurante del chef Quique Dacosta en la C/ Rascassa 1, con un menú degustación creativo que cambia cada temporada."
+      }
+    },
+    {
+      "name": "El Pegolí",
+      "category": "restaurant",
+      "lat": 38.8337201,
+      "lng": 0.1374471,
+      "osm": "way/442574827",
+      "sourceUrl": "https://denia.net/empresa/el-pegoli/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Les Rotes restaurant on Carrer Fènix serving traditional local cooking, with seafood as its speciality.",
+        "es": "Restaurante de Les Rotes en el Carrer Fènix, de cocina tradicional local, con el marisco como especialidad."
+      }
+    },
+    {
+      "name": "Ca Nano",
+      "category": "restaurant",
+      "lat": 38.8230612,
+      "lng": 0.1590605,
+      "osm": "way/177082315",
+      "sourceUrl": "https://cananodenia.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Beachside restaurant at the end of Les Rotes: tapas, paellas and other rice dishes, seafood and Dénia red prawn.",
+        "es": "Restaurante a pie de playa al final de Les Rotes: tapas, paellas y otros arroces, marisco y gamba roja de Dénia."
+      }
+    },
+    {
+      "name": "El Raset",
+      "category": "restaurant",
+      "lat": 38.8444335,
+      "lng": 0.110007,
+      "osm": "node/2008879677",
+      "sourceUrl": "https://denia.net/empresa/el-raset/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Restaurant at C/ Bellavista 7 serving rice dishes, fish and seafood, with a tasting menu as its speciality.",
+        "es": "Restaurante en la C/ Bellavista 7 con arroces, pescados y mariscos; su especialidad es el menú degustación."
+      }
+    },
+    {
+      "name": "Tasca Eulalia",
+      "category": "restaurant",
+      "lat": 38.8411337,
+      "lng": 0.1107141,
+      "osm": "node/1985768647",
+      "sourceUrl": "https://tascaeulalia.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Family restaurant on Marqués de Campo since 1982: tapas, rice dishes, stews and seafood from Dénia's fish market.",
+        "es": "Restaurante familiar en Marqués de Campo desde 1982: tapas, arroces, guisos y marisco de la lonja de Dénia."
+      }
+    },
+    {
+      "name": "Carrer del Marqués de Campo",
+      "category": "shop",
+      "lat": 38.8407523,
+      "lng": 0.1097758,
+      "osm": "way/167367682",
+      "sourceUrl": "https://denia.net/que-visitar/calle-marques-de-campo-la-calle-principal/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Dénia's main street, closed to traffic: shops, cafés and restaurants, and the route of Fallas and Moros y Cristianos parades.",
+        "es": "La calle principal de Dénia, cerrada al tráfico: tiendas, cafés y restaurantes, y escenario de desfiles de Fallas y Moros y Cristianos."
+      }
+    },
+    {
+      "name": "Mercat Municipal de Dénia",
+      "category": "market",
+      "lat": 38.8408489,
+      "lng": 0.1078811,
+      "osm": "way/112328658",
+      "sourceUrl": "https://denia.net/empresa/mercado-municipal/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Municipal market in the centre (C/ Magallanes): local fish and seafood, fruit, vegetables, meat and bread, plus tapas bars.",
+        "es": "Mercado municipal en el centro (C/ Magallanes): pescado y marisco de la lonja, fruta, verdura, carne y pan, y bares de tapas."
+      }
+    },
+    {
+      "name": "Les Rotes (El Trampolí)",
+      "category": "beach",
+      "lat": 38.8320904,
+      "lng": 0.1427481,
+      "osm": "way/1304294617",
+      "sourceUrl": "https://denia.net/playa/les-rotes/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "1.4 km of rocky coves in the Cap de Sant Antoni marine reserve, with a cobbled seafront path, snorkelling and El Trampolí's diving board.",
+        "es": "1,4 km de calas rocosas en la reserva marina del Cabo de San Antonio, con paseo empedrado, snorkel y el trampolín de madera de El Trampolí."
+      }
+    },
+    {
+      "name": "Platja de les Marines",
+      "category": "beach",
+      "lat": 38.857005,
+      "lng": 0.0740783,
+      "osm": "node/5874126275",
+      "sourceUrl": "https://denia.net/playa/les-marines/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Over 3 km of sandy beach starting about 300 m from town, with protected dunes, lifeguards and a 2026 Blue Flag.",
+        "es": "Más de 3 km de playa de arena a unos 300 m del casco urbano, con dunas protegidas, socorrismo y Bandera Azul 2026."
+      }
+    },
+    {
+      "name": "Parc Natural del Montgó",
+      "category": "nature",
+      "lat": 38.8082348,
+      "lng": 0.1310755,
+      "osm": "relation/1201541",
+      "sourceUrl": "https://denia.net/naturaleza/parque-natural-del-montgo/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Natural park since 1987 around the 753 m Montgó, with signposted trails from easy family routes to demanding climbs.",
+        "es": "Parque natural desde 1987 en torno al Montgó (753 m), con senderos señalizados, de rutas familiares a ascensos exigentes."
+      }
+    },
+    {
+      "name": "Castell de Dénia",
+      "category": "culture",
+      "lat": 38.8430053,
+      "lng": 0.1075013,
+      "osm": "way/686347962",
+      "sourceUrl": "https://denia.net/que-visitar/castillo-de-denia/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Castle of Islamic origin (11th-12th c.) on a hill in the town centre, with views over the town, the sea and the Montgó.",
+        "es": "Castillo de origen islámico (s. XI-XII) en una colina del centro, con vistas a la ciudad, el mar y el Montgó."
+      }
+    },
+    {
+      "name": "Marina de Dénia",
+      "category": "sport",
+      "lat": 38.8400001,
+      "lng": 0.1201994,
+      "osm": "way/1041319270",
+      "sourceUrl": "https://www.marinadedenia.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Marina with berths and water sports such as rowing, kayaking and paddle surfing, plus an area of restaurants and shops.",
+        "es": "Puerto deportivo con amarres y deportes náuticos como remo, kayak o paddle surf, además de una zona de restaurantes y tiendas."
+      }
+    },
+    {
+      "name": "Baleària Port",
+      "category": "transport",
+      "lat": 38.8455053,
+      "lng": 0.1137596,
+      "osm": "way/133865773",
+      "sourceUrl": "https://denia.net/empresa/balearia/",
+      "sourceType": "tourism office (Ajuntament de Dénia)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Baleària's ferry terminal at the Estación Marítima, with crossings to Ibiza, San Antonio, Formentera and Palma de Mallorca.",
+        "es": "Estación Marítima de Baleària, con travesías a Ibiza, San Antonio, Formentera y Palma de Mallorca."
+      }
+    },
+    {
+      "name": "Hospital de Dénia",
+      "category": "health",
+      "lat": 38.8338329,
+      "lng": 0.0603315,
+      "osm": "way/176639640",
+      "sourceUrl": "https://denia.san.gva.es/es/localizacion",
+      "sourceType": "health department (Generalitat Valenciana)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public hospital of the Dénia Health Department (Generalitat Valenciana) at Partida de Beniadlà, with an emergency department.",
+        "es": "Hospital público del Departamento de Salud de Dénia (Generalitat Valenciana) en la Partida de Beniadlà, con servicio de urgencias."
+      }
+    },
+    {
+      "name": "CEIP Montgó",
+      "category": "school",
+      "lat": 38.8337247,
+      "lng": 0.1040244,
+      "osm": "way/970367188",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?codigoCentro=03009993",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on C/ José Oliver, Dénia; its pupils continue at IES Sorts de la Mar for secondary.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la C/ José Oliver de Dénia; su alumnado continúa en el IES Sorts de la Mar."
+      }
+    },
+    {
+      "name": "IES Sorts de la Mar",
+      "category": "school",
+      "lat": 38.8327956,
+      "lng": 0.1150407,
+      "osm": "way/410346735",
+      "sourceUrl": "https://xacen.gva.es/xacen-frontend/centro?codigoCentro=03015932",
+      "sourceType": "Conselleria school guide (Guía de Centros Docentes)",
+      "verifiedAt": "2026-12-10",
+      "note": {
+        "en": "Public secondary school (IES) on C/ de les Híades, Dénia: ESO, Bachillerato and basic vocational training (FP Básica).",
+        "es": "Instituto público (IES) en la C/ de les Híades de Dénia: ESO, Bachillerato y ciclos de FP Básica."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "Cap de Sant Antoni (lighthouse and viewpoints)",
+      "reason": "About 8.9 km from the town centre (OSM node/353234476), beyond radius + 1.5 km. Torre del Gerro (below) looks out over the cape."
+    },
+    {
+      "name": "Torre del Gerro",
+      "reason": "Verified (denia.net/que-visitar/torre-del-gerro: 1553-54 watchtower at the end of Les Rotes, exterior open on foot, views of the Cap de Sant Antoni; OSM way/174452014, 38.819867, 0.1595647) but left out to keep the mix at 14; ready to swap in."
+    },
+    {
+      "name": "L'Eriçó del Trampolí",
+      "reason": "Verified (lericodeltrampoli.com: Camí Ample 52, on the rocks of the Trampolí cove; OSM way/477714574) but left out to keep the mix; it would sit about 130 m from the Les Rotes pin."
+    },
+    {
+      "name": "Peix & Brases",
+      "reason": "Tourism-office listing confirms it (Plaza del Raset 18, fish and seafood; OSM node/5048156224), but its own website is behind a bot check and could not be read; left out to keep the mix."
+    },
+    {
+      "name": "El Baret de Miquel Ruiz",
+      "reason": "Tourism-office listing (C/ Historiador Palau 1), but its own website shows nothing newer than 2021; not clearly current."
+    },
+    {
+      "name": "La Sella Golf",
+      "reason": "Verified (lasellagolf.com: 27 holes in three 9-hole loops, Jesús Pobre, about 5 km from the centre) but OSM maps only the separate loops (e.g. way/23839438 Llebeig); left out to keep the mix, can be added."
+    },
+    {
+      "name": "Real Club Náutico de Dénia",
+      "reason": "Verified (cndenia.es: berths, sailing, rowing and kayak schools, pool; OSM way/188642173) but left out; the marina is represented by Marina de Dénia."
+    },
+    {
+      "name": "Mercadillo semanal del lunes (Monday street market)",
+      "reason": "Verified (denia.net: C/ Germans Maristes; OSM node/1177912972) but left out to keep two shopping pins; listed in the notes file as a highlight."
+    },
+    {
+      "name": "Centre de Visitants del Parc Natural del Montgó",
+      "reason": "Verified (parquesnaturales.gva.es/va/web/pn-el-montgo/centro-de-interpretacion: Finca Bosc de Diana, Camí de Sant Joan 1; OSM way/178181243, 38.8351876, 0.1105599). Not a separate pin; usable instead of the park relation if a node/way is required."
+    },
+    {
+      "name": "Mercat de Frutes i Verdures (Friday growers' market)",
+      "reason": "Verified (denia.net/empresa/mercado-semanal-de-fruta-y-verdura-de-los-viernes: C/ de la Vía, producers' stalls; OSM node/2030514408) but left out to keep two shopping pins."
+    },
+    {
+      "name": "Chiringuito El de Marieta (Marineta Cassiana beach bar)",
+      "reason": "Only an Instagram link in OSM; no venue website or tourism-office listing found."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Dénia",
+      "es": "La vida en Dénia"
+    },
+    "body": {
+      "en": [
+        "Dénia is a seaside town with a castle on the hill and the Montgó rising behind it. Food is a big part of life here: the town is a UNESCO Creative City of Gastronomy, known for its red prawns and arroz a banda. Try them at El Pegolí or Ca Nano by the coves of Les Rotes, at Tasca Eulalia in the centre, or at chef Quique Dacosta's restaurant for a special evening.",
+        "Les Marines has kilometres of sand, and the rocky coves of Les Rotes have clear water for snorkelling. Walk up to the castle and look out over the rooftops to the sea, follow the trails of the Montgó, browse the shops and cafés of Carrer del Marqués de Campo or pick up fresh fish at the municipal market. From the port, ferries sail to Ibiza, Formentera and Mallorca."
+      ],
+      "es": [
+        "Dénia es una ciudad junto al mar, con un castillo en lo alto y el Montgó detrás. Aquí se come muy bien: es Ciudad Creativa de la Gastronomía de la UNESCO, conocida por su gamba roja y el arroz a banda. Pruébelos en El Pegolí o en Ca Nano, junto a las calas de Les Rotes, en Tasca Eulalia, en pleno centro, o en el restaurante del chef Quique Dacosta para una noche especial.",
+        "Les Marines tiene kilómetros de playa, y las calas de Les Rotes, de agua clara, son ideales para hacer snorkel. Suba al castillo para ver los tejados y el mar desde arriba, recorra los senderos del Montgó, pasee entre tiendas y cafés por la calle Marqués de Campo o compre pescado fresco en el mercado municipal. Desde el puerto salen ferris a Ibiza, Formentera y Mallorca."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-11"
+  }
+}

@@ -50,11 +50,29 @@ supplied facts.
      fixed for good.
 8. **Check the live page** (and the Spanish one).
 
-At the first real publication, set `demoListings.enabled` to `false` in the
-same release (CLAUDE.md rule). The home page then falls back cleanly:
-- the illustrated hero (real homes appear there only with `overlay.featured: true`);
-- the real cards;
-- no demo wording.
+`demoListings.enabled` was set to `false` with the first real homes
+(2026-12-11, owner: "replace the fake listings").
+
+**The home page (overlay `showcase`).** The owner asked for the most expensive
+and best-looking homes and photos up front (2026-12-11). Each home's private
+overlay can carry a public `showcase` (types in `src/lib/listings/types.ts`),
+published with the home and read by `getShowcase()` in
+`src/lib/listings/published.ts`:
+
+| Field | Effect |
+|---|---|
+| `rank` | Order on the home page and in the property list (1 first; also marks the home featured). Homes without a rank follow, highest price first. |
+| `hero` | Photo id for the opening slideshow (one per home, up to four homes, in rank order), with a small link to the home. |
+| `intro` | `[main, inset]`: the approach band's two photos, named and linked under them (first ranked home that has one). |
+| `story` | Chapters (`kind`, `image`, `heading`, `body` in EN/ES) of the one-home preview (first ranked home with two or more). |
+| `area` | The photo beside the area selector for the home's area (`src/config/areas.ts` maps towns to areas). |
+
+Use real photographs only (no renders) for `hero`, `intro` and `story`. Text
+follows the owner's direction (docs/website-direction.md §7): reuse or tighten
+the home's own story passages. A change to `showcase` reaches the site with the
+next publication of that home (`publish.mts publish REF … --to live --yes`).
+With no showcase at all, the home page falls back cleanly: the illustrated
+hero, the real cards, no demo wording.
 
 ## 2. Gates (all must pass)
 
@@ -201,3 +219,19 @@ node scripts/listings/publish.mts pull --to live
 - Deploy Previews cost no credits.
 - Photo traffic counts as bandwidth (20 credits per GB). Pages use the Netlify
   Image CDN sizes, so a full story visit loads a few MB.
+
+## A film of the home (added 2026-12-10)
+
+- Optional overlay field `film: { file, fileEs?, poster, seconds }`: our own
+  16:9 MP4 edit (no sound, AI note burnt in), the Spanish-captioned version
+  and a poster frame, all beside the photos in `.private/listings/<provider>/images/<REF>/`.
+  N8681 is the first (`work/video-test/film-web.swift`, `./film-web out.mp4 [es]`,
+  then re-encode at 4 Mbps, about 20 MB each).
+- The page never autoplays it. "Watch the film 0:43" sits on the main photo of
+  the opening collage (top-left on phones, bottom-left from tablet up) and
+  beside "Photos" in the sticky bar. It opens a full-screen player with
+  controls and the AI note underneath; at the end "Watch again" and the
+  contact action appear under the player, leaving the film's own closing card clear.
+- `publish.mts` uploads the MP4s as they are (checked by SHA-256 like the
+  photos) and re-encodes the poster; each watched play costs about 20 MB of
+  Netlify traffic, nothing loads until the visitor presses play.
