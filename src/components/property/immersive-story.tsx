@@ -39,10 +39,14 @@ type Crop = { x: number; y: number; w: number; h: number };
 export type ImmersiveScene = { id?: string; tone: Tone; label?: string; nav?: string } & (
   | { kind: "intro"; heading: string; body: string; note?: string; reasons: { title: string; text: string }[] }
   | { kind: "spread"; image: ImmersivePicture; heading: string; body: string; note?: string; supports: { image: ImmersivePicture; text: string }[]; planLink?: boolean }
-  | { kind: "statement"; text: string; note?: string }
+  | { kind: "statement"; text: string; note?: string; image?: ImmersivePicture }
+  | { kind: "bleed"; image: ImmersivePicture; heading: string; body?: string; align?: "left" | "right"; inset?: ImmersivePicture }
+  | { kind: "collage"; heading: string; body?: string; images: ImmersivePicture[] }
+  | { kind: "materials"; heading: string; body?: string; note?: string; items: { image: ImmersivePicture; crop: Crop; text: string }[] }
   | { kind: "wide"; image: ImmersivePicture; heading?: string; body?: string; textSide?: "left" | "right" }
   | { kind: "pair"; images: [ImmersivePicture, ImmersivePicture]; heading?: string; body?: string }
-  | { kind: "details"; heading?: string; body?: string; items: { image: ImmersivePicture; text: string }[] }
+  | { kind: "details"; heading?: string; body?: string; items: { image: ImmersivePicture; title?: string; text: string }[] }
+  | { kind: "feature"; image: ImmersivePicture; heading: string; body: string; note?: string; second?: ImmersivePicture; side?: "left" | "right" }
   | { kind: "sequence"; heading?: string; steps: { image: ImmersivePicture; heading: string; body: string }[] }
   | { kind: "figure"; value: string; unit: string; heading: string; body: string; image?: ImmersivePicture; imageCrop?: Crop; planLink?: boolean }
   | { kind: "plan"; image: ImmersivePicture; heading: string; body: string; rows: [string, string][]; note?: string }
@@ -55,7 +59,7 @@ export type ImmersiveView = {
   eyebrow: string;
   /** "Lo Marabú · Ciudad Quesada · Ref N8544". */
   place: string;
-  hero: { start: string; headline: string; layout?: "full" | "framed" };
+  hero: { start: string; headline: string; lead?: string; layout?: "full" | "framed" | "cover" | "editorial"; /** Label of a "request a viewing" action that jumps to the enquiry panel. */ viewing?: string };
   planSrc?: string;
   price: string;
   priceLabel: string;
@@ -72,6 +76,8 @@ export type ImmersiveView = {
     heading: string;
     groups: { title: string; items: [string, string][] }[];
     questions?: { title: string; items: string[] };
+    /** One plain public note on the particulars. */
+    particulars?: string;
     features: string[];
     featuresTitle: string;
     featuresNote?: string;
@@ -92,7 +98,7 @@ export type ImmersiveView = {
     labels: { availability: string; question: string; call: string };
     texts: { availability: string; question: string };
   };
-  gallery: { title: string; lead: string };
+  gallery: { title: string; lead: string; large?: boolean };
   labels: {
     index: string;
     facts: string;
@@ -260,14 +266,143 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
         </div>
       );
 
-    case "statement":
+    case "statement": {
+      const parts = s.text.split("{img}");
       return (
-        <div className="container-page py-16 md:py-24">
-          <div data-reveal className="mx-auto max-w-4xl text-center">
+        <div className="container-page py-16 md:py-28">
+          <div data-reveal className="mx-auto max-w-5xl text-center">
             <Eyebrow text={s.label} tone={s.tone} />
-            <p className={`mt-6 font-serif text-3xl leading-[1.2] md:text-[2.75rem] ${t.ink}`}>{s.text}</p>
+            <p className={`mt-6 font-serif text-3xl leading-[1.2] md:text-[3.4rem] md:leading-[1.12] ${t.ink}`}>
+              {parts.map((part, i) => (
+                <span key={i}>
+                  {part}
+                  {s.image && i < parts.length - 1 && (
+                    <span aria-hidden="true" className="relative mx-1.5 inline-block h-[0.82em] w-[2em] translate-y-[0.08em] overflow-hidden rounded-full align-baseline md:mx-3">
+                      <Image src={s.image.src} alt="" fill unoptimized={s.image.unoptimized} sizes="160px" className="object-cover" />
+                    </span>
+                  )}
+                </span>
+              ))}
+            </p>
             {s.note && <p className={`mx-auto mt-6 max-w-xl text-sm ${t.muted}`}>{s.note}</p>}
           </div>
+        </div>
+      );
+    }
+
+    case "bleed": {
+      const right = s.align === "right";
+      const main = (
+        <div className="absolute inset-0">
+          <div className="story-drift absolute inset-0">
+            <Image src={s.image.src} alt={s.image.alt} fill unoptimized={s.image.unoptimized} sizes="100vw" className="object-cover" />
+          </div>
+        </div>
+      );
+      const inset = s.inset && (
+        <figure data-reveal="mask" suppressHydrationWarning>
+          <OpenInViewer src={s.inset.src} label={s.inset.openLabel ?? s.inset.alt}>
+            <div className="relative aspect-[4/3] overflow-hidden ring-1 ring-ivory-50/40">
+              <Image src={s.inset.src} alt={s.inset.alt} fill unoptimized={s.inset.unoptimized} sizes="(min-width: 1024px) 380px, 80vw" className="object-cover" />
+              {s.inset.badge && <PicBadge text={s.inset.badge} />}
+            </div>
+          </OpenInViewer>
+          {s.inset.caption && <figcaption className={`mt-2 text-xs leading-relaxed text-ivory-100/90 ${dark ? "" : "max-lg:text-muted"}`}>{s.inset.caption}</figcaption>}
+        </figure>
+      );
+      return (
+        <div>
+          <div className="relative h-[82svh] min-h-[26rem] overflow-hidden bg-forest-950 text-ivory-50 lg:h-[calc(100svh-8.75rem)] lg:min-h-[36rem]">
+            {s.image.openLabel ? (
+              <OpenInViewer src={s.image.src} label={s.image.openLabel}>
+                {main}
+              </OpenInViewer>
+            ) : (
+              main
+            )}
+            {s.image.badge && <PicBadge text={s.image.badge} />}
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent ${
+                right
+                  ? "lg:bg-[radial-gradient(ellipse_80%_110%_at_100%_100%,rgb(16_32_24/0.92),rgb(16_32_24/0.62)_45%,transparent_82%)]"
+                  : "lg:bg-[radial-gradient(ellipse_80%_110%_at_0%_100%,rgb(16_32_24/0.92),rgb(16_32_24/0.62)_45%,transparent_82%)]"
+              }`}
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0">
+              <div className={`container-page flex items-end gap-10 pb-8 md:pb-12 ${right ? "lg:flex-row-reverse" : ""}`}>
+                <div data-reveal className={`max-w-2xl ${right ? "lg:text-right" : ""}`}>
+                  <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">{s.label}</p>
+                  <h2 className="mt-4 text-[2.6rem] leading-[0.98] text-ivory-50 md:text-6xl xl:text-[5rem]">{s.heading}</h2>
+                  {s.body && <p className={`mt-5 hidden max-w-xl text-[1.05rem] leading-relaxed text-ivory-100 lg:block ${right ? "lg:ml-auto" : ""}`}>{s.body}</p>}
+                </div>
+                {inset && <div className="pointer-events-auto ml-auto hidden w-[clamp(15rem,24vw,23rem)] shrink-0 lg:block" style={right ? { marginLeft: 0, marginRight: "auto" } : undefined}>{inset}</div>}
+              </div>
+            </div>
+            {s.image.caption && <p className="pointer-events-none absolute top-4 right-5 hidden max-w-xs text-right text-xs text-ivory-50/85 drop-shadow lg:block">{s.image.caption}</p>}
+          </div>
+          {(s.body || inset) && (
+            <div className="container-page grid gap-8 py-10 lg:hidden">
+              {s.body && <p className={`text-[1.05rem] leading-relaxed ${t.muted}`}>{s.body}</p>}
+              {s.image.caption && <p className={`-mt-4 text-xs ${t.muted}`}>{s.image.caption}</p>}
+              {inset && <div className="w-4/5">{inset}</div>}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    case "collage": {
+      /** Desktop slots: photos float at different sizes and heights around the heading. */
+      const slots = [
+        "lg:col-start-1 lg:col-span-7 lg:row-start-2",
+        "lg:col-start-9 lg:col-span-4 lg:row-start-2 lg:mt-28",
+        "lg:col-start-2 lg:col-span-4 lg:row-start-3 lg:-mt-6",
+        "lg:col-start-7 lg:col-span-6 lg:row-start-3 lg:mt-16",
+        "lg:col-start-1 lg:col-span-4 lg:row-start-4 lg:mt-10",
+        "lg:col-start-6 lg:col-span-4 lg:row-start-4 lg:mt-24",
+      ];
+      const frames = ["aspect-[3/2]", "aspect-[4/5]", "aspect-[4/5]", "aspect-[3/2]", "aspect-[1/1]", "aspect-[4/5]"];
+      return (
+        <div className="container-page py-16 md:py-24">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-10">
+            <div data-reveal className="col-span-2 text-center lg:col-span-10 lg:col-start-2 lg:row-start-1 lg:pb-16">
+              <Eyebrow text={s.label} tone={s.tone} />
+              <h2 className={`mt-4 text-[2.6rem] leading-[1] md:text-6xl xl:text-[5.25rem] ${t.ink}`}>{s.heading}</h2>
+              {s.body && <p className={`mx-auto mt-6 max-w-xl text-[1.05rem] leading-relaxed ${t.muted}`}>{s.body}</p>}
+            </div>
+            {s.images.slice(0, 6).map((p, i) => (
+              <div key={i} className={`${slots[i]} ${i % 2 ? "max-lg:mt-10" : ""}`} style={{ "--reveal-delay": `${(i % 2) * 0.12}s` } as CSSProperties}>
+                <Pic p={p} sizes="(min-width: 1024px) 520px, 50vw" frame={frames[i]} muted={t.muted} />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+    case "materials":
+      return (
+        <div className="container-page py-16 md:py-24">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div data-reveal className="lg:col-span-6">
+              <Eyebrow text={s.label} tone={s.tone} />
+              {head(s.heading, "mt-4 md:text-6xl")}
+            </div>
+            <div data-reveal style={{ "--reveal-delay": "0.1s" } as CSSProperties} className="lg:col-span-5 lg:col-start-8">
+              {s.body && <p className={`text-[1.05rem] leading-relaxed ${t.muted}`}>{s.body}</p>}
+              {s.note && <p className={`mt-3 text-xs leading-relaxed ${t.muted}`}>{s.note}</p>}
+            </div>
+          </div>
+          <ol className={`mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:gap-x-6 ${s.items.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+            {s.items.map((it, i) => (
+              <li key={i} style={{ "--reveal-delay": `${i * 0.08}s` } as CSSProperties} className={i % 2 ? "lg:mt-12" : ""}>
+                <CroppedPic p={{ ...it.image, caption: undefined }} crop={it.crop} muted={t.muted} aspect={800 / 515} />
+                <p className="mt-4 font-serif text-lg text-gold-500 tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+                <p className={`mt-1 text-[0.95rem] leading-snug ${t.ink}`}>{it.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       );
 
@@ -318,17 +453,51 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
             {head(s.heading, "mt-4")}
             {s.body && <p className={`mt-5 text-[1.05rem] leading-relaxed ${t.muted}`}>{s.body}</p>}
           </div>
-          <ul className={`mt-10 grid gap-6 md:mt-12 md:gap-8 ${s.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+          <ul className={`mt-10 grid gap-x-6 gap-y-10 md:mt-12 md:gap-x-8 ${s.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
             {s.items.map((it, i) => (
               <li key={i} data-reveal style={{ "--reveal-delay": `${i * 0.1}s` } as CSSProperties}>
-                <Pic p={{ ...it.image, caption: undefined }} sizes="(min-width: 768px) 560px, 100vw" frame={s.items.length === 2 ? "aspect-[4/3]" : "aspect-[4/5]"} muted={t.muted} />
-                <p className={`mt-4 text-[0.95rem] leading-relaxed ${dark ? "text-ivory-100" : "text-forest-900"}`}>{it.text}</p>
-                {it.image.caption && <p className={`mt-1 text-xs ${t.muted}`}>{it.image.caption}</p>}
+                {/* Titled items keep close to the photo's own proportions; untitled ones keep the original crops. */}
+                <Pic
+                  p={{ ...it.image, caption: undefined }}
+                  sizes="(min-width: 768px) 560px, 100vw"
+                  frame={it.title ? "aspect-[3/2]" : s.items.length === 2 ? "aspect-[4/3]" : "aspect-[4/5]"}
+                  muted={t.muted}
+                />
+                {it.title && <h3 className={`mt-5 font-serif text-2xl leading-tight ${t.ink}`}>{it.title}</h3>}
+                <p className={`${it.title ? "mt-2" : "mt-4"} text-[0.95rem] leading-relaxed ${it.title ? t.muted : dark ? "text-ivory-100" : "text-forest-900"}`}>{it.text}</p>
+                {!it.title && it.image.caption && <p className={`mt-1 text-xs ${t.muted}`}>{it.image.caption}</p>}
               </li>
             ))}
           </ul>
         </div>
       );
+
+    case "feature": {
+      const right = s.side === "right";
+      return (
+        <div className="container-page py-14 md:py-20">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className={`lg:col-span-8 ${right ? "lg:order-2" : ""}`}>
+              {/* The photograph at its own proportions, never cropped or covered. */}
+              <Pic p={s.image} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 100vw" frame="aspect-[800/515]" muted={t.muted} />
+            </div>
+            <div className={`lg:col-span-4 ${right ? "lg:order-1" : ""} lg:pt-2`}>
+              <div data-reveal>
+                <Eyebrow text={s.label} tone={s.tone} />
+                {head(s.heading, "mt-4 md:text-[2.6rem]")}
+                <p className={`mt-5 text-[1.05rem] leading-relaxed ${t.muted}`}>{s.body}</p>
+                {s.note && <p className={`mt-4 text-xs leading-relaxed ${t.muted}`}>{s.note}</p>}
+              </div>
+              {s.second && (
+                <div className="mt-8">
+                  <Pic p={s.second} sizes="(min-width: 1024px) 380px, 100vw" frame="aspect-[800/515]" muted={t.muted} />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
 
     case "sequence":
       return (
@@ -455,12 +624,16 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
           backLabel={v.backLabel}
           planSrc={v.planSrc}
           layout={v.hero.layout}
+          lead={v.hero.lead}
+          viewing={v.hero.viewing}
           labels={{ prev: v.labels.prev, next: v.labels.next, count: v.labels.count, viewPhotos: v.labels.viewPhotos, viewPlan: v.labels.viewPlan, explore: v.labels.explore }}
         />
 
         {/* Price and essentials, right under the photo on every screen size. */}
         <div className="border-b border-ivory-300 bg-ivory-50">
-          <div className="container-page grid gap-4 py-4 md:grid-cols-12 md:items-center md:gap-8">
+          {/* With the editorial opening, the facts line up with the photograph above. */}
+          <div className="container-page">
+          <div className={`grid gap-4 py-4 md:grid-cols-12 md:items-center md:gap-8 ${v.hero.layout === "editorial" ? "mx-auto w-full max-w-[calc(68svh*800/515)]" : ""}`}>
             <div className="md:col-span-5 lg:col-span-4">
               <p className="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-600 uppercase">{v.priceLabel}</p>
               <p className="font-serif text-4xl leading-tight text-forest-900">{v.price}</p>
@@ -491,6 +664,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
                 </ViewerButton>
               )}
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -548,6 +722,8 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
                 <FactList items={g.items} />
               </div>
             ))}
+
+            {v.facts.particulars && <p className="mt-8 max-w-2xl border-l-2 border-gold-400 pl-4 text-sm leading-relaxed text-muted">{v.facts.particulars}</p>}
 
             {v.facts.questions && v.facts.questions.items.length > 0 && (
               <div className="mt-10 border-l-2 border-gold-400 bg-ivory-50 p-6">
@@ -647,7 +823,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
             <p className="max-w-md text-sm leading-relaxed text-muted">{v.gallery.lead}</p>
           </div>
           <div className="mt-8">
-            <GalleryGrid />
+            <GalleryGrid large={v.gallery.large} />
           </div>
         </div>
       </section>

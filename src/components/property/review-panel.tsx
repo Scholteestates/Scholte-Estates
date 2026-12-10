@@ -94,6 +94,14 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
           <div>
             <h2 className="font-sans text-xs font-semibold tracking-[0.16em] text-forest-900 uppercase">Missing or to check</h2>
             <div className="mt-2 max-h-80 space-y-3 overflow-y-auto pr-2 text-muted">
+              {listing.overlay.privateChecks && listing.overlay.privateChecks.length > 0 && (
+                <div>
+                  <p className="font-medium text-ink">To confirm with the listing agency (private)</p>
+                  <ul className="mt-1 list-disc space-y-1 pl-4">
+                    {listing.overlay.privateChecks.map((q) => <li key={q.en}>{q.en}</li>)}
+                  </ul>
+                </div>
+              )}
               {groups.map((g) => (
                 <div key={g.area}>
                   <p className="font-medium text-ink">{AREA_LABEL[g.area]}</p>

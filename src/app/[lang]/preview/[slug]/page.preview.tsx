@@ -133,6 +133,8 @@ export default async function ListingPreviewPage({ params }: Props) {
   const typeLabel = d.type in t.types ? t.types[d.type as keyof typeof t.types] : d.typeSupplied;
   const pool = t.specs.poolTypes[d.pool];
   const energy = d.energy;
+  /** Only a real grade (A–G) is shown as a rating; codes such as "X" mean the listing does not state one. */
+  const grade = (v: string) => (/^[A-G]$/i.test(v.trim()) ? v.trim().toUpperCase() : L.energyNotStated);
 
   const keyFacts: [string, string][] = [
     [t.specs.beds, String(d.bedrooms)],
@@ -157,7 +159,7 @@ export default async function ListingPreviewPage({ params }: Props) {
     ].filter(([, v]) => v) as [string, string][]),
     [t.specs.pool, pool],
     ...(energy
-      ? ([[`${L.energy} · ${L.consumption}`, energy.consumption], [`${L.energy} · ${L.emissions}`, energy.emissions]] as [string, string][])
+      ? ([[`${L.energy} · ${L.consumption}`, grade(energy.consumption)], [`${L.energy} · ${L.emissions}`, grade(energy.emissions)]] as [string, string][])
       : []),
     [L.availability, L.toConfirm],
     ...(mls
@@ -230,7 +232,7 @@ export default async function ListingPreviewPage({ params }: Props) {
     badges: [L.previewBadge],
     price: formatPrice(d.priceEur, locale),
     priceNotes: [P.priceSupplied, o.priceNote?.[locale] ?? L.priceFrom, L.taxesUnknown],
-    priceFacts: energy ? [[`${L.energy}:`, `${L.consumption} ${energy.consumption} · ${L.emissions} ${energy.emissions}`]] : undefined,
+    priceFacts: energy ? [[`${L.energy}:`, `${L.consumption} ${grade(energy.consumption)} · ${L.emissions} ${grade(energy.emissions)}`]] : undefined,
     keyFacts,
     notice: unreviewed ? `${L.previewNotice} ${L.labelsProvisional}` : L.previewNotice,
     cover,
@@ -282,7 +284,7 @@ export default async function ListingPreviewPage({ params }: Props) {
       if (!file || !c || c.omitReason) return [];
       const { note, badge } = labelFor(c);
       const group: ViewerItem["group"] = c.origin === "drawing" ? "plan" : c.origin === "render" ? "render" : "photo";
-      return [{ src: previewMediaUrl(l.dataset, file), alt: c.alt[locale], label: L.rooms[c.room], caption: c.caption[locale], note, badge, group, unoptimized: true }];
+      return [{ src: previewMediaUrl(l.dataset, file), alt: c.alt[locale], label: c.label?.[locale] ?? L.rooms[c.room], caption: c.caption[locale], note, badge, group, unoptimized: true }];
     });
     const position = (s2: string) => viewerItems.findIndex((it) => it.src === s2) + 1;
     const ip = (id: number, caption?: { en: string; es: string }): ImmersivePicture => {
@@ -303,10 +305,14 @@ export default async function ListingPreviewPage({ params }: Props) {
       switch (sc.kind) {
         case "intro": return { ...base, kind: "intro", heading: sc.heading[locale], body: sc.body[locale], note: tx(sc.note), reasons: sc.reasons.map((r) => ({ title: r.title[locale], text: r.text[locale] })) };
         case "spread": return { ...base, kind: "spread", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], note: tx(sc.note), supports: sc.supports.map((it) => ({ image: ip(it.image), text: it.text[locale] })), planLink: sc.planLink };
-        case "statement": return { ...base, kind: "statement", text: sc.text[locale], note: tx(sc.note) };
+        case "statement": return { ...base, kind: "statement", text: sc.text[locale], note: tx(sc.note), image: sc.image ? ip(sc.image) : undefined };
+        case "bleed": return { ...base, kind: "bleed", image: ip(sc.image), heading: sc.heading[locale], body: tx(sc.body), align: sc.align, inset: sc.inset ? ip(sc.inset) : undefined };
+        case "collage": return { ...base, kind: "collage", heading: sc.heading[locale], body: tx(sc.body), images: sc.images.map((id) => ip(id)) };
+        case "materials": return { ...base, kind: "materials", heading: sc.heading[locale], body: tx(sc.body), note: tx(sc.note), items: sc.items.map((it) => ({ image: ip(it.image), crop: it.crop, text: it.text[locale] })) };
         case "wide": return { ...base, kind: "wide", image: ip(sc.image), heading: tx(sc.heading), body: tx(sc.body), textSide: sc.textSide };
         case "pair": return { ...base, kind: "pair", images: [ip(sc.images[0]), ip(sc.images[1])], heading: tx(sc.heading), body: tx(sc.body) };
-        case "details": return { ...base, kind: "details", heading: tx(sc.heading), body: tx(sc.body), items: sc.items.map((it) => ({ image: ip(it.image), text: it.text[locale] })) };
+        case "details": return { ...base, kind: "details", heading: tx(sc.heading), body: tx(sc.body), items: sc.items.map((it) => ({ image: ip(it.image), title: tx(it.title), text: it.text[locale] })) };
+        case "feature": return { ...base, kind: "feature", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], note: tx(sc.note), second: sc.second ? ip(sc.second) : undefined, side: sc.side };
         case "sequence": return { ...base, kind: "sequence", heading: tx(sc.heading), steps: sc.steps.map((st) => ({ image: ip(st.image), heading: st.heading[locale], body: st.body[locale] })) };
         case "figure": return { ...base, kind: "figure", value: sc.value, unit: sc.unit[locale], heading: sc.heading[locale], body: sc.body[locale], image: sc.image ? ip(sc.image, sc.imageCaption) : undefined, imageCrop: sc.imageCrop, planLink: sc.planLink };
         case "plan": return { ...base, kind: "plan", image: ip(sc.image), heading: sc.heading[locale], body: sc.body[locale], rows: sc.rows.map((r) => [r.label[locale], r.value] as [string, string]), note: tx(sc.note) };
@@ -316,17 +322,21 @@ export default async function ListingPreviewPage({ params }: Props) {
     const planId = o.classification.photos.find((c) => c.origin === "drawing" && c.room === "floorplan" && !c.omitReason)?.id;
     const dateFmt = (iso: string) => new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", { month: "long", year: "numeric" }).format(new Date(iso));
     const pick = (keys: string[]) => specs.filter(([k]) => keys.includes(k));
-    const energyRows = energy ? ([[`${L.energy} · ${L.consumption}`, energy.consumption], [`${L.energy} · ${L.emissions}`, energy.emissions]] as [string, string][]) : [];
+    const energyRows = energy
+      ? grade(energy.consumption) === L.energyNotStated && grade(energy.emissions) === L.energyNotStated
+        ? ([[L.energy, L.energyNotStated]] as [string, string][])
+        : ([[`${L.energy} · ${L.consumption}`, grade(energy.consumption)], [`${L.energy} · ${L.emissions}`, grade(energy.emissions)]] as [string, string][])
+      : [];
     const subst = (tpl: string) => tpl.replace("{name}", name).replace("{ref}", d.source.providerRef);
     const iv: ImmersiveView = {
       backHref: view.backHref,
       backLabel: view.backLabel,
       eyebrow: view.eyebrow,
       place: [mls ? undefined : d.locationDetail?.split(",")[0], d.town, `${L.refShort} ${d.source.providerRef}`].filter(Boolean).join(" · "),
-      hero: { start: src(o.hero.image), headline: o.hero.headline[locale], layout: o.hero.layout },
+      hero: { start: src(o.hero.image), headline: o.hero.headline[locale], lead: tx(o.hero.lead), layout: o.hero.layout, viewing: mls ? L.requestViewing : undefined },
       planSrc: planId ? src(planId) : undefined,
       price: view.price,
-      priceLabel: L.priceLabel,
+      priceLabel: mls ? L.priceLabelAgency : L.priceLabel,
       priceShort: o.priceNote?.[locale] ?? P.priceShort,
       keyFacts,
       completion: d.delivery?.date ? [L.completionShort, fill(L.completionEstimate, { date: dateFmt(d.delivery.date) })] : undefined,
@@ -354,7 +364,7 @@ export default async function ListingPreviewPage({ params }: Props) {
         heading: L.factsHeading,
         groups: [
           { title: L.groupProperty, items: [...pick([t.specs.type, t.specs.condition, t.specs.location, t.specs.beds, t.specs.baths, t.specs.built, L.useful, t.specs.plot, L.parking]), ...energyRows] },
-          { title: L.groupOutdoor, items: pick([t.specs.pool, t.specs.terrace]) },
+          { title: mls ? L.groupOutdoorAgency : L.groupOutdoor, items: pick([t.specs.pool, t.specs.terrace]) },
           {
             title: L.groupAvailability,
             items: [
@@ -366,6 +376,7 @@ export default async function ListingPreviewPage({ params }: Props) {
           },
         ],
         questions: o.openQuestions?.length ? { title: P.openQuestionsTitle, items: o.openQuestions.map((q) => q[locale]) } : undefined,
+        particulars: tx(o.particulars),
         features: view.facts.features,
         featuresTitle: L.specTitle,
         featuresNote: view.facts.featuresNote,
@@ -375,18 +386,18 @@ export default async function ListingPreviewPage({ params }: Props) {
         description,
       },
       contact: {
-        title: L.enquiryTitle,
-        body: fill(P.enquiryBody, { ref: d.source.providerRef }),
-        note: P.enquiryNote,
+        title: mls ? L.enquiryTitleAgency : L.enquiryTitle,
+        body: fill(mls ? L.enquiryBodyAgency2 : P.enquiryBody, { ref: d.source.providerRef }),
+        note: fill(mls ? L.enquiryNoteAgency2 : P.enquiryNote, { ref: d.source.providerRef }),
         notice: L.previewNotice,
         whatsappBase: site.contact.whatsappUrl,
         email: site.contact.email,
         phoneHref: tel,
         subject: `${name} — ${d.source.providerRef}`,
-        labels: { availability: L.checkAvailability, question: L.askQuestion, call: fill(L.callUs, { phone: site.contact.phoneDisplay }) },
-        texts: { availability: subst(L.availabilityText), question: subst(L.questionText) },
+        labels: { availability: mls ? L.requestViewing : L.checkAvailability, question: mls ? L.askAboutHome : L.askQuestion, call: fill(L.callUs, { phone: site.contact.phoneDisplay }) },
+        texts: { availability: subst(mls ? L.viewingText : L.availabilityText), question: subst(L.questionText) },
       },
-      gallery: { title: view.gallery.title, lead: unreviewed ? `${fill(P.galleryLead, { n: viewerItems.length })} ${L.labelsProvisional}` : fill(P.galleryLead, { n: viewerItems.length }) },
+      gallery: { large: o.galleryLarge, title: view.gallery.title, lead: unreviewed ? `${fill(P.galleryLead, { n: viewerItems.length })} ${L.labelsProvisional}` : fill(P.galleryLead, { n: viewerItems.length }) },
       labels: {
         index: s.index,
         facts: s.facts,

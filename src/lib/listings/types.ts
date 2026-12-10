@@ -187,6 +187,8 @@ export interface PhotoClassification {
   example?: boolean;
   alt: Text;
   caption: Text;
+  /** Precise subject name for the gallery and viewer ("Upper gallery", "Staircase"); defaults to the room label. */
+  label?: Text;
 }
 
 export type ChapterKind = "living" | "kitchen" | "bedroom" | "bathroom" | "outdoor";
@@ -234,7 +236,7 @@ export interface ListingOverlay {
    * short headline, then a composed sequence of scenes. When present, the
    * preview renders ImmersiveStory instead of the chapter template.
    */
-  hero?: { image: number; headline: Text; lead?: Text; /** "framed" for small supplied photos that would look soft full-width. */ layout?: "full" | "framed" };
+  hero?: { image: number; headline: Text; lead?: Text; /** "framed" for small supplied photos that would look soft full-width. */ layout?: "full" | "framed" | "cover" | "editorial" };
   /** Private review only (never shown publicly): the listing agency and its own reference (MLS Costa "Agents Ref"). */
   listingAgency?: { name: string; agentRef?: string };
   scenes?: OverlayScene[];
@@ -242,6 +244,12 @@ export interface ListingOverlay {
   galleryOrder?: number[];
   /** Questions still open for the buyer, shown with the facts (e.g. what the price includes). */
   openQuestions?: Text[];
+  /** One plain public note on the particulars, shown with the facts (replaces a public list of open questions). */
+  particulars?: Text;
+  /** Checks still open with the listing agency: private review panel only, never on the page. */
+  privateChecks?: Text[];
+  /** Larger gallery thumbnails (four columns) for a home with few, rich photos. */
+  galleryLarge?: boolean;
   notes?: string[];
 }
 
@@ -266,14 +274,22 @@ export type OverlayScene =
   | (SceneBase & { kind: "intro"; heading: Text; body: Text; note?: Text; reasons: { title: Text; text: Text }[] })
   /** One room explained: a wide orientation image, a passage, then two supporting images. */
   | (SceneBase & { kind: "spread"; image: number; heading: Text; body: Text; note?: Text; supports: { image: number; text: Text }[]; planLink?: boolean })
-  /** A short statement in large type, no image. */
-  | (SceneBase & { kind: "statement"; text: Text; note?: Text })
+  /** A short statement in large type. "{img}" in the text places a small inline photo (image). */
+  | (SceneBase & { kind: "statement"; text: Text; note?: Text; image?: number })
+  /** Magazine spread: one photo across the full width and most of the screen height, a short passage over it and an optional smaller inset photo. */
+  | (SceneBase & { kind: "bleed"; image: number; heading: Text; body?: Text; align?: "left" | "right"; inset?: number })
+  /** Several photos floating at different sizes around a large heading. */
+  | (SceneBase & { kind: "collage"; heading: Text; body?: Text; images: number[] })
+  /** Close-ups cropped from the supplied photos (tiles, iron, stone), each with a short line. The full photo opens in the viewer. */
+  | (SceneBase & { kind: "materials"; heading: Text; body?: Text; note?: Text; items: { image: number; crop: ImageCrop; text: Text }[] })
   /** One full-width image with an optional short passage beside or over it. */
   | (SceneBase & { kind: "wide"; image: number; heading?: Text; body?: Text; textSide?: "left" | "right" })
   /** Two images of different sizes with a short passage. */
   | (SceneBase & { kind: "pair"; images: [number, number]; heading?: Text; body?: Text })
   /** A row of close details, each with its own short line. */
-  | (SceneBase & { kind: "details"; heading?: Text; body?: Text; items: { image: number; text: Text }[] })
+  | (SceneBase & { kind: "details"; heading?: Text; body?: Text; items: { image: number; title?: Text; text: Text }[] })
+  /** One photograph at its natural proportions with the text beside it on a plain field, and an optional second view under the text. */
+  | (SceneBase & { kind: "feature"; image: number; heading: Text; body: Text; note?: Text; second?: number; side?: "left" | "right" })
   /** Sticky image sequence: the image changes as short passages scroll past. */
   | (SceneBase & { kind: "sequence"; heading?: Text; steps: { image: number; heading: Text; body: Text }[] })
   /** One large figure (e.g. a terrace area) with a short passage and an optional image. */

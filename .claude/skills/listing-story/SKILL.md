@@ -116,3 +116,24 @@ from preview to the public data source, keep labels, and release with the
   can be small (800 px): use `hero.layout: "framed"` and pair/details scenes,
   no full-bleed wide/spread scenes. Shape the chapters around the home's own
   architecture (here the courtyard), not the N8544 order.
+- 2026-12-08 — Owner correction on MLSC9184673: a small framed opening
+  undersold a striking home. For a home with strong visuals, lead with the
+  full-screen `hero.layout: "cover"` (headline lines split with "\n") and
+  tell the story magazine-style: `bleed` spreads (full-width photo, text over a
+  strong gradient, optional `inset`), a `collage`, a `materials` page of
+  close-up crops (tiles, iron, stone; "as they appear, not verified") and a
+  `statement` with an inline `{img}`. Keep overlay headings short on bright
+  photos. Small (800 px) photos still go full-bleed when the user wants
+  impact, but say they are soft on large screens and ask the agency for
+  originals.
+- 2026-12-08 (later) — The owner's critical review of MLSC9184673 reversed the
+  full-bleed approach above for small (800 px) photos: soft enlarged images and
+  text over dark gradients hide the detail being sold. Now: `hero.layout:
+  "editorial"` (photo at natural proportions, capped to the screen height,
+  title/lead/actions and facts on ivory below), `feature` scenes for a star
+  room, titled `details` for tours, no statement/collage/crop pages, at most
+  one courtyard-type chapter, living and pool early. Keep agency checks in
+  `privateChecks` (review panel), one public `particulars` note, per-photo
+  gallery `label`s, `galleryLarge`. Plot ≠ garden; an unknown energy code
+  ("X") shows as "Not stated in the listing". No location chapter until the
+  area is researched. Use `bleed`/`cover` only with sharp originals.
