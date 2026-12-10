@@ -234,3 +234,36 @@ Brief: *Scholte Estates Property Stories Asset Pack* (START_HERE_CLAUDE.md). The
 - **Next build stages:**
   1. area profiles
   2. nearby-place data (verified)
+
+
+## 6. Immersive property story (direction of 7 Dec 2026; N8544 design approved by the user 7 Dec 2026)
+
+After reviewing the N10037 preview, the user asked for more visual impact: a
+large opening image with a short headline and the price beside it; a story that
+alternates wide photographs, close details, paired images and short passages;
+forest/ivory/beige backgrounds that change the pace; considered reveals, gentle
+transitions and occasional sticky image sequences (natural scrolling, fast on
+mobile, reduced motion respected); property-specific writing grounded in the
+actual home; accurate image labels and price qualifications; internal review
+notes kept in the collapsible private review strip.
+
+Implemented for real listings as `src/components/property/immersive-story.tsx`
+(+ `story-sequence.tsx`), driven by `hero` and `scenes` in a listing's overlay
+(types in `src/lib/listings/types.ts`). Scene kinds: statement, wide, pair,
+details, sequence, figure, plan, area. Wide images drift with CSS scroll-driven
+animation only where supported. Demo homes still use `property-story.tsx` (switching them is not
+authorised yet). First example: RedSP N8544 (Lo Marabú).
+
+**Refinement after the owner's review (7 Dec 2026).** The page now follows a
+visit: arrive → three reasons → outdoors → indoors (one living chapter) →
+bedrooms and bathrooms → roof → plan → location → facts. The opening photo has
+manual Previous/Next with a true image count and opens one shared full-screen
+viewer (`gallery-viewer.tsx`: thumbnails, filters by kind, zoom for plans,
+keyboard, swipe, focus and scroll restored); price, key facts, completion and
+"View floor plan" sit directly under the photo on every screen size. New scene
+kinds: `intro` (statement + reasons) and `spread` (wide image, passage, two
+supporting images); figures can show a cropped detail of a plan. Facts are
+grouped (property / outdoor space / availability and costs) with a "still to
+confirm" list; enquiry buttons add the reference and page link automatically.
+Sticky index is short (Overview, Outdoors, Living, Bedrooms, Plan, Location,
+Facts) with a persistent "Photos" action.

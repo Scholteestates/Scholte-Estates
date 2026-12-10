@@ -14,7 +14,16 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Generated copy of the MapLibre worker (scripts/map/copy-worker.mjs).
     "public/map/**",
+    // Private provider data and work files, and published homes fetched for a build (all git-ignored).
+    ".private/**",
+    ".published/**",
+    "public/listing-media/**",
   ]),
+  {
+    // Netlify build plugins are loaded as CommonJS before anything is compiled.
+    files: ["netlify/plugins/**/*.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;

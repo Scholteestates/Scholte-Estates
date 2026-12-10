@@ -11,6 +11,7 @@ const AREA_FOR_PLACE: Record<string, string> = {
   "Ciudad Quesada": "ciudad-quesada",
   Rojales: "rojales",
   "Benijófar": "benijofar",
+  Benijofar: "benijofar",
   Guardamar: "guardamar",
   "Guardamar del Segura": "guardamar",
   "Los Balcones": "los-balcones",

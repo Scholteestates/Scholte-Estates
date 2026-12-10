@@ -5,11 +5,26 @@
   publish = ".next"
   # Skip the build (and its production-deploy credits) when a change only
   # touches documentation: docs/ and Markdown files. Exit 0 = skip.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs/' ':(exclude)*.md'"
+  # A build without a new commit (build hook, API or "Trigger deploy": e.g.
+  # the listings daily check or a publication) always runs.
+  ignore = "if [ -n \"$INCOMING_HOOK_URL\" ] || [ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ]; then exit 1; fi; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs/' ':(exclude)*.md'"
 
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Published real homes: before each build, copy the records and our photo
+# copies from the private Netlify Blobs store into the git-ignored .published/
+# and public/listing-media/ (docs/listings-publishing.md).
+[[plugins]]
+  package = "./netlify/plugins/published-listings"
+
+# Real-home photos are content-addressed (the file name changes with the
+# photo): cache them for a year.
+[[headers]]
+  for = "/listing-media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # Redirect the www host to the apex domain (one canonical address).
 [[redirects]]

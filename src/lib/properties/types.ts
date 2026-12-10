@@ -9,12 +9,13 @@
  * badge / notice. Turn them all off with `demoListings.enabled` in
  * src/config/features.ts.
  *
- * Real listings (CRM / property feed) will later implement this same shape.
- * Never present invented properties as real.
+ * Real listings published from the provider feeds are adapted to this shape
+ * for cards and lists (src/lib/listings/published.ts); their pages are full
+ * stories. Never present invented properties as real.
  */
 import type { Locale } from "@/i18n/config";
 
-export type PropertyType = "apartment" | "townhouse" | "villa" | "bungalow" | "plot";
+export type PropertyType = "apartment" | "townhouse" | "villa" | "bungalow" | "plot" | "penthouse" | "country-house" | "other";
 export type PropertyCondition = "new-build" | "resale";
 export type PoolType = "private" | "communal" | "none";
 export type Localized<T = string> = Record<Locale, T>;
@@ -59,11 +60,15 @@ export interface Property {
   slug: string;
   reference: string;
   name: string;
+  /** Name in each language (real listings); cards fall back to `name`. */
+  localName?: Localized;
   condition: PropertyCondition;
   type: PropertyType;
   town: string;
   area?: string;
   priceEur: number;
+  /** Real listings: "type" = supplied price for this type of home (new builds), "asking" = the listing agency's asking price. */
+  priceKind?: "type" | "asking";
   currency: "EUR";
   bedrooms: number;
   bathrooms: number;

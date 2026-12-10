@@ -138,7 +138,7 @@ wrong, add a dated line to that skill's "Lessons log" in the same PR.
   deploy. Process: branch → PR → Netlify deploy preview tested → merge → check
   scholteestates.com. Never push directly to `main`, never use bypass mode,
   never touch AIVENA permissions or repositories.
-- Netlify team `crisscholte` (paid plan since 2026-11-26), project `scholte-estates`; production
+- Netlify team `crisscholte` (Personal plan, paid since 2026-11-26: key scopes can't be narrowed), project `scholte-estates`; production
   visibility Public, deploy previews Private. `main` deploys to production;
   pull requests get previews.
 
@@ -195,17 +195,58 @@ no database/admin work is authorised by it.
   organisation — and keep keys in `.env.local` (placeholders only in
   `.env.example`).
 
-## Real listings (planning, 2026-11-26)
+## Real listings (2026-11-26; publishing built 2026-12-10)
 
 Read **`docs/real-listings-plan.md`** before any listings work: RedSP and MLS
 Costa facts, publication-rights check (provider agreement first), the full
 property story as the target for every listing (unsupported chapters omitted
 and listed in a gap report), supplied vs verified labelling, phases, blockers
-and costs. Nothing is implemented yet. Provider sample feeds (e.g. the RedSP
-trial feed) are for private compatibility tests only: never commit them or
-publish their properties. MLS Costa membership/feed access is unconfirmed
-until the user supplies it. Stay on the current Netlify plan; no further purchases or upgrades.
+and costs. Provider sample feeds (e.g. the RedSP trial feed) are for private
+compatibility tests only: never commit them or publish their properties.
+Stay on the current Netlify plan; no further purchases or upgrades.
 Enquiry retention is done by hand: **`docs/retention-procedure.md`**.
+
+**Live RedSP feed (2026-12-07):** RedSP (Zone 1) and paid MLS Costa access are
+issued. The feed link is a credential: only in git-ignored `.env.local`
+(`REDSP_FEED_URL`), never in Git, logs or chat. Daily private sync:
+`node scripts/listings/sync.mts run|status|select|approve|revoke|confirm-sold`
+(data in `.private/listings/redsp/`). Invalid or failed feeds change nothing;
+missing references become "withdrawn", never "sold" without a person.
+The sync reads the **REDSP v4 General Zone 1** feed (N references only, no SP;
+switched 2026-12-07). Publication gates: see "Publishing real homes" below.
+v4 coordinates mark the **development**, not the home: pin "Development (approx.)".
+Floor plans never identify the available unit until the developer confirms it.
+MLS instructions and set-up guide: `docs/mls-costa-feed-setup.md`; the MLS
+Costa feed link is in `.env.local` (`MLSCOSTA_FEED_URL`), same rules as RedSP.
+
+**Publishing real homes (built 2026-12-10).** Read **`docs/listings-publishing.md`**
+(runbook) before publishing. Set-up done 2026-12-10, with renewals (Netlify token
+expires 2027-12-10): `docs/listings-setup.md`.
+- **Permissions confirmed by Christian on 2026-12-09** ("I have all permissions
+  I need"): `realListings.publish` is on and the MLS "own CRM" question is
+  closed. Do not ask again. Per-home blockers (developer website restriction or
+  contract, missing energy rating, review flags) are resolved with the
+  developer or listing agency, and their written answer is recorded in the
+  overlay `clearances`. Never edit supplied facts.
+- Flow: refs from Christian → `sync.mts run` → `publish.mts check REF…` (gate
+  report, who to contact) → story + preview → his review → `sync.mts approve
+  --by` → `publish.mts publish REF… --to live --yes` (one production build) →
+  check the live page.
+- Records and our re-encoded photos live in the private Netlify Blobs stores
+  `listings` (live) and `listings-preview`, never in Git.
+  `netlify/plugins/published-listings` copies them before each build into the
+  git-ignored `.published/` and `public/listing-media/`. Pages:
+  `/[lang]/properties/<type>-<town>-<ref>` (indexable, in the sitemap), built by
+  `src/lib/listings/view.ts`, the same builder as the private preview.
+- Daily check (05:00 UTC, `netlify/functions/listings-check*`): rules in
+  `scripts/listings/lib/daily.mts`; tests `npm run test:listings`; e-mail
+  alerts. Secrets live only in Netlify Keys and secrets (secret, production
+  values only; the Google app password is there and nowhere else) and
+  `.env.local` (`NETLIFY_AUTH_TOKEN`, `NETLIFY_SITE_ID`, `LISTINGS_BUILD_HOOK`):
+  never print them. Christian pastes secrets into websites; Claude only
+  prepares the clipboard from `.env.local`.
+- At the first real publication, set `demoListings.enabled` to false in the
+  same release.
 
 **Private listing previews (Phase 1, 2026-11-26):** provider data, downloaded
 photos and our overlays live only in the git-ignored `/.private/listings/`
@@ -214,9 +255,9 @@ photos and our overlays live only in the git-ignored `/.private/listings/`
 (writes `stories.json` and an internal `gap-report.md`). Preview routes use the
 `.preview.tsx` / `.preview.ts` extensions, which `next.config.ts` enables only
 on the local dev server, so they never exist in a production build
-(`/[lang]/preview/<slug>`, photos via `/preview-media/…`). Both demo and real
-listings render through `src/components/property/property-story.tsx`; types in
-`src/lib/listings/types.ts`.
+(`/[lang]/preview/<slug>`, photos via `/preview-media/…`). Real listings are
+built by `src/lib/listings/view.ts` (preview and public alike) into
+`ImmersiveStory` or `PropertyStory`; types in `src/lib/listings/types.ts`.
 
 ## Area maps and verified places (2026-11-26)
 
@@ -259,8 +300,8 @@ listings render through `src/components/property/property-story.tsx`; types in
 
 ## Later stages (do not implement yet)
 
-Real listings via CRM / property feeds, enquiry handling, database, admin
-dashboard, AIVENA integration, German.
+Enquiry handling, database, admin dashboard, AIVENA integration, German.
+(Real listings from the provider feeds are built: see "Publishing real homes".)
 
 ## Confirmed decisions
 

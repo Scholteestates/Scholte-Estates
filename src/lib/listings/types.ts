@@ -59,6 +59,14 @@ export interface SuppliedListing {
   province: string;
   locationDetail?: string;
   coordinates?: { lat: number; lng: number };
+  /**
+   * What the coordinates identify. RedSP gives one point per development
+   * (every listing of a development shares it), so "development"; "unknown"
+   * when the feed format says nothing. Only "exact" may be shown as the home.
+   */
+  locationPrecision?: "exact" | "development" | "unknown";
+  /** Supplied street address (RedSP v4). "sn" = sin número (no street number). */
+  address?: { street?: string; number?: string; postalCode?: string };
   priceEur: number;
   bedrooms: number;
   bathrooms: number;
@@ -78,6 +86,70 @@ export interface SuppliedListing {
   images: SuppliedImage[];
   /** Data the feed does not provide (VAT, completion date, availability…). */
   notSupplied: string[];
+  /** Feed format the listing was read from. */
+  feedFormat?: "kyero-v3" | "redsp-v3" | "redsp-v4";
+  /**
+   * RedSP marketing class from the reference prefix: N = general marketing,
+   * SP = "Special" developer with publication restrictions.
+   */
+  marketing?: "general" | "special";
+  /**
+   * Per-listing publication restrictions (RedSP v4 `<restrictions>`).
+   * `null` = not in this feed format (Kyero v3): unknown, so never publishable.
+   */
+  restrictions?: ListingRestrictions | null;
+  /** RedSP v4: "from" price is the cheapest available unit of this type; `priceToEur` the most expensive. */
+  priceToEur?: number;
+  /** RedSP v4 completion data (absent in Kyero v3). */
+  delivery?: { date?: string; monthsAfterReservation?: number; keyReady?: boolean; offPlan?: boolean; showHouse?: boolean };
+  developmentRef?: string;
+}
+
+export interface ListingRestrictions {
+  /** A contract with the developer is required before marketing. */
+  mandatoryContract: boolean;
+  /** Not allowed on our own website. */
+  website: boolean;
+  nationalPortals: boolean;
+  internationalPortals: boolean;
+  socialNetworks: boolean;
+  /** Only buyers not resident in Spain. */
+  onlyInternationalClients: boolean;
+}
+
+/** Our catalogue state per provider reference (private; kept across feed runs). */
+export interface CatalogueEntry {
+  ref: string;
+  provider: Provider;
+  /** active = in the last valid feed; withdrawn = missing from a valid feed (not proven sold); sold = confirmed by a person. */
+  status: "active" | "withdrawn" | "sold";
+  firstSeen: string;
+  lastSeen: string;
+  missingSince?: string;
+  soldConfirmed?: { by: string; at: string; note: string };
+  marketing: "general" | "special";
+  town: string;
+  priceEur: number;
+  updatedAt: string;
+  /** Hash of the supplier facts we publish; a change suspends approval. */
+  factsHash: string;
+  history: { at: string; event: string }[];
+}
+
+export interface Approval {
+  ref: string;
+  approvedBy: string;
+  approvedAt: string;
+  /** factsHash at approval time; approval lapses when the supplier facts change. */
+  factsHash: string;
+}
+
+/** Why a listing may or may not be published, computed from all gates. */
+export interface Eligibility {
+  publishable: boolean;
+  blockers: string[];
+  /** Not blocking: things to do before sending the home to a client. */
+  reminders?: string[];
 }
 
 export type PhotoRoom =
@@ -89,7 +161,11 @@ export type PhotoRoom =
   | "terrace"
   | "garden"
   | "communal"
+  /** A private pool, indoors or out. */
+  | "pool"
   | "view"
+  /** Aerial or wider-area image (not a view from the home). */
+  | "context"
   | "floorplan"
   | "other";
 
@@ -102,10 +178,19 @@ export interface PhotoClassification {
   origin: PhotoOrigin;
   /** True when the image shows a show home / another unit of the development. */
   otherUnit?: boolean;
+  /**
+   * True when the image shows a home the builder completed elsewhere (e.g. a
+   * self-build model that is not built yet): never this home.
+   */
+  builderHome?: boolean;
+  /** Set to leave a supplied image out of the story and gallery (tilted, duplicate…); listed in the gap report. */
+  omitReason?: string;
   /** True for a drawing (e.g. floor plan) the feed does not link to this exact unit: shown as an example only. */
   example?: boolean;
   alt: Text;
   caption: Text;
+  /** Precise subject name for the gallery and viewer ("Upper gallery", "Staircase"); defaults to the room label. */
+  label?: Text;
 }
 
 export type ChapterKind = "living" | "kitchen" | "bedroom" | "bathroom" | "outdoor";
@@ -146,8 +231,115 @@ export interface ListingOverlay {
   area?: { heading: Text; body: Text; places: VerifiedPlace[] };
   /** Supplied distances we hold back (e.g. contradicted elsewhere in the feed). */
   withheldDistances?: { key: string; reason: string }[];
+  /** Replaces the generic "from price" note when it does not fit (e.g. a self-build package). */
+  priceNote?: Text;
+  /**
+   * Immersive story (2026-12-07 direction): a full-height opening image with a
+   * short headline, then a composed sequence of scenes. When present, the
+   * preview renders ImmersiveStory instead of the chapter template.
+   */
+  hero?: { image: number; headline: Text; lead?: Text; /** "framed" for small supplied photos that would look soft full-width. */ layout?: "full" | "framed" | "cover" | "editorial" };
+  /** Private review only (never shown publicly): the listing agency and its own reference (MLS Costa "Agents Ref"). */
+  listingAgency?: { name: string; agentRef?: string };
+  scenes?: OverlayScene[];
+  /** Curated gallery order (photo ids); images not listed follow in feed order. */
+  galleryOrder?: number[];
+  /** Questions still open for the buyer, shown with the facts (e.g. what the price includes). */
+  openQuestions?: Text[];
+  /** One plain public note on the particulars, shown with the facts (replaces a public list of open questions). */
+  particulars?: Text;
+  /** Checks still open with the listing agency: private review panel only, never on the page. */
+  privateChecks?: Text[];
+  /** Larger gallery thumbnails (four columns) for a home with few, rich photos. */
+  galleryLarge?: boolean;
   notes?: string[];
+  /** Public web address (slug), fixed at first publication; derived from type, town and reference when absent. */
+  slug?: string;
+  /** Listed first among the homes on the home page and in the property list. */
+  featured?: boolean;
+  /**
+   * Review flags a person has checked and cleared, with how (e.g. "not a
+   * duplicate: other unit of the same development"). A new build in the MLS
+   * resale network can never be cleared.
+   */
+  flagsCleared?: { kind: string; note: string; by: string; at: string }[];
+  /** Leave the supplied description off the page (e.g. it carries another agency's contact details). */
+  hideSuppliedDescription?: boolean;
+  /**
+   * Feed blockers resolved in writing with the developer or the listing agency
+   * (docs/listings-publishing.md, "Who to contact"). Recorded by a person from
+   * a written answer; never inferred. A new build in the MLS resale network
+   * cannot be cleared.
+   */
+  clearances?: {
+    /** Written permission to show the home on our website although the feed restricts it. */
+    website?: Clearance;
+    /** The developer's collaboration contract is signed (RedSP "mandatory contract"). */
+    contract?: Clearance;
+    /** Energy rating confirmed by the developer or listing agency when the feed has none. */
+    energy?: Clearance & { consumption: string; emissions: string };
+  };
 }
+
+/** Who confirmed what in writing, and when. */
+export interface Clearance {
+  note: string;
+  by: string;
+  at: string;
+}
+
+/** Clearances as kept with a published home: dates only, no notes. */
+export interface PublicClearances {
+  website?: string;
+  contract?: string;
+  energy?: { consumption: string; emissions: string; at: string };
+}
+
+/** Background of a scene: our ivory, the darker forest green or the logo beige. */
+export type SceneTone = "ivory" | "forest" | "beige";
+
+type SceneBase = {
+  id?: string;
+  tone: SceneTone;
+  /** Small eyebrow above the heading. */
+  label?: Text;
+  /** Name in the sticky chapter index; scenes without it are not listed. */
+  nav?: Text;
+};
+
+/** Part of an image, as fractions of its width and height (e.g. one drawing on a plan sheet). */
+export type ImageCrop = { x: number; y: number; w: number; h: number };
+
+/** One composed block of the immersive story. Images are photo ids from the classification. */
+export type OverlayScene =
+  /** Opening statement with a few short reasons to explore. */
+  | (SceneBase & { kind: "intro"; heading: Text; body: Text; note?: Text; reasons: { title: Text; text: Text }[] })
+  /** One room explained: a wide orientation image, a passage, then two supporting images. */
+  | (SceneBase & { kind: "spread"; image: number; heading: Text; body: Text; note?: Text; supports: { image: number; text: Text }[]; planLink?: boolean })
+  /** A short statement in large type. "{img}" in the text places a small inline photo (image). */
+  | (SceneBase & { kind: "statement"; text: Text; note?: Text; image?: number })
+  /** Magazine spread: one photo across the full width and most of the screen height, a short passage over it and an optional smaller inset photo. */
+  | (SceneBase & { kind: "bleed"; image: number; heading: Text; body?: Text; align?: "left" | "right"; inset?: number })
+  /** Several photos floating at different sizes around a large heading. */
+  | (SceneBase & { kind: "collage"; heading: Text; body?: Text; images: number[] })
+  /** Close-ups cropped from the supplied photos (tiles, iron, stone), each with a short line. The full photo opens in the viewer. */
+  | (SceneBase & { kind: "materials"; heading: Text; body?: Text; note?: Text; items: { image: number; crop: ImageCrop; text: Text }[] })
+  /** One full-width image with an optional short passage beside or over it. */
+  | (SceneBase & { kind: "wide"; image: number; heading?: Text; body?: Text; textSide?: "left" | "right" })
+  /** Two images of different sizes with a short passage. */
+  | (SceneBase & { kind: "pair"; images: [number, number]; heading?: Text; body?: Text })
+  /** A row of close details, each with its own short line. */
+  | (SceneBase & { kind: "details"; heading?: Text; body?: Text; items: { image: number; title?: Text; text: Text }[] })
+  /** One photograph at its natural proportions with the text beside it on a plain field, and an optional second view under the text. */
+  | (SceneBase & { kind: "feature"; image: number; heading: Text; body: Text; note?: Text; second?: number; side?: "left" | "right" })
+  /** Sticky image sequence: the image changes as short passages scroll past. */
+  | (SceneBase & { kind: "sequence"; heading?: Text; steps: { image: number; heading: Text; body: Text }[] })
+  /** One large figure (e.g. a terrace area) with a short passage and an optional image. */
+  | (SceneBase & { kind: "figure"; value: string; unit: Text; heading: Text; body: Text; image?: number; imageCrop?: ImageCrop; imageCaption?: Text; planLink?: boolean })
+  /** A floor plan with its measurements (example plans stay labelled). */
+  | (SceneBase & { kind: "plan"; image: number; heading: Text; body: Text; rows: { label: Text; value: string }[]; note?: Text })
+  /** Where the verified area map goes. */
+  | (SceneBase & { kind: "area" });
 
 export interface Gap {
   area: "photos" | "chapters" | "facts" | "text" | "area" | "licence" | "consistency";
@@ -160,4 +352,97 @@ export interface BuiltListing {
   overlay: ListingOverlay;
   gaps: Gap[];
   builtAt: string;
+  /** Catalogue state, review flags and the publication gate (private review only). */
+  catalogue?: CatalogueEntry;
+  reviewFlags?: { kind: string; message: string }[];
+  approval?: Approval;
+  eligibility?: Eligibility;
+}
+
+// ---------------------------------------------------------------- published listings
+
+/**
+ * Supplied facts a public page may show: a whitelist. Never the address,
+ * provider ids, licence text, feed names or provider photo links.
+ */
+export type PublicSupplied = Pick<
+  SuppliedListing,
+  | "condition"
+  | "type"
+  | "typeSupplied"
+  | "town"
+  | "province"
+  | "locationDetail"
+  | "coordinates"
+  | "locationPrecision"
+  | "priceEur"
+  | "priceToEur"
+  | "bedrooms"
+  | "bathrooms"
+  | "builtM2"
+  | "usefulM2"
+  | "plotM2"
+  | "terraceM2"
+  | "pool"
+  | "parkingSpaces"
+  | "energy"
+  | "description"
+  | "features"
+  | "distances"
+  | "delivery"
+  | "feedFormat"
+> & {
+  source: Pick<ListingSource, "provider" | "providerRef" | "updatedAt">;
+  /** Our published copies only (see PublishedMedia). */
+  images: { id: number; file: string }[];
+};
+
+/**
+ * Our story as published: every private field removed by name
+ * (scripts/listings/lib/public.mts PRIVATE_OVERLAY_KEYS: listing agency, notes,
+ * private checks, cleared-flag notes, slug, internal classifier names, omitted
+ * photos and the reasons for withheld distances). Keep both lists in step.
+ */
+export type PublicOverlay = Omit<ListingOverlay, "listingAgency" | "notes" | "privateChecks" | "flagsCleared" | "clearances" | "area" | "slug" | "classification" | "withheldDistances"> & {
+  classification: { reviewedBy: string | null; photos: PhotoClassification[] };
+  withheldDistances?: { key: string }[];
+};
+
+/** One published photo: our re-encoded copy (metadata stripped), served from /listing-media/<slug>/<file>. */
+export interface PublishedMedia {
+  /** Photo id from the feed, as used by the overlay. */
+  id: number;
+  file: string;
+  width: number;
+  height: number;
+  bytes: number;
+  sha256: string;
+}
+
+/**
+ * A home on the public website. Stored privately on Netlify (Blobs, never in
+ * Git) by `scripts/listings/publish.mts` after approval, read by every build
+ * (`scripts/listings/fetch-published.mjs`) and kept current by the daily check.
+ */
+export interface PublishedListing {
+  schema: 1;
+  slug: string;
+  provider: Provider;
+  ref: string;
+  publishedAt: string;
+  approvedBy: string;
+  approvedAt: string;
+  /** Supplier facts hash at approval (scripts/listings/lib/feed.mts factsHash). */
+  approvedFactsHash: string;
+  /** Last change to this record: publication, re-publication or a daily supplier update. */
+  updatedAt: string;
+  /** Last daily check that found the listing in a valid feed and still allowed. */
+  checkedAt: string;
+  /** Supplier facts changed after approval (applied as supplied): a person re-reads the story. */
+  needsReview?: { since: string; changes: string[] };
+  /** Feed blockers resolved in writing (dates only); the daily check honours them. */
+  clearances?: PublicClearances;
+  supplied: PublicSupplied;
+  overlay: PublicOverlay;
+  media: PublishedMedia[];
 }

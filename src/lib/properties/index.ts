@@ -1,17 +1,19 @@
 import { demoListings } from "@/config/features";
+import { getPublishedProperties } from "@/lib/listings/published";
 import type { Property } from "./types";
 import demoData from "@/data/demo-properties.json";
 
 /**
- * Single entry point for property data. Today it serves the demo fixtures
- * (when enabled); later it will read from a CRM / property feed instead.
+ * Single entry point for property data: real homes published from the
+ * provider feeds (src/lib/listings/published.ts) first, then the demo fixtures
+ * while `demoListings.enabled` is on.
  */
 const demoProperties = demoData.properties as unknown as Property[];
 
 export const demoNotice = demoData.demoNotice;
 
 export function getAllProperties(): Property[] {
-  return demoListings.enabled ? demoProperties : [];
+  return [...getPublishedProperties(), ...(demoListings.enabled ? demoProperties : [])];
 }
 
 export const hasListings = () => getAllProperties().length > 0;
@@ -24,8 +26,9 @@ export function getNewBuildProperties(): Property[] {
   return getAllProperties().filter((p) => p.condition === "new-build");
 }
 
+/** A demo home by its address (real homes render through src/lib/listings/published.ts). */
 export function getPropertyBySlug(slug: string): Property | undefined {
-  return getAllProperties().find((p) => p.slug === slug);
+  return getAllProperties().find((p) => p.slug === slug && p.isDemo);
 }
 
 export function getRelatedProperties(property: Property, limit = 3): Property[] {
@@ -47,7 +50,8 @@ export function getHeroImages(limit = 3) {
   const preferred = ["SE-DEMO-002", "SE-DEMO-009", "SE-DEMO-003"];
   const all = getAllProperties();
   const picked = preferred.map((ref) => all.find((p) => p.reference === ref)).filter((p): p is Property => Boolean(p));
-  const rest = all.filter((p) => !picked.includes(p));
+  // Real homes appear in the hero only when marked featured (overlay.featured).
+  const rest = all.filter((p) => !picked.includes(p) && (p.isDemo || p.featured));
   return [...picked, ...rest].slice(0, limit).map((p) => p.images[0]).filter(Boolean);
 }
 

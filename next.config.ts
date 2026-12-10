@@ -7,6 +7,12 @@ const nextConfig = (phase: string): NextConfig => ({
   pageExtensions: phase === PHASE_DEVELOPMENT_SERVER ? ["tsx", "ts", "preview.tsx", "preview.ts"] : ["tsx", "ts"],
   cacheComponents: true,
   partialPrefetching: true,
+  // Published real homes (fetched before the build into the git-ignored
+  // .published folder) are read by server code; ship the file with every
+  // server route so a page rendered on request sees the same homes.
+  outputFileTracingIncludes: {
+    "/**": ["./.published/listings.json"],
+  },
   experimental: {
     // A single branded 404 for every unmatched URL (root layout is under [lang]).
     globalNotFound: true,

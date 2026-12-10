@@ -15,16 +15,11 @@
  * Runs on Node ≥ 23 (native type stripping); only Node built-ins are used.
  */
 import { mkdir, readFile, readdir, writeFile, stat } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type {
-  BuiltListing,
-  Gap,
-  ListingOverlay,
-  SuppliedDistance,
-  SuppliedListing,
-  Text,
-} from "../../src/lib/listings/types.ts";
+import type { Approval, BuiltListing, CatalogueEntry, Gap, ListingOverlay, SuppliedListing } from "../../src/lib/listings/types.ts";
+import { factsHash, normalise, readFeed, txt } from "./lib/feed.mts";
+import { eligibility, reviewFlags } from "./lib/review.mts";
 
 // ---------------------------------------------------------------- arguments
 
@@ -34,197 +29,14 @@ for (let i = 0; i < rest.length; i += 2) (args[rest[i].replace(/^--/, "")] ??= [
 const one = (k: string) => args[k]?.[0];
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
+/** Site-wide switch for real listings (src/config/features.ts → realListings.publish), read as text. */
+const publishSwitch = /realListings\s*=\s*\{\s*publish:\s*true/.test(readFileSync(path.join(repoRoot, "src/config/features.ts"), "utf8"));
+/** Verified area profile for a town (src/data/areas/<slug>.json), if any. */
+const areaFile = (town: string) => path.join(repoRoot, "src/data/areas", `${town.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "-")}.json`);
 const dir = path.resolve(one("dir") ?? "");
 if (!one("dir") || !dir.startsWith(path.join(repoRoot, ".private") + path.sep)) {
   console.error("--dir must be a folder inside the git-ignored .private/ directory");
   process.exit(1);
-}
-
-// ---------------------------------------------------------------- tiny XML reader (Kyero v3 is plain, attribute-light XML)
-
-type Node = { tag: string; attrs: Record<string, string>; children: Node[]; text: string };
-
-const decode = (s: string) =>
-  s
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, "&");
-
-function parseXml(xml: string): Node {
-  const root: Node = { tag: "#root", attrs: {}, children: [], text: "" };
-  const stack = [root];
-  const re = /<!\[CDATA\[([\s\S]*?)\]\]>|<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<(\/?)([\w:.-]+)([^>]*?)(\/?)>|([^<]+)/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(xml))) {
-    const top = stack[stack.length - 1];
-    if (m[1] !== undefined) top.text += m[1];
-    else if (m[6] !== undefined) top.text += decode(m[6]);
-    else if (m[3]) {
-      if (m[2] === "/") stack.pop();
-      else {
-        const attrs: Record<string, string> = {};
-        for (const a of m[4].matchAll(/([\w:.-]+)="([^"]*)"/g)) attrs[a[1]] = decode(a[2]);
-        const node: Node = { tag: m[3], attrs, children: [], text: "" };
-        top.children.push(node);
-        if (m[5] !== "/") stack.push(node);
-      }
-    }
-  }
-  return root;
-}
-
-const child = (n: Node | undefined, tag: string) => n?.children.find((c) => c.tag === tag);
-const all = (n: Node | undefined, tag: string) => n?.children.filter((c) => c.tag === tag) ?? [];
-const txt = (n: Node | undefined, tag: string) => child(n, tag)?.text.trim() ?? "";
-const num = (n: Node | undefined, tag: string) => {
-  const v = Number(txt(n, tag));
-  return Number.isFinite(v) && v > 0 ? v : undefined;
-};
-
-// ---------------------------------------------------------------- normalising
-
-const TYPES: Record<string, string> = {
-  apartment: "apartment",
-  bungalow: "bungalow",
-  villa: "villa",
-  "town house": "townhouse",
-  townhouse: "townhouse",
-  "quad house": "townhouse",
-  plot: "plot",
-};
-
-/** Kyero feature strings we can label in both languages. */
-const FEATURES: Record<string, Text> = {
-  "Communal Pool": { en: "Communal pool", es: "Piscina comunitaria" },
-  "Private Pool": { en: "Private pool", es: "Piscina privada" },
-  Gated: { en: "Gated community", es: "Urbanización cerrada" },
-  Garden: { en: "Garden", es: "Jardín" },
-  BBQ: { en: "Barbecue", es: "Barbacoa" },
-  Gym: { en: "Gym", es: "Gimnasio" },
-  Jacuzzi: { en: "Jacuzzi", es: "Jacuzzi" },
-  "Laundry Room": { en: "Laundry room", es: "Lavadero" },
-  "Elevator/Lift": { en: "Lift", es: "Ascensor" },
-  "Storage / Trastero": { en: "Storage room", es: "Trastero" },
-  "Key Ready": { en: "Ready to move in", es: "Llave en mano" },
-  "Parking - Space": { en: "Parking space", es: "Plaza de aparcamiento" },
-  "Parking - Space - Garage - Double Garage": { en: "Double garage", es: "Garaje doble" },
-  "Air Conditioning: Pre-Installed": { en: "Air conditioning pre-installed", es: "Preinstalación de aire acondicionado" },
-  "Air Conditioning: Yes": { en: "Air conditioning", es: "Aire acondicionado" },
-  "Heating: Yes": { en: "Heating", es: "Calefacción" },
-  "Solarium: Yes": { en: "Solarium", es: "Solárium" },
-  "Views: Sea": { en: "Sea views", es: "Vistas al mar" },
-  "Near Schools": { en: "Near schools", es: "Cerca de colegios" },
-  "Near Bus Route": { en: "Near a bus route", es: "Cerca de una línea de autobús" },
-  "Near Childrens Parks": { en: "Near children's parks", es: "Cerca de parques infantiles" },
-  "Near Commercial Center": { en: "Near a shopping centre", es: "Cerca de un centro comercial" },
-  "Near Golf / Golf Resort Property": { en: "Near golf", es: "Cerca de golf" },
-  "Near Train Station": { en: "Near a train station", es: "Cerca de una estación de tren" },
-  "Near Tram Stop": { en: "Near a tram stop", es: "Cerca de una parada de tranvía" },
-  "Near Trees": { en: "Near trees", es: "Cerca de zonas arboladas" },
-  "Location: Rural, Urbanisation": { en: "Rural setting, residential development", es: "Entorno rural, urbanización" },
-  "Location: Coastal, Urbanisation": { en: "Coastal setting, residential development", es: "Entorno costero, urbanización" },
-};
-
-const DISTANCE_LABELS: Record<string, Text> = {
-  beach: { en: "Beach", es: "Playa" },
-  shops: { en: "Shops", es: "Tiendas" },
-  airport: { en: "Airport", es: "Aeropuerto" },
-};
-
-function paragraphs(raw: string): string[] {
-  return decode(raw)
-    .replace(/\r\n?/g, "\n")
-    .split(/\n+/)
-    .map((l) => l.trim())
-    .filter(Boolean);
-}
-
-function normalise(p: Node, feedName: string, readAt: string): SuppliedListing {
-  const ref = txt(p, "ref");
-  const features: Text[] = [];
-  const untranslated: string[] = [];
-  const distances: SuppliedDistance[] = [];
-  let terraceM2: number | undefined;
-  let usefulM2: number | undefined;
-  let parkingSpaces: number | undefined;
-
-  for (const f of all(child(p, "features"), "feature").map((n) => n.text.trim())) {
-    let m: RegExpMatchArray | null;
-    if ((m = f.match(/^(\w+): ([\d.]+) Meters$/))) {
-      const key = m[1].toLowerCase();
-      distances.push({ key, label: DISTANCE_LABELS[key] ?? { en: m[1], es: m[1] }, metres: Number(m[2]) });
-    } else if ((m = f.match(/^Terrace: ([\d.]+) Msq\.$/))) terraceM2 = Number(m[1]);
-    else if ((m = f.match(/^Useable Build Space: ([\d.]+) Msq\.$/))) usefulM2 = Number(m[1]);
-    else if ((m = f.match(/^Number of Parking Spaces: (\d+)$/))) parkingSpaces = Number(m[1]);
-    else if (/^(Double Bedrooms|Toilet): \d+$/.test(f)) continue; // already covered by beds/baths
-    else if (FEATURES[f]) features.push(FEATURES[f]);
-    else untranslated.push(f);
-  }
-
-  const description: SuppliedListing["description"] = {};
-  for (const lang of ["en", "es"] as const) {
-    const raw = txt(child(p, "desc"), lang);
-    if (raw) description[lang] = paragraphs(raw);
-  }
-
-  const typeSupplied = txt(p, "type");
-  const poolFlag = txt(p, "pool") === "1";
-  const pool = features.some((f) => f.en === "Private pool")
-    ? "private"
-    : features.some((f) => f.en === "Communal pool")
-      ? "communal"
-      : poolFlag
-        ? "communal"
-        : "none";
-
-  const lat = Number(txt(child(p, "location"), "latitude"));
-  const lng = Number(txt(child(p, "location"), "longitude"));
-  const consumption = txt(child(p, "energy_rating"), "consumption");
-  const emissions = txt(child(p, "energy_rating"), "emissions");
-
-  return {
-    source: {
-      provider: "redsp",
-      providerRef: ref,
-      providerId: txt(p, "id"),
-      updatedAt: txt(p, "date"),
-      feedReadAt: readAt,
-      feedName,
-      licence: null,
-    },
-    condition: txt(p, "new_build") === "1" ? "new-build" : "resale",
-    type: TYPES[typeSupplied.toLowerCase()] ?? "other",
-    typeSupplied,
-    town: txt(p, "town"),
-    province: txt(p, "province"),
-    locationDetail: txt(p, "location_detail") || undefined,
-    coordinates: Number.isFinite(lat) && Number.isFinite(lng) && lat && lng ? { lat, lng } : undefined,
-    priceEur: Number(txt(p, "price")),
-    bedrooms: Number(txt(p, "beds")),
-    bathrooms: Number(txt(p, "baths")),
-    builtM2: num(child(p, "surface_area"), "built"),
-    plotM2: num(child(p, "surface_area"), "plot"),
-    usefulM2,
-    terraceM2,
-    pool,
-    parkingSpaces,
-    energy: consumption || emissions ? { consumption, emissions } : undefined,
-    description,
-    features,
-    untranslatedFeatures: untranslated,
-    distances,
-    images: all(child(p, "images"), "image").map((img, i) => ({
-      id: Number(img.attrs.id ?? i + 1),
-      url: txt(img, "url"),
-      tags: txt(img, "tags") ? txt(img, "tags").split(/[,\s]+/).filter(Boolean) : [],
-    })),
-    // Kyero v3 has no fields for these; they must come from the provider.
-    notSupplied: ["vatIncluded", "completionDate", "availability", "developmentName", "floorLevel"],
-  };
 }
 
 // ---------------------------------------------------------------- import
@@ -233,16 +45,15 @@ async function runImport() {
   const feed = one("feed");
   const refs = args.ref ?? [];
   if (!feed || !refs.length) throw new Error("import needs --feed <file> and at least one --ref");
-  const xml = await readFile(feed, "utf8");
-  const root = parseXml(xml);
-  const props = all(child(root, "root"), "property");
+  const parsed = readFeed(await readFile(feed, "utf8"));
+  const props = parsed.properties;
   const readAt = (await stat(feed)).mtime.toISOString();
   const feedName = one("feed-name") ?? "RedSP public trial feed (Kyero v3)";
 
   for (const ref of refs) {
     const node = props.find((p) => txt(p, "ref") === ref);
     if (!node) throw new Error(`reference ${ref} not in feed`);
-    const listing = normalise(node, feedName, readAt);
+    const listing = normalise(node, parsed.format, feedName, readAt);
 
     const imgDir = path.join(dir, "images", ref);
     await mkdir(imgDir, { recursive: true });
@@ -270,7 +81,7 @@ const ROOM_TO_CHAPTER: Record<string, string[]> = {
   kitchen: ["kitchen", "living"],
   bedroom: ["bedroom"],
   bathroom: ["bathroom"],
-  outdoor: ["terrace", "garden", "communal", "exterior", "view"],
+  outdoor: ["terrace", "garden", "communal", "pool", "exterior", "view"],
 };
 
 function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
@@ -286,10 +97,13 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
   if (unclear.length) gaps.push({ area: "photos", message: `Photo or render unclear for images ${unclear.join(", ")}: ask the provider; labelled "may be a computer-generated image" meanwhile.` });
   const examples = o.classification.photos.filter((c) => c.example).map((c) => c.id);
   if (examples.length) gaps.push({ area: "consistency", message: `Drawing(s) ${examples.join(", ")} not linked to this unit by the feed: shown as an example; unit number, floor level and room sizes from it stay provisional until the provider confirms.` });
-  const others = o.classification.photos.filter((c) => c.otherUnit).map((c) => c.id);
+  const builder = o.classification.photos.filter((c) => c.builderHome).map((c) => c.id);
+  if (builder.length) gaps.push({ area: "photos", message: `Images ${builder.join(", ")} are photographs of a villa the builder completed elsewhere, not this home (not built yet); labelled "Completed example". Ask the builder where it is and which model it is.` });
+  for (const c of o.classification.photos.filter((c) => c.omitReason)) gaps.push({ area: "photos", message: `Image ${c.id} left out of the story and gallery: ${c.omitReason}` });
+  const others = o.classification.photos.filter((c) => c.otherUnit && c.origin !== "render" && !c.builderHome).map((c) => c.id);
   if (others.length) gaps.push({ area: "photos", message: `Images ${others.join(", ")} appear to show other units or the wider development, not necessarily this home; labelled as such.` });
 
-  for (const kind of ["living", "kitchen", "bedroom", "bathroom", "outdoor"] as const) {
+  for (const kind of o.scenes ? [] : (["living", "kitchen", "bedroom", "bathroom", "outdoor"] as const)) {
     const chapter = o.chapters.find((c) => c.kind === kind);
     if (!chapter) {
       const candidates = o.classification.photos.filter((c) => ROOM_TO_CHAPTER[kind].includes(c.room));
@@ -306,7 +120,13 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
     }
   }
 
-  if (!o.area) gaps.push({ area: "area", message: "No verified area chapter yet: nearby places, distances and travel times still to be checked by Scholte Estates. Chapter omitted." });
+  if (!o.area) {
+    const f = areaFile(s.town);
+    const profile = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as { places: unknown[]; approval?: { approvedBy?: string | null } }) : null;
+    if (!profile) gaps.push({ area: "area", message: `No verified area profile for ${s.town} yet: research and approve its places first (area-places skill). Area chapter omitted.` });
+    else if (!profile.approval?.approvedBy) gaps.push({ area: "area", message: `Area profile for ${s.town} exists but is not approved: shown on the local preview only.` });
+    else if (profile.places.length < 8) gaps.push({ area: "area", message: `Area profile for ${s.town} is approved but thin (${profile.places.length} places).` });
+  }
 
   if (!s.description.en) gaps.push({ area: "text", message: "No English description supplied." });
   if (!s.description.es) gaps.push({ area: "text", message: "No Spanish description supplied." });
@@ -316,10 +136,21 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
     vatIncluded: "whether the price includes VAT (IVA) and other taxes",
     completionDate: "completion / delivery date",
     availability: "availability of this unit",
+    unitAvailability: "which exact unit is offered and whether it is still available (the feed lists a type of home in a development)",
+    publicationRestrictions: "the developer's publication restrictions (website, portals, social media, contract): not in Kyero v3",
     developmentName: "development name",
     floorLevel: "floor level (ground floor or top floor)",
+    listingAgency: "the listing agency and its Agents Ref (Kyero V3 carries only the MLS System Ref): record them in the overlay",
+    yearBuilt: "year of construction",
   };
-  for (const k of s.notSupplied) gaps.push({ area: "facts", message: `Not in the feed: ${nice[k] ?? k}.` });
+  if (s.locationPrecision !== "exact")
+    gaps.push({ area: "facts", message: s.locationPrecision === "development"
+      ? `Map point is the development's, not the home's (RedSP gives one point per development${s.developmentRef ? `, ${s.developmentRef}` : ""}). Pin labelled "Development (approx.)"; distances are from that point. Ask the developer for the home's plot/unit location if an exact pin is wanted.`
+      : "Unknown what the map point identifies (home, development or area): pin treated as approximate." });
+  if (s.address?.street) gaps.push({ area: "facts", message: `Supplied address: ${s.address.street}${s.address.number ? ` ${s.address.number}` : " (no street number)"}${s.address.postalCode ? `, ${s.address.postalCode}` : ""}. Internal only; not shown on the page.` });
+  if (s.feedFormat === "redsp-v4" && !s.priceToEur) gaps.push({ area: "facts", message: "No 'price to' supplied (0 in the feed): unknown whether other homes of this type cost more." });
+  if (s.delivery?.date) gaps.push({ area: "facts", message: `Delivery date supplied: ${s.delivery.date}${s.delivery.keyReady ? " (some units key-ready)" : ""}${s.delivery.offPlan ? " (off-plan purchase possible)" : ""}${s.delivery.showHouse ? " (show house to view)" : ""}. Shown as the supplier's estimate; RedSP fills a date for every listing, including past dates for key-ready homes, so confirm with the developer.` });
+  for (const k of s.notSupplied.filter((k) => !(k === "listingAgency" && o.listingAgency))) gaps.push({ area: "facts", message: `Not in the feed: ${nice[k] ?? k}.` });
   if (!s.energy) gaps.push({ area: "facts", message: "No energy rating supplied (required in advertising, RD 390/2021). Do not publish without it." });
   if (!s.plotM2 && s.type !== "apartment") gaps.push({ area: "facts", message: "Plot size not supplied (feed value 0)." });
 
@@ -331,6 +162,10 @@ function gapsFor(s: SuppliedListing, o: ListingOverlay): Gap[] {
 async function runBuild() {
   const suppliedDir = path.join(dir, "supplied");
   const built: BuiltListing[] = [];
+  const readOpt = async <T,>(f: string, fallback: T): Promise<T> => (existsSync(path.join(dir, f)) ? (JSON.parse(await readFile(path.join(dir, f), "utf8")) as T) : fallback);
+  const catalogue = await readOpt<{ entries?: Record<string, CatalogueEntry> } | null>("catalogue.json", null);
+  const approvals = await readOpt<Record<string, Approval>>("approvals.json", {});
+  const review = await readOpt<Record<string, { flags?: unknown }>>("review.json", {});
   for (const f of (await readdir(suppliedDir)).filter((f) => f.endsWith(".json"))) {
     const s: SuppliedListing = JSON.parse(await readFile(path.join(suppliedDir, f), "utf8"));
     const overlayFile = path.join(dir, "overlays", f);
@@ -339,12 +174,20 @@ async function runBuild() {
       continue;
     }
     const o: ListingOverlay = JSON.parse(await readFile(overlayFile, "utf8"));
+    const ref = s.source.providerRef;
+    const entry = catalogue?.entries?.[ref];
+    const approval = approvals[ref];
+    const flags = (review[ref]?.flags as ReturnType<typeof reviewFlags> | undefined) ?? reviewFlags(s);
     built.push({
-      slug: `${s.source.provider}-${s.source.providerRef.toLowerCase()}`,
+      slug: `${s.source.provider}-${ref.toLowerCase()}`,
       supplied: s,
       overlay: o,
       gaps: gapsFor(s, o),
       builtAt: new Date().toISOString(),
+      catalogue: entry,
+      reviewFlags: flags,
+      approval,
+      eligibility: eligibility(s, entry, approval, factsHash(s), flags, publishSwitch, o),
     });
   }
   await writeFile(path.join(dir, "stories.json"), JSON.stringify(built, null, 2));
@@ -353,6 +196,7 @@ async function runBuild() {
   for (const b of built) {
     lines.push(`## ${b.supplied.source.providerRef} · ${b.overlay.name.en}`, "");
     lines.push(`Source: ${b.supplied.source.feedName}, listing updated ${b.supplied.source.updatedAt}. Built ${b.builtAt}.`, "");
+    if (b.eligibility) lines.push(`**Publication:** ${b.eligibility.publishable ? "allowed" : "blocked"}`, "", ...b.eligibility.blockers.map((x) => `- ${x}`), ...(b.eligibility.reminders ?? []).map((x) => `- Reminder: ${x}`), "");
     const chapters = b.overlay.chapters.map((c) => c.kind).join(", ") || "none";
     lines.push(`Chapters shown: arrival, ${chapters}, facts, gallery (${b.supplied.images.length} images).`, "");
     for (const area of ["licence", "facts", "photos", "chapters", "area", "text", "consistency"] as const) {

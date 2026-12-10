@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Sticky chapter index for a property story.
@@ -13,10 +13,16 @@ export function StoryNav({
   label,
   title,
   items,
+  action,
+  numbered = true,
 }: {
   label: string;
-  title: string;
+  /** Shown on wide screens; leave empty to keep the bar short. */
+  title?: string;
   items: { id: string; label: string }[];
+  /** A persistent action at the end of the bar (e.g. "Photos"). */
+  action?: ReactNode;
+  numbered?: boolean;
 }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   const list = useRef<HTMLUListElement>(null);
@@ -66,8 +72,8 @@ export function StoryNav({
       className="sticky top-[4.5rem] z-30 border-y border-ivory-300 bg-brand-beige/95 backdrop-blur-sm lg:top-20"
     >
       <div className="container-page flex items-center gap-8">
-        <p className="hidden shrink-0 font-serif text-xl text-forest-900 xl:block">{title}</p>
-        <ul ref={list} className="no-scrollbar -mx-1 flex flex-1 gap-1 overflow-x-auto xl:justify-end">
+        {title && <p className="hidden shrink-0 font-serif text-xl text-forest-900 xl:block">{title}</p>}
+        <ul ref={list} className={`no-scrollbar -mx-1 flex flex-1 gap-1 overflow-x-auto ${title ? "xl:justify-end" : ""}`}>
           {items.map((item, i) => {
             const on = item.id === active;
             return (
@@ -80,7 +86,7 @@ export function StoryNav({
                     on ? "text-forest-900" : "text-muted hover:text-forest-900"
                   }`}
                 >
-                  <span className="font-serif text-sm text-gold-600 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  {numbered && <span className="font-serif text-sm text-gold-600 tabular-nums">{String(i + 1).padStart(2, "0")}</span>}
                   {item.label}
                   <span
                     aria-hidden="true"
@@ -93,6 +99,7 @@ export function StoryNav({
             );
           })}
         </ul>
+        {action && <div className="shrink-0">{action}</div>}
       </div>
     </nav>
   );

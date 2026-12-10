@@ -1,10 +1,121 @@
-# Real listings: plan for RedSP and MLS Costa (updated 26 Nov 2026)
+# Real listings: plan for RedSP and MLS Costa (updated 7 Dec 2026)
 
 Status: **plan only.** Nothing is implemented. It replaces the ten demo homes with
 real inventory while keeping the property-story experience
 (`docs/website-direction.md` §4–5). Scholte Estates stays separate from AIVENA.
 Hosting is Netlify (the user moved to a paid plan on 26 Nov 2026 to switch off the badge); no further purchases or upgrades
 without the user's approval.
+
+## 0. Live subscription and private import (7 Dec 2026)
+
+**Status:** RedSP (Zone 1, Plan BASIC AGENCIA, signed 7 Dec 2026) and a paid MLS
+Costa account are issued. A private import of the real RedSP feed runs locally;
+**nothing is published.** Credentials and feed links live only in the git-ignored
+`.env.local`; provider data, photos and our stories only in `.private/listings/`.
+
+### What the RedSP contract says (read 7 Dec 2026)
+
+- The agency may advertise RedSP new-build products to its potential clients (§1).
+- No redistribution: feed links must never be shared and other agencies may not
+  copy the listings (§4).
+- **No modification of published prices or characteristics** (§4): our stories add
+  context and labels, never change supplied facts.
+- The agency must be legally constituted to intermediate (§4): publication waits
+  for the estate-agent registration.
+- No framing of or inline links into redsp.es (§7).
+- The contract's billing email is misspelled (`…@scholteestate.com`): ask RedSP to correct it.
+
+### Feed format: Kyero v3 (current) vs REDSP v4
+
+| Need | Kyero v3 (what we receive now) | REDSP v4 (spec V4.3) |
+| --- | --- | --- |
+| Publication restrictions | **None.** SP references (224 of 1,271) are known to be restricted, but not how | Per listing: website, developer contract, national/international portals, social media, international clients only |
+| Completion | Only a "Key Ready" feature on some listings | `delivery_date`, `months_to_deliver` (building may start only after a reservation), `key_ready`, `off_plan`, `show_house` |
+| Exact-unit availability | No | **No.** A listing is a *type* of home in a development; `price` is the cheapest available unit of that type, `price_to` the most expensive. The exact unit and its availability come from the developer |
+| VAT included? | No | No |
+| Useful area, terrace, distances | Parsed from feature strings | Dedicated fields |
+| Development | No | `development_ref` |
+
+**Done (7 Dec 2026):** the import now reads the **REDSP v4 General Zone 1** feed
+(link in `.env.local` as `REDSP_FEED_URL`; the earlier custom feed is kept there as
+`REDSP_CUSTOM_FEED_URL` for comparison only).
+
+### What the real v4 feeds contain (checked 7 Dec 2026)
+
+- **General Zone 1:** 1,047 listings, **all N references, no SP**. It is exactly the
+  N part of the custom v4 feed (1,271 = 1,047 N + 224 SP), with identical price,
+  bedrooms, bathrooms, development, delivery date, coordinates and restrictions.
+  The 224 SP references are now "withdrawn" in our catalogue (not marked sold).
+- **Restrictions block present on every listing.** The six flags v4 provides:
+  `mandatory_contract`, `website`, `national_portals`, `international_portals`,
+  `social_networks`, `only_intl_clients` (0 = no restriction, 1 = restricted).
+  In General Zone 1: `website` 0 on all; `mandatory_contract` 1 on 23;
+  `national_portals` 1 on 25; the other three 0. (In the custom feed the SP
+  listings carried most restrictions: 188 of 224 had at least one.)
+  The 23 contract listings stay blocked until a developer contract is recorded.
+- **Still unknown (not in v4):** commission and collaboration terms per developer;
+  photo and render rights beyond the contract; whether "website" covers only our own
+  site or also landing pages and ads; which exact unit is available; whether prices
+  include VAT; how quickly a sold unit disappears from the feed; whether a `0` means
+  "no restriction" or "not filled in" (spec says "no restriction").
+- **Coordinates mark the development, not the home.** All 308 developments with more
+  than one listing share a single point; addresses are often a street corner with
+  "sn" (no number). Our maps label the pin "Development (approx.)" and measure
+  distances from that point. An exact pin needs the plot/unit from the developer.
+- **Delivery data:** a `delivery_date` is filled for every listing, including past
+  dates (back to 2010) for key-ready homes, so it is shown only as "supplier's
+  estimate, to be confirmed". `months_to_deliver` is 0 for 1,101 listings (= not
+  given). `key_ready` means some units of that type are ready, "maybe not the price
+  advertised" (spec).
+- **`price_to` is 0 on every listing:** treated as not supplied. `price` stays a
+  "from" price.
+- **Floor plans:** a plan may show a specific unit number, but the feed never says
+  which unit is available. Plans are labelled "Example plan" and are not described
+  as the available unit until the developer confirms it.
+
+### Daily import and safety
+
+`node scripts/listings/sync.mts run` (daily) downloads the feed with the private
+link, validates it and only then reconciles:
+
+- **Rejected without any change** (logged): download error, empty or non-XML file,
+  fewer than 100 listings, under 70% of the last valid count, more than 5% of
+  listings without reference/price/photos, duplicate references, or more than 30%
+  of active listings disappearing at once (needs a manual `--accept-large-change`).
+- After a **valid** feed, a missing reference becomes **withdrawn** (out of active
+  marketing), never "sold". It returns automatically if it reappears. "Sold" only
+  with `confirm-sold --by --note` by a person.
+- Supplier data is refreshed; our stories (overlays) are never overwritten.
+- **Manual approval** (`approve --ref --by`) is required, and lapses automatically
+  when the supplier changes price or facts.
+- Publication gate (all must pass): site-wide switch on (`realListings.publish`),
+  active in the feed, restrictions known and allowing our website, no developer
+  contract still missing, energy rating present, approved, no open review flags.
+
+Tested with failed, empty, invalid, too-small and partly-dropped feeds.
+
+### Publishing and unattended daily updates (built 2026-12-10)
+
+Christian confirmed on 2026-12-09 that the agency has every permission it needs
+to publish; `realListings.publish` is on. Publication, the gates, the daily check
+of published homes (Netlify scheduled + background function, e-mail alerts,
+watchdog) and every command are described in
+[`listings-publishing.md`](listings-publishing.md); the one-time set-up (Netlify
+token, build hook, Netlify keys, Google app password; done 2026-12-10) in
+[`listings-setup.md`](listings-setup.md). Differences from the earlier proposal:
+the daily check watches **published** homes only (the full private catalogue stays
+on the Mac with `sync.mts`), the background function is started with a one-time
+token kept in the store instead of a shared secret, and text-only supplier changes
+are batched into the next rebuild (at most a week) to save credits.
+
+### MLS Costa
+
+- Review checks are ready for when its feed arrives: contact details in
+  descriptions, duplicates (same photo, text or location/bedrooms/price), new builds
+  in the resale network, agency branding (manual).
+- Instructions received 7 Dec 2026; guide and recommendation in
+  `docs/mls-costa-feed-setup.md` (Criteria Export, starting filters, "own CRM"
+  question for Antonio). **Missing:** the feed URL (the user creates the export).
 
 ## 1. Principles
 
@@ -130,7 +241,7 @@ Area chapters are verified per area or development and reused by every listing t
 | Phase | Work | Depends on |
 |---|---|---|
 | 0 | Subscription/membership decision, terms checked for publication rights, real feed access | User; providers |
-| 1 | Data model, labels (supplied/verified, render, energy), gap report; tested on the trial feed privately | **Built 26 Nov 2026** (local preview of RedSP N8791; see CLAUDE.md) |
+| 1 | Data model, labels (supplied/verified, render, energy), gap report; tested on the trial feed privately | **Built 26 Nov 2026**; real feed imported privately 7 Dec 2026 (daily sync, approval gate) |
 | 2 | One complete real listing with a verified area chapter; user review | Phase 0 |
 | 3 | RedSP importer: normalise, validate (energy, licence), classification review, preview deploy | Phases 0–2 |
 | 4 | All listings through the same template; area chapters verified area by area | Phase 3 |
