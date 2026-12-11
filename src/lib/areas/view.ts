@@ -89,7 +89,7 @@ export function buildAreaSection(
     lead: home ? (dev || approx ? t.leadDevelopment : t.leadListing) : fill(opts.pointWithheld ? t.leadArea : t.leadTown, { town: area.name }),
     story: storyBody?.length ? storyBody : undefined,
     notice: approved ? undefined : t.awaiting,
-    method: fill(home ? (dev ? t.methodDevelopment : approx ? t.methodApproximate : t.method) : t.methodTown, { date }),
+    method: fill(home ? (dev ? t.methodDevelopment : approx ? t.methodApproximate : t.method) : opts.pointWithheld ? t.methodArea : t.methodTown, { date }),
     centre: { lat: area.centre.lat, lng: area.centre.lng },
     // Demo homes are fictional: an optional, clearly labelled example pin at the town centre.
     home: home ?? (opts.examplePin ? { lat: area.centre.lat, lng: area.centre.lng } : undefined),

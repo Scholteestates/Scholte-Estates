@@ -322,6 +322,7 @@ export const es: Dictionary = {
       awaiting: "Pendiente de tu aprobación: esta zona solo aparece en la vista previa local hasta que apruebes los lugares.",
       method: "Las distancias son en línea recta desde la vivienda, no distancias de trayecto. Lugares comprobados el {date}; los datos pueden cambiar, así que confírmalos antes de basarte en ellos.",
       methodTown: "Lugares comprobados el {date}; los datos pueden cambiar, así que confírmalos antes de basarte en ellos.",
+      methodArea: "Lugares comprobados el {date}.",
       all: "Todos",
       groups: { food: "Comer y beber", schools: "Colegios", daily: "Compras y salud", nature: "Playas y naturaleza", activities: "Actividades" },
       categories: {

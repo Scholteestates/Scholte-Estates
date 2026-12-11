@@ -320,6 +320,7 @@ export const en = {
       awaiting: "Awaiting your approval: this area appears only on the local preview until you approve the places.",
       method: "Distances are in a straight line from the home, not travel distances. Places checked {date}; details can change, so please confirm before relying on them.",
       methodTown: "Places checked {date}; details can change, so please confirm before relying on them.",
+      methodArea: "Places checked {date}.",
       all: "All",
       groups: { food: "Food & drink", schools: "Schools", daily: "Shops & health", nature: "Beaches & nature", activities: "Activities" },
       categories: {
