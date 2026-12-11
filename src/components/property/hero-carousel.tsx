@@ -375,6 +375,24 @@ export function HeroCarousel({
  * Enquiry links that carry the reference and the page link. The link is added
  * when pressed (from the address bar), so it is correct wherever the page runs.
  */
+/** "Ask about this option": a WhatsApp message naming one option of the home, with the page address added on click. */
+export function OptionAsk({ whatsappBase, text, label, dark }: { whatsappBase: string; text: string; label: string; dark?: boolean }) {
+  const wa = (u: string) => `${whatsappBase}?text=${encodeURIComponent(fill(text, { url: u }).trim())}`;
+  return (
+    <a
+      href={wa("")}
+      onClick={(e) => (e.currentTarget.href = wa(typeof window === "undefined" ? "" : window.location.href.split("#")[0]))}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full border px-6 py-3 text-sm font-semibold transition-colors ${
+        dark ? "border-ivory-50/40 text-ivory-50 hover:border-ivory-50" : "border-forest-900/30 text-forest-900 hover:border-forest-900 hover:bg-forest-900 hover:text-ivory-50"
+      }`}
+    >
+      {label}
+    </a>
+  );
+}
+
 export function EnquiryActions({
   whatsappBase,
   email,

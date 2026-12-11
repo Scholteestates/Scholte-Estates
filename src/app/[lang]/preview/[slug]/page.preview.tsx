@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { resolveLocale } from "@/i18n/page-params";
 import { getPreviewListing, getPreviewListings, previewMediaUrl } from "@/lib/listings/preview-source";
@@ -34,11 +34,19 @@ export default async function ListingPreviewPage({ params }: Props) {
   const { locale, dict } = await resolveLocale(params);
   const l = getPreviewListing((await params).slug);
   if (!l) notFound();
-  const built = buildListingView(l, locale, dict, { mode: "preview", media: (file) => previewMediaUrl(l.dataset, file), unoptimized: true, asOf: l.builtAt });
+  const all = getPreviewListings().filter((x) => x.dataset === l.dataset);
+  // A listing shown as an option of another one has no page of its own: open that listing's page.
+  const lead = l.overlay.optionOf ? all.find((x) => x.supplied.source.providerRef === l.overlay.optionOf) : undefined;
+  if (lead) redirect(`/${locale}/preview/${lead.slug}`);
+  const options = all.filter((x) => x.overlay.optionOf === l.supplied.source.providerRef).map((x) => ({ listing: x, media: (file: string) => previewMediaUrl(x.dataset, file) }));
+  const built = buildListingView(l, locale, dict, { mode: "preview", media: (file) => previewMediaUrl(l.dataset, file), unoptimized: true, asOf: l.builtAt, options });
   if (!built) notFound();
   return (
     <>
       <ReviewPanel listing={l} />
+      {options.map((x) => (
+        <ReviewPanel key={x.listing.slug} listing={x.listing} />
+      ))}
       {built.kind === "immersive" ? <ImmersiveStory v={built.view} /> : <PropertyStory v={built.view} />}
     </>
   );

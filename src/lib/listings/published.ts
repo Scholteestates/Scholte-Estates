@@ -19,7 +19,8 @@ export const PUBLISHED_FILE = path.join(process.cwd(), ".published", "listings.j
 
 let cache: PublishedListing[] | null = null;
 
-export function getPublishedListings(): PublishedListing[] {
+/** Every valid published record, including the ones shown only as an option of another listing. */
+function getRecords(): PublishedListing[] {
   if (!realListings.publish) return [];
   if (cache) return cache;
   let raw: unknown = null;
@@ -37,7 +38,29 @@ export function getPublishedListings(): PublishedListing[] {
   return cache;
 }
 
+/**
+ * The homes with a page of their own. A listing shown as an option of another one
+ * (overlay `optionOf`) never has one: it appears on that listing's page, and not at
+ * all while that listing is not published.
+ */
+export const getPublishedListings = (): PublishedListing[] => getRecords().filter((l) => !l.overlay.optionOf);
+
 export const getPublishedListing = (slug: string) => getPublishedListings().find((l) => l.slug === slug);
+
+/** The published listings shown as options on this listing's page (same provider, `optionOf` = its reference). */
+export const getListingOptions = (l: PublishedListing) => getRecords().filter((x) => x.overlay.optionOf === l.ref && x.provider === l.provider);
+
+/**
+ * The options of a listing that its page actually shows: the ones its `options` scene names
+ * that are published. Empty unless at least two (this listing included) are available.
+ */
+function shownOptions(l: PublishedListing): PublishedListing[] {
+  const scene = l.overlay.scenes?.find((s) => s.kind === "options");
+  if (!scene || scene.kind !== "options") return [];
+  const others = getListingOptions(l);
+  const shown = scene.items.flatMap((it) => (it.ref === l.ref ? [l] : others.filter((x) => x.ref === it.ref)));
+  return shown.length >= 2 && shown.includes(l) ? shown : [];
+}
 
 /** Our re-encoded copy of one of a published home's photos (static file in the deploy). */
 export const listingMediaUrl = (slug: string, file: string) => `/listing-media/${slug}/${file}`;
@@ -65,17 +88,20 @@ export function toProperty(l: PublishedListing): Property {
   const { supplied: s, overlay: o } = l;
   const cover = listingPhoto(l, o.cover) ?? listingPhoto(l, s.images[0]?.id);
   const areaImage = listingPhoto(l, o.showcase?.area);
+  /** A home offered as several options (e.g. ground or top floor): the card shows the lowest price, "From · 2 options". */
+  const options = shownOptions(l);
   return {
     slug: l.slug,
-    reference: l.ref,
+    reference: options.length ? options.map((x) => x.ref).join(" · ") : l.ref,
     name: o.name.en,
     localName: o.name,
     // A renovated older building the feed calls a new build (overlay label "Renovated") is not "obra nueva" on the cards and tabs.
     condition: /renovat/i.test(o.conditionLabel?.en ?? "") ? "renovated" : s.condition,
     type: CARD_TYPES[s.type] ?? "other",
     town: townName(s.town),
-    priceEur: s.priceEur,
-    priceKind: l.provider === "mlscosta" ? "asking" : "type",
+    priceEur: options.length ? Math.min(...options.map((x) => x.supplied.priceEur)) : s.priceEur,
+    priceKind: options.length ? "from" : l.provider === "mlscosta" ? "asking" : "type",
+    ...(options.length ? { optionCount: options.length } : {}),
     currency: "EUR",
     bedrooms: s.bedrooms ?? 0,
     bathrooms: s.bathrooms ?? 0,

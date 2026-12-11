@@ -22,6 +22,7 @@ export type StoryLabels = {
   /** Price notes for real homes (as on the cards). */
   priceForType: string;
   askingPrice: string;
+  priceFromOptions: string;
   viewHome: string;
   beds: string;
   baths: string;
@@ -110,7 +111,7 @@ export function PropertyStory({
   /** Only images that are not photographs of the home carry a note. */
   const photoNote = (c: ResolvedChapter) =>
     c.photo.isIllustrative ? labels.illustrative : c.photo.isAiGenerated ? labels.aiImage : c.photo.isRender ? labels.render : null;
-  const priceNote = p.isDemo ? labels.examplePrice : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
+  const priceNote = p.isDemo ? labels.examplePrice : p.priceKind === "from" ? labels.priceFromOptions.replace("{n}", String(p.optionCount ?? 2)) : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
 
   const factsBlock = (
     <div className="border-t border-ivory-300 pt-4">

@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/properties/helpers";
 import { BathIcon, BedIcon, AreaIcon, PinIcon } from "../icons";
 import { DemoBadge } from "./demo-badge";
 
-export type CardLabels = Pick<Dictionary["properties"], "demoBadge" | "examplePrice" | "priceForType" | "askingPrice" | "types" | "condition" | "specs"> & {
+export type CardLabels = Pick<Dictionary["properties"], "demoBadge" | "examplePrice" | "priceForType" | "askingPrice" | "priceFromOptions" | "types" | "condition" | "specs"> & {
   /** Badge for a cover that is a computer-generated visualisation. */
   render: string;
 };
@@ -24,7 +24,7 @@ export function PropertyCard({
   sizes?: string;
 }) {
   const img = p.images[0];
-  const priceCaption = p.isDemo ? labels.examplePrice : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
+  const priceCaption = p.isDemo ? labels.examplePrice : p.priceKind === "from" ? labels.priceFromOptions.replace("{n}", String(p.optionCount ?? 2)) : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
   return (
     <article className="group relative flex h-full flex-col bg-ivory-50">
       <div className="relative aspect-[3/2] overflow-hidden bg-ivory-200">

@@ -246,6 +246,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   examplePrice: t.examplePrice,
                   priceForType: t.priceForType,
                   askingPrice: t.askingPrice,
+                  priceFromOptions: t.priceFromOptions,
                   viewHome: l.viewHome,
                   beds: t.specs.beds,
                   baths: t.specs.baths,

@@ -3,7 +3,7 @@ import { FilmProvider, FilmTrigger, type HomeFilm } from "@/components/property/
 import type { CSSProperties, ReactNode } from "react";
 import { StoryNav } from "@/components/property/story-nav";
 import { GalleryGrid, GalleryViewer, OpenInViewer, ViewerButton, type ViewerItem, type ViewerLabels } from "@/components/property/gallery-viewer";
-import { EnquiryActions, HeroCarousel } from "@/components/property/hero-carousel";
+import { EnquiryActions, HeroCarousel, OptionAsk } from "@/components/property/hero-carousel";
 import { PicBadge, StorySequence } from "@/components/property/story-sequence";
 import { AreaExplorer } from "@/components/area/area-explorer";
 import type { AreaSection } from "@/lib/areas/view";
@@ -51,8 +51,26 @@ export type ImmersiveScene = { id?: string; tone: Tone; label?: string; nav?: st
   | { kind: "sequence"; heading?: string; steps: { image: ImmersivePicture; heading: string; body: string }[] }
   | { kind: "figure"; value: string; unit: string; heading: string; body: string; image?: ImmersivePicture; imageCrop?: Crop; planLink?: boolean }
   | { kind: "plan"; image: ImmersivePicture; heading: string; body: string; rows: [string, string][]; note?: string }
+  | { kind: "options"; heading: string; body: string; items: HomeOption[] }
   | { kind: "area" }
 );
+
+/** One of several listings of the same home type, shown side by side (e.g. ground floor or top floor). */
+export type HomeOption = {
+  ref: string;
+  /** "Option 1". */
+  number: string;
+  title: string;
+  text: string;
+  price: string;
+  priceLabel: string;
+  rows: [string, string][];
+  /** "Completion March 2028" or "Key ready". */
+  status?: string;
+  plan?: ImmersivePicture;
+  /** WhatsApp message about this option ("{url}" is replaced with the page address on click). */
+  ask: { label: string; text: string };
+};
 
 export type ImmersiveView = {
   backHref: string;
@@ -584,6 +602,58 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
               <PlanButton src={s.image.src} label={v.labels.openPlan} dark={dark} />
             </div>
           </div>
+        </div>
+      );
+
+    case "options":
+      return (
+        <div className="container-page py-14 md:py-20">
+          <div data-reveal className="max-w-2xl">
+            <Eyebrow text={s.label} tone={s.tone} />
+            {head(s.heading, "mt-4")}
+            <p className={`mt-5 text-[1.05rem] leading-relaxed ${t.muted}`}>{s.body}</p>
+          </div>
+          <ul className={`mt-10 grid gap-6 md:mt-12 md:gap-8 ${s.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+            {s.items.map((it, i) => (
+              <li
+                key={it.ref}
+                data-reveal
+                style={{ "--reveal-delay": `${i * 0.1}s` } as CSSProperties}
+                className={`flex flex-col border p-6 md:p-8 ${dark ? "border-ivory-50/20" : "border-ivory-300 bg-ivory-50"}`}
+              >
+                <p className={`font-serif text-lg tabular-nums ${dark ? "text-gold-300" : "text-gold-500"}`}>{it.number}</p>
+                <h3 className={`mt-2 font-serif text-3xl leading-tight ${t.ink}`}>{it.title}</h3>
+                <p className={`mt-3 text-[0.95rem] leading-relaxed ${t.muted}`}>{it.text}</p>
+                {it.plan && (
+                  <figure className="mt-6">
+                    <OpenInViewer src={it.plan.src} label={it.plan.openLabel ?? it.plan.alt}>
+                      {/* The plan at its own proportions on white, like the plan chapter. */}
+                      <div className="relative overflow-hidden bg-white p-3 md:p-4">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={it.plan.src} alt={it.plan.alt} loading="lazy" className="mx-auto block max-h-[62svh] w-auto max-w-full" />
+                      </div>
+                    </OpenInViewer>
+                  </figure>
+                )}
+                <dl className="mt-6 text-sm">
+                  <div className={`flex items-baseline justify-between gap-4 border-b pb-3 ${t.rule}`}>
+                    <dt className={`text-[0.65rem] font-semibold tracking-[0.2em] uppercase ${dark ? "text-gold-300" : "text-gold-600"}`}>{it.priceLabel}</dt>
+                    <dd className={`font-serif text-3xl leading-none tabular-nums ${t.ink}`}>{it.price}</dd>
+                  </div>
+                  {it.rows.map(([k, val]) => (
+                    <div key={k} className={`flex justify-between gap-4 border-b py-2.5 ${t.rule}`}>
+                      <dt className={t.muted}>{k}</dt>
+                      <dd className={`text-right font-medium tabular-nums ${t.ink}`}>{val}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {it.status && <p className={`mt-4 text-xs font-semibold tracking-[0.12em] uppercase ${t.ink}`}>{it.status}</p>}
+                <div className="mt-auto pt-6">
+                  <OptionAsk whatsappBase={v.contact.whatsappBase} text={it.ask.text} label={it.ask.label} dark={dark} />
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       );
 

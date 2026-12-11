@@ -7,6 +7,7 @@ export const cardLabels = (d: Dictionary): CardLabels => ({
   examplePrice: d.properties.examplePrice,
   priceForType: d.properties.priceForType,
   askingPrice: d.properties.askingPrice,
+  priceFromOptions: d.properties.priceFromOptions,
   types: d.properties.types,
   condition: d.properties.condition,
   specs: d.properties.specs,

@@ -254,6 +254,12 @@ async function runPublish(refs: string[]) {
     const clearances = toPublicClearances(o.clearances);
     const facts = withClearances(s, clearances);
     for (const b of liveBlockers(facts, clearances)) if (!why.some((w) => w.toLowerCase().includes(b.slice(0, 20).toLowerCase()))) why.push(b);
+    // A listing shown as an option of another one appears only on that listing's page: it goes live with it, never alone.
+    const inRun = (r: string) => refs.some((x) => x.trim().toUpperCase() === r);
+    const isLive = (r: string) => existing.some((x) => x.provider === p && x.ref === r);
+    if (o.optionOf && !inRun(o.optionOf) && !isLive(o.optionOf)) why.push(`shown as an option of ${o.optionOf}: publish it together with ${o.optionOf} (or after it)`);
+    const optionRefs = (o.scenes ?? []).flatMap((sc) => (sc.kind === "options" ? sc.items.map((it) => it.ref) : [])).filter((r) => r !== ref);
+    for (const r of optionRefs) if (!inRun(r) && !isLive(r)) console.log(`  note: option ${r} of ${ref} is not published yet; the page shows ${ref} alone until it is`);
     const keep = new Set(o.classification.photos.filter((c) => !c.omitReason).map((c) => c.id));
     if (!keep.has(o.cover)) why.push(`the cover photo (${o.cover}) is not classified or is omitted`);
     const photos = withOwnImages(s, o, base).images.filter((i) => keep.has(i.id));
