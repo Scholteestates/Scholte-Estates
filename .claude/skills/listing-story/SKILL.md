@@ -101,6 +101,14 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-11 (12:20) — A fresh feed when the feed server shows the Mac its bot
+  check: Christian did not know what to do with "save a fresh copy from
+  Chrome". Put the link on his clipboard from `.env.local` and give numbered
+  steps (Chrome, Cmd+V, Enter, wait for the data, Cmd+S, say "saved"). Chrome
+  saves to his home folder; copy the file to its own scratch folder, check it
+  is the raw XML (no HTML wrapper, closing root tag), then `sync.mts run
+  --provider mlscosta --file <copy>`. Never try to get past the bot check.
+  Property-advert rules for every listing: `.private/legal/advertising-rules.md`.
 - 2026-12-11 (11:04) — Christian on the live site: two apartments of one
   building with the same photos (San Fulgencio N9577/N9892, Cabo Roig
   N8677/N8681) must also be one listing with options, and its card shows the
