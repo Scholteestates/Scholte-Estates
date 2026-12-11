@@ -213,7 +213,7 @@ export const es: Dictionary = {
   },
   properties: {
     title: "Propiedades",
-    lead: "Descubre viviendas de ejemplo en toda la Costa Blanca. Usa los filtros para buscar por ubicación, tipo, precio y dormitorios.",
+    lead: "Descubre nuestra selección de viviendas en la Costa Blanca. Usa los filtros para buscar por ubicación, tipo, precio y dormitorios.",
     demoBadge: "Demo",
     demoNotice: "Viviendas de demostración: ejemplos ficticios, no están en venta.",
     demoNoticeLong:
@@ -261,6 +261,7 @@ export const es: Dictionary = {
     },
     condition: {
       "new-build": "Obra nueva",
+      renovated: "Reformado",
       resale: "Segunda mano",
     },
     specs: {
@@ -522,7 +523,7 @@ export const es: Dictionary = {
     homesTitle: ["Una selección", "cuidada"],
     homesLead: "Compare precio, ubicación, habitaciones y superficie de un vistazo.",
     tabsLabel: "Mostrar viviendas",
-    tabs: { all: "Todas", "new-build": "Obra nueva", resale: "Reventa" },
+    tabs: { all: "Todas", "new-build": "Obra nueva", renovated: "Reformadas", resale: "Reventa" },
     slideOf: "de",
     areaEyebrow: "Explore el entorno",
     areaTitle: ["Elija cómo", "quiere vivir"],

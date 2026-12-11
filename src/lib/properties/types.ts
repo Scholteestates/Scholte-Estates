@@ -16,7 +16,8 @@
 import type { Locale } from "@/i18n/config";
 
 export type PropertyType = "apartment" | "townhouse" | "villa" | "bungalow" | "plot" | "penthouse" | "country-house" | "other";
-export type PropertyCondition = "new-build" | "resale";
+/** "renovated": an older building renovated for sale (real listings whose overlay labels them so; the feed calls them new builds). */
+export type PropertyCondition = "new-build" | "renovated" | "resale";
 export type PoolType = "private" | "communal" | "none";
 export type Localized<T = string> = Record<Locale, T>;
 

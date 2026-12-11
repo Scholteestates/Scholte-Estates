@@ -211,7 +211,7 @@ export const en = {
   },
   properties: {
     title: "Properties",
-    lead: "Browse example homes across the Costa Blanca. Use the filters to search by location, type, price and bedrooms.",
+    lead: "Browse our selection of homes across the Costa Blanca. Use the filters to search by location, type, price and bedrooms.",
     demoBadge: "Demo",
     demoNotice: "Demo properties: illustrative examples, not for sale.",
     demoNoticeLong:
@@ -259,6 +259,7 @@ export const en = {
     },
     condition: {
       "new-build": "New-build",
+      renovated: "Renovated",
       resale: "Resale",
     },
     specs: {
@@ -520,7 +521,7 @@ export const en = {
     homesTitle: ["A considered", "selection"],
     homesLead: "Compare price, location, rooms and size at a glance.",
     tabsLabel: "Show homes",
-    tabs: { all: "All", "new-build": "New-build", resale: "Resale" },
+    tabs: { all: "All", "new-build": "New-build", renovated: "Renovated", resale: "Resale" },
     slideOf: "of",
     areaEyebrow: "Explore the setting",
     areaTitle: ["Choose the way", "you want to live"],

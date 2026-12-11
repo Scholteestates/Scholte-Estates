@@ -9,6 +9,7 @@ const AREAS_DIR = path.join(process.cwd(), "src", "data", "areas");
 const AREA_FOR_PLACE: Record<string, string> = {
   "San Fulgencio": "san-fulgencio",
   "Ciudad Quesada": "ciudad-quesada",
+  "Golf La Marquesa (Ciudad Quesada)": "ciudad-quesada",
   Rojales: "rojales",
   "Benijófar": "benijofar",
   Benijofar: "benijofar",

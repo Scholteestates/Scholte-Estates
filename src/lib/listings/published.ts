@@ -70,7 +70,8 @@ export function toProperty(l: PublishedListing): Property {
     reference: l.ref,
     name: o.name.en,
     localName: o.name,
-    condition: s.condition,
+    // A renovated older building the feed calls a new build (overlay label "Renovated") is not "obra nueva" on the cards and tabs.
+    condition: /renovat/i.test(o.conditionLabel?.en ?? "") ? "renovated" : s.condition,
     type: CARD_TYPES[s.type] ?? "other",
     town: townName(s.town),
     priceEur: s.priceEur,
