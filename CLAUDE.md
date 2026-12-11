@@ -103,6 +103,13 @@ wrong, add a dated line to that skill's "Lessons log" in the same PR.
   and update the policy before adding any form, analytics, embed, map, chat
   widget or new provider.** Transfers: Netlify, Google LLC and Meta are active
   EU-U.S. DPF participants (checked 2026-11-26).
+- **Real homes (2026-12-11):** the legal notice has a "homes" section (real
+  homes, shown as an intermediary; the buyer's right to the legally required
+  information) and "Queries and complaints". Never add "not a contractual
+  offer" wording (advertised details bind) or an EU ODR link (platform
+  closed). Property-advert rules and their open points are in the private
+  `.private/legal/advertising-rules.md`: read it before changing listing
+  pages, prices or legal texts.
 - Enquiry retention: proposed 24 months after last contact
   (`site.legal.enquiryRetentionMonths`), awaiting the user's confirmation.
 - `src/app/robots.ts` allows everything (demo pages must stay crawlable so

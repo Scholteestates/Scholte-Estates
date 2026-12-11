@@ -13,6 +13,17 @@
  *   Netlify" badge was switched off on 26 Nov 2026; re-checked on the live site.)
  * - Transfers: Netlify, Inc., Google LLC and Meta Platforms, Inc. are active
  *   participants in the EU-U.S. Data Privacy Framework (dataprivacyframework.gov).
+ * - Real homes since 11 Dec 2026 (demo listings switched off): new builds from
+ *   the RedSP developer feed and resales from the MLS Costa network. The legal
+ *   notice's "homes" section states where their details come from and their
+ *   limits; it matches the notes on the property pages (price note, energy
+ *   rating, "Visualisation", AI film note, straight-line distances).
+ *   Re-checked 11 Dec 2026: the properties pages request only our own domain.
+ * - Property-advert rules (RD 515/1989, RD 390/2021, Valencian register,
+ *   Ley 8/2004, LOE, LSSI-CE art. 10, complaints) were researched on 11 Dec
+ *   2026; notes and open points: .private/legal/advertising-rules.md (private).
+ *   No "not a contractual offer" wording: advertised details bind the seller
+ *   (RD 515/1989 art. 3.2). No EU ODR link: that platform closed on 20 July 2025.
  * Re-check all of this whenever a service, form or script is added.
  */
 import { site } from "@/config/site";
@@ -76,11 +87,26 @@ const en = {
         ],
       },
       {
-        id: "example-homes",
-        h: "Example homes on this website",
+        id: "homes",
+        h: "The homes on this website",
         blocks: [
           {
-            p: "The homes currently shown on this website are fictional examples, marked “Demo”. Their names, descriptions, prices and images (generated with AI) illustrate how we present properties. They are not for sale and are not an offer. Neighbourhood images are illustrative scenes and do not show real places or distances.",
+            p: "The homes on this website are real homes for sale. Scholte Estates presents them as an intermediary: new builds in collaboration with their developers, and resale homes listed by other estate agencies through the MLS Costa network. We are not the owner or the seller of these homes.",
+          },
+          {
+            p: "The price, sizes, floor plans, energy rating, completion date and other details of each home are those supplied by its developer or listing agency, and we check them regularly. Availability and prices can change, so please ask us to confirm them before you decide.",
+          },
+          {
+            p: "Before you sign or pay anything, you can ask us for the information the law gives you a right to (Royal Decree 515/1989 and Law 12/2023 on the right to housing, article 31), such as the total price and what it includes, the payment terms, the areas and energy certificate of the home and its Land Registry details. We obtain it from the developer or listing agency.",
+          },
+          {
+            p: "Prices are asking prices. Taxes and purchase costs (such as VAT or transfer tax, notary, land registry and legal fees) come on top, as noted under each price. Your lawyer can tell you which apply to your purchase.",
+          },
+          {
+            p: "Photos and plans are for guidance. For a new build, photos can show a finished home of the same type in the same development, computer images are marked “Visualisation”, and the finished home can differ in detail. The films on some property pages are walkthroughs made with AI from the home’s real photos and are marked as such.",
+          },
+          {
+            p: "Maps show the location of the home or its development as supplied. Distances are in a straight line, and nearby places were checked on the date shown; they can change.",
           },
         ],
       },
@@ -102,6 +128,18 @@ const en = {
         blocks: [
           {
             p: "The texts, design and the Scholte Estates name and logo belong to Christian Scholte. You may not copy, reproduce or distribute them for commercial purposes without written permission. Sharing a link to a page is welcome.",
+          },
+          {
+            p: "Photos, floor plans and descriptions of the homes come from the developers and agencies that market them, and their rights remain theirs. We show them with their permission.",
+          },
+        ],
+      },
+      {
+        id: "complaints",
+        h: "Queries and complaints",
+        blocks: [
+          {
+            p: "You can send us queries and complaints by email, by phone or by post to the correspondence address above. Official complaint forms (hojas de reclamaciones) are available on request. If we cannot resolve a complaint, we will tell you in writing which out-of-court consumer dispute body can deal with it and whether we take part.",
           },
         ],
       },
@@ -202,6 +240,9 @@ const en = {
             ],
           },
           {
+            p: "If you ask about a specific home, we check it with its developer or listing agency. To arrange a viewing or pass on an offer, we share the details needed for that, such as your name, with them, with your agreement.",
+          },
+          {
             p: "If a purchase goes ahead and you agree, we share the necessary details with the other parties involved, such as the seller or their agent, lawyers and the notary. Authorities receive data only where the law requires it.",
           },
         ],
@@ -299,11 +340,26 @@ const es = {
         ],
       },
       {
-        id: "example-homes",
-        h: "Viviendas de ejemplo en este sitio web",
+        id: "homes",
+        h: "Las viviendas de este sitio web",
         blocks: [
           {
-            p: "Las viviendas que se muestran actualmente en este sitio web son ejemplos ficticios, marcados como «Demo». Sus nombres, descripciones, precios e imágenes (generadas con IA) ilustran cómo presentamos las propiedades. No están en venta ni constituyen una oferta. Las imágenes de los entornos son escenas ilustrativas y no muestran lugares ni distancias reales.",
+            p: "Las viviendas de este sitio web son viviendas reales en venta. Scholte Estates las presenta como intermediario: obra nueva en colaboración con sus promotoras y viviendas de segunda mano anunciadas por otras inmobiliarias a través de la red MLS Costa. No somos propietarios ni vendedores de estas viviendas.",
+          },
+          {
+            p: "El precio, las superficies, los planos, la calificación energética, la fecha de entrega y los demás datos de cada vivienda son los facilitados por su promotora o por la inmobiliaria que la anuncia, y los revisamos con regularidad. La disponibilidad y los precios pueden cambiar, así que pídenos que los confirmemos antes de decidir.",
+          },
+          {
+            p: "Antes de firmar o pagar nada, puedes pedirnos la información a la que te da derecho la ley (Real Decreto 515/1989 y artículo 31 de la Ley 12/2023, por el derecho a la vivienda), como el precio total y lo que incluye, la forma de pago, las superficies y el certificado de eficiencia energética de la vivienda y sus datos registrales. La obtenemos de la promotora o de la inmobiliaria que la anuncia.",
+          },
+          {
+            p: "Los precios son precios de venta. Los impuestos y gastos de compra (como el IVA o el impuesto de transmisiones patrimoniales, la notaría, el registro de la propiedad y el abogado) se suman al precio, como se indica bajo cada precio. Tu abogado puede decirte cuáles se aplican a tu compra.",
+          },
+          {
+            p: "Las fotos y los planos son orientativos. En obra nueva, las fotos pueden mostrar una vivienda terminada del mismo tipo en la misma promoción, las imágenes por ordenador llevan la indicación «Infografía» y la vivienda terminada puede diferir en detalles. Los vídeos de algunas fichas son recorridos generados con IA a partir de las fotos reales de la vivienda y se indican como tales.",
+          },
+          {
+            p: "Los mapas muestran la ubicación de la vivienda o de su promoción según los datos facilitados. Las distancias son en línea recta y los lugares cercanos se comprobaron en la fecha indicada; pueden cambiar.",
           },
         ],
       },
@@ -325,6 +381,18 @@ const es = {
         blocks: [
           {
             p: "Los textos, el diseño y el nombre y logotipo de Scholte Estates pertenecen a Christian Scholte. No se permite copiarlos, reproducirlos ni distribuirlos con fines comerciales sin autorización por escrito. Compartir el enlace a una página está permitido.",
+          },
+          {
+            p: "Las fotos, los planos y las descripciones de las viviendas proceden de las promotoras e inmobiliarias que las comercializan, que conservan sus derechos. Los mostramos con su autorización.",
+          },
+        ],
+      },
+      {
+        id: "complaints",
+        h: "Consultas y reclamaciones",
+        blocks: [
+          {
+            p: "Puedes enviarnos consultas y reclamaciones por correo electrónico, por teléfono o por correo postal al domicilio de correspondencia indicado arriba. Hay hojas de reclamaciones oficiales a tu disposición: pídenoslas. Si no podemos resolver una reclamación, te indicaremos por escrito qué entidad de resolución alternativa de litigios de consumo puede tratarla y si participamos en ella.",
           },
         ],
       },
@@ -423,6 +491,9 @@ const es = {
               "Google (Google Workspace, para nuestro correo profesional): almacena los correos que nos envías, por cuenta nuestra.",
               "WhatsApp: si nos escribes por WhatsApp, el servicio lo presta WhatsApp Ireland Limited conforme a sus propias condiciones y política de privacidad, y es responsable de su propio tratamiento.",
             ],
+          },
+          {
+            p: "Si nos preguntas por una vivienda concreta, la consultamos con su promotora o con la inmobiliaria que la anuncia. Para organizar una visita o transmitir una oferta, les facilitamos los datos necesarios, como tu nombre, con tu conformidad.",
           },
           {
             p: "Si una compra sigue adelante y estás de acuerdo, compartiremos los datos necesarios con las demás partes que intervienen, como el vendedor o su agente, los abogados y la notaría. Las autoridades solo reciben datos cuando la ley lo exige.",
