@@ -488,7 +488,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     facts: {
       title: view.labels.facts,
       heading: L.factsHeading,
-      groups: [
+      groups: ([
         { title: L.groupProperty, items: [...pick([t.specs.type, t.specs.condition, t.specs.location, t.specs.beds, t.specs.baths, t.specs.built, L.floors, L.useful, t.specs.plot, L.parking]), ...energyRows] },
         { title: mls ? L.groupOutdoorAgency : L.groupOutdoor, items: pick([t.specs.pool, t.specs.terrace]) },
         {
@@ -499,7 +499,8 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
             [t.specs.reference, ref],
           ],
         },
-      ],
+        // A group without a single row (e.g. no pool and no terrace figure) would leave a bare heading.
+      ] satisfies { title: string; items: [string, string][] }[]).filter((g) => g.items.length > 0),
       questions: o.openQuestions?.length ? { title: P.openQuestionsTitle, items: o.openQuestions.map((q) => q[locale]) } : undefined,
       particulars: tx(o.particulars),
       features: view.facts.features,
