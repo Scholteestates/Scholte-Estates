@@ -234,3 +234,8 @@ same release. Runbook: `docs/listings-publishing.md`.
   his own plain words: the auto-mode check blocked `sync.mts approve` taken
   from "get this on the website now". Ask him to approve the named homes and
   area maps first.
+- 2026-12-11 — 23 MLS Costa homes imported for preview with `preview.mts
+  import` took the RedSP defaults (provider, licence clause, agency wording,
+  `redsp-…` slug). The importer now takes `--provider` and reads it from a
+  provider folder's name (`.private/listings/mlscosta`); check
+  `source.provider` after any import outside `sync.mts`.
