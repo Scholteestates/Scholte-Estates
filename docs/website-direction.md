@@ -375,3 +375,13 @@ public "still to confirm" list in §6 and the show-home and example-plan labels 
 - **Maps show relief** (self-hosted hillshade), and the Google option opens on
   the satellite photo. Google cannot be the first map a visitor sees without
   their consent.
+
+### Homes offered as options (11 Dec 2026, every development)
+
+- **One listing for one type of home in one development.** When a development
+  lists the same home on different floors with the same photos (e.g. N9884
+  ground floor with garden, N9885 top floor with roof solarium), the website
+  shows one listing with "Choose your floor": each option with its own plan,
+  price, sizes and contact button. The text says plainly why the photos are
+  the same (same layout and finish inside) and whether the keys are ready or
+  when they are expected. Runbook: `docs/listings-publishing.md`.

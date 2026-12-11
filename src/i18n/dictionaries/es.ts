@@ -213,7 +213,7 @@ export const es: Dictionary = {
   },
   properties: {
     title: "Propiedades",
-    lead: "Descubre viviendas de ejemplo en toda la Costa Blanca. Usa los filtros para buscar por ubicación, tipo, precio y dormitorios.",
+    lead: "Descubre nuestra selección de viviendas en la Costa Blanca. Usa los filtros para buscar por ubicación, tipo, precio y dormitorios.",
     demoBadge: "Demo",
     demoNotice: "Viviendas de demostración: ejemplos ficticios, no están en venta.",
     demoNoticeLong:
@@ -222,6 +222,7 @@ export const es: Dictionary = {
     examplePrice: "Precio de ejemplo",
     priceForType: "Precio de este tipo de vivienda",
     askingPrice: "Precio de venta",
+    priceFromOptions: "Desde · {n} opciones",
     viewDetails: "Ver detalles",
     viewAll: "Ver todas las propiedades",
     noListings:
@@ -261,6 +262,7 @@ export const es: Dictionary = {
     },
     condition: {
       "new-build": "Obra nueva",
+      renovated: "Reformado",
       resale: "Segunda mano",
     },
     specs: {
@@ -315,10 +317,12 @@ export const es: Dictionary = {
       headingListing: "Alrededor de esta vivienda",
       headingTown: "Sobre {town}",
       leadListing: "Lugares cercanos a esta vivienda que hemos comprobado en sus propias webs o en listados oficiales. Toca un punto del mapa para ver qué hay.",
+      leadArea: "Lugares de {town} y alrededores que hemos comprobado en sus propias webs o en listados oficiales. Toca un punto del mapa para ver qué hay.",
       leadTown: "Lugares de {town} que hemos comprobado en sus propias webs o en listados oficiales. Esta es una vivienda de demostración ficticia: el pin marca un punto de ejemplo en la localidad, no una dirección real, y no se indican distancias.",
       awaiting: "Pendiente de tu aprobación: esta zona solo aparece en la vista previa local hasta que apruebes los lugares.",
       method: "Las distancias son en línea recta desde la vivienda, no distancias de trayecto. Lugares comprobados el {date}; los datos pueden cambiar, así que confírmalos antes de basarte en ellos.",
       methodTown: "Lugares comprobados el {date}; los datos pueden cambiar, así que confírmalos antes de basarte en ellos.",
+      methodArea: "Lugares comprobados el {date}.",
       all: "Todos",
       groups: { food: "Comer y beber", schools: "Colegios", daily: "Compras y salud", nature: "Playas y naturaleza", activities: "Actividades" },
       categories: {
@@ -441,6 +445,11 @@ export const es: Dictionary = {
       expected: "Prevista para {date}",
       available: "Disponible",
       completionShort: "Entrega",
+      fromLabel: "Desde",
+      fromPrice: "Desde {price}",
+      optionNumber: "Opción {n}",
+      optionAsk: "Preguntar por esta opción",
+      optionText: "Hola Christian, me interesa {name}: {option} (ref. {ref}). ¿Podría darme más información? {url}",
       completionEstimate: "{date}",
       groupProperty: "La vivienda",
       groupOutdoor: "Espacio exterior",
@@ -522,7 +531,7 @@ export const es: Dictionary = {
     homesTitle: ["Una selección", "cuidada"],
     homesLead: "Compare precio, ubicación, habitaciones y superficie de un vistazo.",
     tabsLabel: "Mostrar viviendas",
-    tabs: { all: "Todas", "new-build": "Obra nueva", resale: "Reventa" },
+    tabs: { all: "Todas", "new-build": "Obra nueva", renovated: "Reformadas", resale: "Reventa" },
     slideOf: "de",
     areaEyebrow: "Explore el entorno",
     areaTitle: ["Elija cómo", "quiere vivir"],

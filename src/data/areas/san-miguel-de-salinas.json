@@ -1,0 +1,198 @@
+{
+  "id": "san-miguel-de-salinas",
+  "name": "San Miguel de Salinas",
+  "centre": {
+    "lat": 37.97691,
+    "lng": -0.78906,
+    "source": "Nominatim: San Miguel de Salinas, el Baix Segura / La Vega Baja, Alicante, 03193 (relation 345600; place node 248462983)"
+  },
+  "radiusM": 4000,
+  "places": [
+    {
+      "name": "Iglesia de San Miguel Arcángel",
+      "category": "culture",
+      "lat": 37.9772417,
+      "lng": -0.7891912,
+      "osm": "way/366804883",
+      "sourceUrl": "https://www.sanmigueldesalinas.es/iglesia-dedicada-a-san-miguel-arcangel/",
+      "sourceType": "town hall (Ayuntamiento de San Miguel de Salinas)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Parish church on Plaza de la Libertad, first built in 1722; the only church in the area that withstood the great 1829 earthquake.",
+        "es": "Iglesia parroquial en la plaza de la Libertad, construida en 1722; fue la única de la zona que resistió el gran terremoto de 1829."
+      }
+    },
+    {
+      "name": "C.S. San Miguel de Salinas",
+      "category": "health",
+      "lat": 37.9791946,
+      "lng": -0.7892368,
+      "osm": "way/366811711",
+      "sourceUrl": "https://torrevieja.san.gva.es/es/c.s.-san-miguel-de-salinas",
+      "sourceType": "health department (Departamento de Salud de Torrevieja)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public health centre of the Torrevieja health department on Calle 19 de Abril, with an urgent-care service.",
+        "es": "Centro de salud público del departamento de salud de Torrevieja en la calle 19 de Abril, con servicio de urgencias."
+      }
+    },
+    {
+      "name": "CEIP Gloria Fuertes",
+      "category": "school",
+      "lat": 37.9795986,
+      "lng": -0.7918104,
+      "osm": "way/184217562",
+      "sourceUrl": "https://portal.edu.gva.es/gloriafuertes/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "The town's public infant and primary school (CEIP), with a school canteen, a school library and after-school activities.",
+        "es": "Colegio público de infantil y primaria (CEIP) del pueblo, con comedor, biblioteca escolar y actividades extraescolares."
+      }
+    },
+    {
+      "name": "Campo de Fútbol Montesico Blanco",
+      "category": "sport",
+      "lat": 37.9797512,
+      "lng": -0.7862513,
+      "osm": "node/1969804479",
+      "sourceUrl": "https://deportesanmigueldesalinas.netlify.app/",
+      "sourceType": "town hall sports department (Concejalía de Deportes)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Municipal football pitch and athletics track in one sports complex, run by the town's sports department.",
+        "es": "Campo de fútbol y pista de atletismo municipales en un mismo complejo deportivo, de la Concejalía de Deportes."
+      }
+    },
+    {
+      "name": "Piscina Municipal",
+      "category": "sport",
+      "lat": 37.9791359,
+      "lng": -0.786422,
+      "osm": "way/269953657",
+      "sourceUrl": "https://deportesanmigueldesalinas.netlify.app/",
+      "sourceType": "town hall sports department (Concejalía de Deportes)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Municipal open-air swimming pool, one of the town's public sports facilities.",
+        "es": "Piscina municipal al aire libre, una de las instalaciones deportivas municipales del pueblo."
+      }
+    },
+    {
+      "name": "Villamartín Golf",
+      "category": "golf",
+      "lat": 37.9382703,
+      "lng": -0.7596867,
+      "osm": "way/27249332",
+      "sourceUrl": "https://www.lafincaresort.com/en/golf/villamartin-golf",
+      "sourceType": "venue website (La Finca Resort)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Mature course open since 1972, with varied vegetation and Mediterranean views; the restored clubhouse has a restaurant with a roof terrace.",
+        "es": "Campo maduro abierto desde 1972, con vegetación variada y vistas al Mediterráneo; la casa club restaurada tiene restaurante con azotea."
+      }
+    },
+    {
+      "name": "Real Club de Golf Campoamor",
+      "category": "golf",
+      "lat": 37.9296266,
+      "lng": -0.7782465,
+      "osm": "way/27249377",
+      "sourceUrl": "https://lomasdecampoamor.es/es/",
+      "sourceType": "venue website (Lomas de Campoamor resort)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Course opened in 1988, 6,277 m and par 72, in a resort with a hotel, a Mediterranean restaurant and padel and tennis courts.",
+        "es": "Campo inaugurado en 1988, de 6.277 m y par 72, en un complejo con hotel, restaurante de cocina mediterránea y pistas de pádel y tenis."
+      }
+    },
+    {
+      "name": "Villamartín Plaza",
+      "category": "restaurant",
+      "lat": 37.9426403,
+      "lng": -0.7593648,
+      "osm": "way/328908566",
+      "sourceUrl": "https://villamartin-plaza.com/",
+      "sourceType": "venue website (Villamartín Plaza association)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Palm-lined square near Villamartín Golf with restaurants, bars and cafés, plus a bank, a grocery store and a doctor's office.",
+        "es": "Plaza con palmeras cerca del golf de Villamartín, con restaurantes, bares y cafeterías, banco, tienda de alimentación y consulta médica."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "IES Los Alcores",
+      "reason": "The school portal gives C/ San Rafael 17, but the OSM school polygon there (way/344427311) has no name or address."
+    },
+    {
+      "name": "Las Cuevas, Alingui (Castillo de Conesa) and Los Pérez Graciela",
+      "reason": "Own websites behind bot checks; otherwise only directories."
+    },
+    {
+      "name": "Doña Isabel, Mesón Rincón de Paco, Mesón El Prado, Market Street and The New Tavern",
+      "reason": "Only directories and the town hall's undated business guide; no own website found."
+    },
+    {
+      "name": "Masymas and Eurosalinas supermarkets",
+      "reason": "Masymas site behind a bot check; Eurosalinas appears only in the undated town-hall business guide."
+    },
+    {
+      "name": "Parque Padre Jesús",
+      "reason": "A February 2026 town-hall item confirms the renovated park, but the OSM park beside Calle Padre Jesús (way/184157338) has no name."
+    },
+    {
+      "name": "Biblioteca and Casa de Cultura",
+      "reason": "Town hall gives the library at C/ Vicente Blasco Ibáñez 1 (Centro Social), where OSM has only an unnamed community centre; no address given for the Casa de Cultura."
+    },
+    {
+      "name": "Casas Cueva, Casa Lo Meca and Mirador de Las Cuevas",
+      "reason": "Town-hall heritage pages exist, but no matching OSM elements."
+    },
+    {
+      "name": "Mercadillo Municipal",
+      "reason": "A 2026 town-hall item mentions it, but no page gives its location and OSM has no market."
+    },
+    {
+      "name": "Sierra Escalona protected landscape",
+      "reason": "Large protected area; a single pin would be arbitrary."
+    },
+    {
+      "name": "Phoenix International School",
+      "reason": "The nearby OSM node is named 'British School'; the name does not match."
+    },
+    {
+      "name": "Unnamed golf course 4.3 km south-west (OSM way/375964733)",
+      "reason": "Not named in OSM, so it cannot be matched to a course."
+    },
+    {
+      "name": "Las Ramblas Golf, Las Colinas Golf and Laguna de Torrevieja",
+      "reason": "More than 5.5 km from the centre."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in San Miguel de Salinas",
+      "es": "La vida en San Miguel de Salinas"
+    },
+    "body": {
+      "en": [
+        "San Miguel de Salinas calls itself the balcony of the Costa Blanca: the town sits on a rise at the foot of the Sierra de los Alcores, looking out over the salt lakes to the Mediterranean. People have lived here since Iberian times, and the parish church goes back to 1722.",
+        "The health centre, the primary school and the municipal pool are all a short walk from the church, and the town offers sports schools from football and athletics to tennis and padel. Golfers can choose between Villamartín Golf and Real Club de Golf Campoamor, both a short drive south, and for an evening out, Villamartín Plaza has restaurants and bars from many countries."
+      ],
+      "es": [
+        "San Miguel de Salinas se presenta como el balcón de la Costa Blanca: el pueblo se asienta sobre una atalaya, en las faldas de la sierra de los Alcores, con vistas a las lagunas de sal y al Mediterráneo. Aquí hubo pobladores ya en época íbera, y la iglesia parroquial se remonta a 1722.",
+        "El centro de salud, el colegio y la piscina municipal están a un corto paseo de la iglesia, y las escuelas deportivas del pueblo van del fútbol y el atletismo al tenis y el pádel. Para jugar al golf están Villamartín Golf y el Real Club de Golf Campoamor, ambos a un corto trayecto hacia el sur, y para salir a cenar, Villamartín Plaza tiene restaurantes y bares de muchos países."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": null,
+    "approvedAt": null
+  }
+}

@@ -9,6 +9,10 @@ const AREAS_DIR = path.join(process.cwd(), "src", "data", "areas");
 const AREA_FOR_PLACE: Record<string, string> = {
   "San Fulgencio": "san-fulgencio",
   "Ciudad Quesada": "ciudad-quesada",
+  "Golf La Marquesa (Ciudad Quesada)": "ciudad-quesada",
+  // Lo Marabú is a district of Ciudad Quesada (Rojales); RedSP gives the municipality as the town.
+  "Lo Marabú": "ciudad-quesada",
+  "Lo Marabu": "ciudad-quesada",
   Rojales: "rojales",
   "Benijófar": "benijofar",
   Benijofar: "benijofar",
@@ -22,6 +26,11 @@ const AREA_FOR_PLACE: Record<string, string> = {
   Altea: "altea",
   "Lomas de Cabo Roig": "cabo-roig",
   "Cabo Roig": "cabo-roig",
+  "La Zenia": "la-zenia",
+  Villamartin: "villamartin",
+  "Villamartín": "villamartin",
+  "Villa Martin": "villamartin",
+  "San Miguel de Salinas": "san-miguel-de-salinas",
   Torrevieja: "torrevieja",
   Almoradi: "almoradi",
   "Almoradí": "almoradi",
@@ -49,21 +58,31 @@ export const getAreas = (): AreaProfile[] =>
         .filter((a): a is AreaProfile => Boolean(a))
     : [];
 
+type UsableArea = { area: AreaProfile; approved: boolean };
+
+/** A profile with places, or nothing; unapproved profiles only on the local dev server. */
+function usable(area: AreaProfile | undefined): UsableArea | null | undefined {
+  if (!area || area.places.length === 0) return undefined;
+  const approved = Boolean(area.approval.approvedBy);
+  if (!approved && process.env.NODE_ENV === "production") return null;
+  return { area, approved };
+}
+
 /**
  * The profile for a listing: tries the neighbourhood first, then the town.
  * Unapproved profiles are returned only on the local dev server.
  */
-export function areaForPlace(...names: (string | undefined)[]): { area: AreaProfile; approved: boolean } | undefined {
+export function areaForPlace(...names: (string | undefined)[]): UsableArea | undefined {
   for (const name of names) {
-    const id = name ? AREA_FOR_PLACE[name] : undefined;
-    const area = id ? getArea(id) : undefined;
-    if (!area || area.places.length === 0) continue;
-    const approved = Boolean(area.approval.approvedBy);
-    if (!approved && process.env.NODE_ENV === "production") return undefined;
-    return { area, approved };
+    const found = usable(name && AREA_FOR_PLACE[name] ? getArea(AREA_FOR_PLACE[name]) : undefined);
+    if (found === null) return undefined;
+    if (found) return found;
   }
   return undefined;
 }
+
+/** The profile a listing's overlay names (`areaProfile`), under the same approval rule. */
+export const areaById = (id: string): UsableArea | undefined => (/^[a-z0-9-]+$/.test(id) ? usable(getArea(id)) : undefined) ?? undefined;
 
 /** Straight-line distance in metres (haversine). */
 export function distanceM(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {

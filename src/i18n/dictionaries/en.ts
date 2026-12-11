@@ -211,7 +211,7 @@ export const en = {
   },
   properties: {
     title: "Properties",
-    lead: "Browse example homes across the Costa Blanca. Use the filters to search by location, type, price and bedrooms.",
+    lead: "Browse our selection of homes across the Costa Blanca. Use the filters to search by location, type, price and bedrooms.",
     demoBadge: "Demo",
     demoNotice: "Demo properties: illustrative examples, not for sale.",
     demoNoticeLong:
@@ -220,6 +220,7 @@ export const en = {
     examplePrice: "Example price",
     priceForType: "Price for this type of home",
     askingPrice: "Asking price",
+    priceFromOptions: "From · {n} options",
     viewDetails: "View details",
     viewAll: "View all properties",
     noListings:
@@ -259,6 +260,7 @@ export const en = {
     },
     condition: {
       "new-build": "New-build",
+      renovated: "Renovated",
       resale: "Resale",
     },
     specs: {
@@ -313,10 +315,12 @@ export const en = {
       headingListing: "Around this home",
       headingTown: "About {town}",
       leadListing: "Places near this home that we have checked against their own websites or official listings. Tap a point on the map to see what is there.",
+      leadArea: "Places in and around {town} that we have checked against their own websites or official listings. Tap a point on the map to see what is there.",
       leadTown: "Places in {town} that we have checked against their own websites or official listings. This is a fictional demo home: the pin marks an example spot in the town, not a real address, and no distances are given.",
       awaiting: "Awaiting your approval: this area appears only on the local preview until you approve the places.",
       method: "Distances are in a straight line from the home, not travel distances. Places checked {date}; details can change, so please confirm before relying on them.",
       methodTown: "Places checked {date}; details can change, so please confirm before relying on them.",
+      methodArea: "Places checked {date}.",
       all: "All",
       groups: { food: "Food & drink", schools: "Schools", daily: "Shops & health", nature: "Beaches & nature", activities: "Activities" },
       categories: {
@@ -439,6 +443,11 @@ export const en = {
       expected: "Expected {date}",
       available: "Available",
       completionShort: "Completion",
+      fromLabel: "From",
+      fromPrice: "From {price}",
+      optionNumber: "Option {n}",
+      optionAsk: "Ask about this option",
+      optionText: "Hello Christian, I am interested in {name}: {option} (ref {ref}). Could you tell me more? {url}",
       completionEstimate: "{date}",
       groupProperty: "The property",
       groupOutdoor: "Outdoor space",
@@ -520,7 +529,7 @@ export const en = {
     homesTitle: ["A considered", "selection"],
     homesLead: "Compare price, location, rooms and size at a glance.",
     tabsLabel: "Show homes",
-    tabs: { all: "All", "new-build": "New-build", resale: "Resale" },
+    tabs: { all: "All", "new-build": "New-build", renovated: "Renovated", resale: "Resale" },
     slideOf: "of",
     areaEyebrow: "Explore the setting",
     areaTitle: ["Choose the way", "you want to live"],

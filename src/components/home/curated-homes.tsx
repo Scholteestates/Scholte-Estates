@@ -24,7 +24,7 @@ export function CuratedHomes({
   tabsLabel: string;
   carousel: { prev: string; next: string; of: string };
 }) {
-  const tabs: Tab[] = (["all", "new-build", "resale"] as Tab[]).filter(
+  const tabs: Tab[] = (["all", "new-build", "renovated", "resale"] as Tab[]).filter(
     (t) => t === "all" || properties.some((p) => p.condition === t),
   );
   const [tab, setTab] = useState<Tab>("all");

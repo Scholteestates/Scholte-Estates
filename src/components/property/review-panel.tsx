@@ -29,7 +29,7 @@ export function ReviewPanel({ listing }: { listing: BuiltListing }) {
     <details aria-label="Private review" className="group border-b border-gold-400/40 bg-ivory-100">
       <summary className="container-page flex cursor-pointer list-none items-center gap-3 py-2.5 text-xs text-muted">
         <span className="font-semibold tracking-[0.18em] text-gold-600 uppercase">Private review · not public</span>
-        <span>Publication {e?.publishable ? "allowed" : "blocked"} · {listing.gaps.length} notes</span>
+        <span>{s.source.providerRef} · Publication {e?.publishable ? "allowed" : "blocked"} · {listing.gaps.length} notes</span>
         <span className="ml-auto font-semibold text-forest-900 group-open:hidden">Open review panel +</span>
         <span className="ml-auto hidden font-semibold text-forest-900 group-open:inline">Close −</span>
       </summary>

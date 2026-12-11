@@ -235,3 +235,62 @@ node scripts/listings/publish.mts pull --to live
 - `publish.mts` uploads the MP4s as they are (checked by SHA-256 like the
   photos) and re-encodes the poster; each watched play costs about 20 MB of
   Netlify traffic, nothing loads until the visitor presses play.
+
+## Homes offered as options: one listing (added 2026-12-11)
+
+Owner, 2026-12-11: homes of the same type in one development (e.g. a
+ground-floor bungalow with a garden and a top-floor one with a roof solarium,
+listed with the same photos) are shown as **one listing that offers the
+options side by side**, saying why the photos are shared and when the keys are
+expected.
+
+- **Lead:** the cheapest option tells the story. Its overlay has an `options`
+  scene (`heading`, `body`, `items: [{ ref, title, text, plan? }]`, the lead
+  included). Each option shows its own plan (a classification id of *that*
+  listing), price, rooms, sizes, completion and an "Ask about this option"
+  WhatsApp message with its reference.
+- **Other options:** a minimal overlay with `optionOf: "<lead ref>"` (name,
+  summary, classification showing only its own plan, `cover` = that plan,
+  `chapters: []`). It has no page, card or sitemap entry, and is hidden while
+  the lead is not published.
+- The page shows "From" with the lowest price and the references joined
+  ("N9884 · N9885"); the card says "From · 2 options". Facts the options do not
+  share (terrace, price, energy if different) move into the option cards.
+- **Publish them together** (`publish.mts publish N9884 N9885 --to live --yes`);
+  an option without its lead is refused. Each reference keeps its own daily
+  check: if one is withdrawn, the page shows the other alone.
+- The private preview of an option redirects to its lead, with one review
+  panel per listing. Approve each reference with `sync.mts approve`.
+- **The card shows the opening collage** (owner, 2026-12-11): the lead's
+  `hero.image` and the next two `hero.images`, one large and two small, instead
+  of a single photo. The card's built area is left off when the options differ.
+- **A live home that becomes an option** (N9892 → N9577, N8681 → N8677 on
+  11 Dec): its old address redirects permanently (308) to the lead's page
+  (`next.config.ts` reads `.published/listings.json` at build time). The lead
+  is not always the cheapest: keep the one with the richer story. Its name,
+  summary, opening and intro cards must be true for every option; a film or
+  plan chapter of one option moves to the lead or into its option card.
+  Overlay patch for those two pairs: `_work/2026-12-11/gen/options-pairs.py`
+  (re-run it after their generators).
+
+## Area profile per listing (added 2026-12-11)
+
+`areaProfile: "<id>"` in an overlay picks the area chapter's profile
+(`src/data/areas/<id>.json`) when the feed's town or neighbourhood name leads
+to the wrong one, e.g. Orihuela Costa homes in La Zenia or Villamartín. It
+replaces the lookup by name, under the same rule: an unapproved profile shows
+only on the local dev server.
+
+## Generic map points and plots that are not land (added 2026-12-11)
+
+- **`locationWithheld: true`** when the feed's map point does not place the
+  home. Some MLS agencies give one point to many listings (in the feed of
+  7 Dec 2026, one Ciudad Quesada point was shared by 24 listings and one
+  Orihuela Costa point by 29). The area chapter then shows the town map, its
+  checked places and the listing's own area text, with no home pin and no
+  distances; no page text or "why" reason may rest on a distance from that
+  point. Note the reason in `privateChecks` and ask the agency for the
+  address. Count how many feed listings share a point before trusting it.
+- **`withheldFacts: ["plot"]`** hides a plot figure that is not the home's
+  own land, such as a penthouse or flat whose terrace or share of the grounds
+  the feed gives as its plot (key facts, facts table, option rows and card).

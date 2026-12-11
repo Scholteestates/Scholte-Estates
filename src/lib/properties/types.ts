@@ -16,7 +16,8 @@
 import type { Locale } from "@/i18n/config";
 
 export type PropertyType = "apartment" | "townhouse" | "villa" | "bungalow" | "plot" | "penthouse" | "country-house" | "other";
-export type PropertyCondition = "new-build" | "resale";
+/** "renovated": an older building renovated for sale (real listings whose overlay labels them so; the feed calls them new builds). */
+export type PropertyCondition = "new-build" | "renovated" | "resale";
 export type PoolType = "private" | "communal" | "none";
 export type Localized<T = string> = Record<Locale, T>;
 
@@ -69,8 +70,10 @@ export interface Property {
   town: string;
   area?: string;
   priceEur: number;
-  /** Real listings: "type" = supplied price for this type of home (new builds), "asking" = the listing agency's asking price. */
-  priceKind?: "type" | "asking";
+  /** Real listings: "type" = supplied price for this type of home (new builds), "asking" = the listing agency's asking price, "from" = the lowest of several options (see optionCount). */
+  priceKind?: "type" | "asking" | "from";
+  /** Real listings offered as several options of one home (e.g. ground or top floor): how many. */
+  optionCount?: number;
   currency: "EUR";
   bedrooms: number;
   bathrooms: number;

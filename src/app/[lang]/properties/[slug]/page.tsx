@@ -19,7 +19,7 @@ import type { GalleryItem } from "@/components/property/story-gallery";
 import { areaForPlace } from "@/lib/areas";
 import { buildAreaSection } from "@/lib/areas/view";
 import { ImmersiveStory } from "@/components/property/immersive-story";
-import { getPublishedListing, listingMediaUrl } from "@/lib/listings/published";
+import { getListingOptions, getPublishedListing, listingMediaUrl } from "@/lib/listings/published";
 import { buildListingView, listingBasics } from "@/lib/listings/view";
 
 // Every property page is prerendered; render blocking so unknown slugs return a real 404.
@@ -69,7 +69,8 @@ export default async function PropertyPage({ params }: PageProps<"/[lang]/proper
   // A published real home: the same story builder as the private preview, without preview notices.
   const real = getPublishedListing(slug);
   if (real) {
-    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), unoptimized: false, asOf: real.checkedAt });
+    const options = getListingOptions(real).map((x) => ({ listing: x, media: (file: string) => listingMediaUrl(x.slug, file) }));
+    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), unoptimized: false, asOf: real.checkedAt, options });
     if (!built) notFound();
     return built.kind === "immersive" ? <ImmersiveStory v={built.view} /> : <PropertyStory v={built.view} />;
   }

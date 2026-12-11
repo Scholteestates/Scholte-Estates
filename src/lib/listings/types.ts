@@ -242,6 +242,12 @@ export interface ListingOverlay {
   area?: { heading: Text; body: Text; places: VerifiedPlace[] };
   /** Supplied distances we hold back (e.g. contradicted elsewhere in the feed). */
   withheldDistances?: { key: string; reason: string }[];
+  /**
+   * The feed's map point does not place this home (e.g. one generic point an agency gives many
+   * listings): the area chapter shows the town and its checked places with the listing's own area
+   * text, without a home pin or distances. The reason goes in `privateChecks`.
+   */
+  locationWithheld?: boolean;
   /** Replaces the generic "from price" note when it does not fit (e.g. a self-build package). */
   priceNote?: Text;
   /**
@@ -271,8 +277,10 @@ export interface ListingOverlay {
    * built area while the plan draws far less). "built" and "useful" hide a floor area that does not
    * fit the plan (a 189 m² built figure for a 100 m² single-level layout; a useful area that counts
    * one floor of two): the figures left on the page must add up at a glance (owner, 2026-12-10).
+   * "plot" hides a plot figure that is not the home's own land (a penthouse or flat whose terrace or
+   * share of the grounds the feed gives as its plot).
    */
-  withheldFacts?: ("completion" | "pool" | "terrace" | "built" | "useful")[];
+  withheldFacts?: ("completion" | "pool" | "terrace" | "built" | "useful" | "plot")[];
   /**
    * Floors the built area is spread over, from the plans or the supplied description. Shown beside
    * the built area ("over three floors") so a built area close to or above the plot size makes sense.
@@ -339,6 +347,19 @@ export interface ListingOverlay {
   flagsCleared?: { kind: string; note: string; by: string; at: string }[];
   /** Leave the supplied description off the page (e.g. it carries another agency's contact details). */
   hideSuppliedDescription?: boolean;
+  /**
+   * Shown on another listing's page as one of its options (owner, 2026-12-11: units of one home
+   * type in the same development appear as one listing with a choice). The reference of that
+   * listing, whose `options` scene names this one. Such a listing has no page, card or sitemap
+   * entry of its own, and is not shown at all while that listing is not published.
+   */
+  optionOf?: string;
+  /**
+   * The area profile (`src/data/areas/<id>.json`) for this listing's area chapter, when its neighbourhood or
+   * town name does not lead to the right one (e.g. an Orihuela Costa home in La Zenia or Villamartín). It
+   * replaces the lookup by name; like any profile, an unapproved one shows only on the local dev server.
+   */
+  areaProfile?: string;
   /**
    * Feed blockers resolved in writing with the developer or the listing agency
    * (docs/listings-publishing.md, "Who to contact"). Recorded by a person from
@@ -412,7 +433,15 @@ export type OverlayScene =
   | (SceneBase & { kind: "figure"; value: string; unit: Text; heading: Text; body: Text; image?: number; imageCrop?: ImageCrop; imageCaption?: Text; planLink?: boolean })
   /** A floor plan with its measurements (example plans stay labelled). */
   | (SceneBase & { kind: "plan"; image: number; heading: Text; body: Text; rows: { label: Text; value: string }[]; note?: Text })
-  /** Where the verified area map goes. */
+  /**
+   * One home type offered as several listings of the same development (e.g. ground floor with a
+   * garden or top floor with a solarium), shown side by side. Each item is a listing reference:
+   * this listing, or one whose overlay has `optionOf` set to this listing. Price, rooms, sizes and
+   * completion come from each listing's own supplied facts; `plan` is a photo id of that listing
+   * (its own floor plan). Items whose listing is not available are left out; with fewer than two
+   * the scene is left out and the page shows this listing alone.
+   */
+  | (SceneBase & { kind: "options"; heading: Text; body: Text; items: { ref: string; title: Text; text: Text; plan?: number }[] })
   /** Where the verified area map goes; optional own heading and text replace the area profile's story. */
   | (SceneBase & { kind: "area"; heading?: Text; story?: { en: string[]; es: string[] } });
 

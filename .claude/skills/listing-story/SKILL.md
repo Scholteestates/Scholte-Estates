@@ -101,6 +101,17 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-11 (11:04) — Christian on the live site: two apartments of one
+  building with the same photos (San Fulgencio N9577/N9892, Cabo Roig
+  N8677/N8681) must also be one listing with options, and its card shows the
+  opening collage. Check live pairs too, not only new drafts; redirect the
+  option's old page to the lead.
+- 2026-12-11 — Christian: homes of the same type in one development with the
+  same photos (N9884 ground floor + N9885 top floor) are one listing with two
+  options, explaining why the photos are shared and whether the keys are
+  ready. Lead overlay gets an `options` scene; the others `optionOf` (see
+  docs/listings-publishing.md). Orihuela Costa homes name their area profile
+  with `areaProfile` (La Zenia, Villamartín…) instead of the town lookup.
 - 2026-12-09 — Christian: "I have all permissions I need". Do not re-ask about
   registration or MLS own-CRM; per-home blockers go to the developer or listing
   agency (the intake check lists whom to ask).
@@ -228,3 +239,8 @@ same release. Runbook: `docs/listings-publishing.md`.
   his own plain words: the auto-mode check blocked `sync.mts approve` taken
   from "get this on the website now". Ask him to approve the named homes and
   area maps first.
+- 2026-12-11 — 23 MLS Costa homes imported for preview with `preview.mts
+  import` took the RedSP defaults (provider, licence clause, agency wording,
+  `redsp-…` slug). The importer now takes `--provider` and reads it from a
+  provider folder's name (`.private/listings/mlscosta`); check
+  `source.provider` after any import outside `sync.mts`.

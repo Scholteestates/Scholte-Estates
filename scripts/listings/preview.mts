@@ -1,11 +1,13 @@
 /**
  * Private listing preview pipeline (Phase 1, docs/real-listings-plan.md).
  *
- *   node scripts/listings/preview.ts import --feed <kyero.xml> --dir <private dir> --ref <ref> [--ref …]
+ *   node scripts/listings/preview.ts import --feed <kyero.xml> --dir <private dir> --ref <ref> [--ref …] [--provider redsp|mlscosta]
  *   node scripts/listings/preview.ts build  --dir <private dir>
  *
  * `import` normalises the chosen listings from a Kyero v3 feed into
  * <dir>/supplied/<ref>.json and downloads their photos to <dir>/images/<ref>/.
+ * The provider (licence, agency wording, page slug) comes from --provider, or
+ * from the folder's name when it is a provider's (…/mlscosta), else RedSP.
  * `build` merges each supplied listing with our overlay (<dir>/overlays/<ref>.json:
  * photo classification, captions, chapter texts), keeps only supported
  * chapters, and writes <dir>/stories.json plus an internal <dir>/gap-report.md.
@@ -17,7 +19,7 @@
 import { mkdir, readFile, readdir, writeFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { Approval, BuiltListing, CatalogueEntry, Gap, ListingOverlay, SuppliedListing } from "../../src/lib/listings/types.ts";
+import type { Approval, BuiltListing, CatalogueEntry, Gap, ListingOverlay, Provider, SuppliedListing } from "../../src/lib/listings/types.ts";
 import { withOwnImages } from "./lib/own-images.mts";
 import { factsHash, normalise, readFeed, txt } from "./lib/feed.mts";
 import { eligibility, reviewFlags } from "./lib/review.mts";
@@ -49,12 +51,15 @@ async function runImport() {
   const parsed = readFeed(await readFile(feed, "utf8"));
   const props = parsed.properties;
   const readAt = (await stat(feed)).mtime.toISOString();
-  const feedName = one("feed-name") ?? "RedSP public trial feed (Kyero v3)";
+  // MLS Costa homes imported here once kept the RedSP default: the wrong licence, agency wording and slug.
+  const provider = (one("provider") ?? (path.basename(dir) === "mlscosta" ? "mlscosta" : "redsp")) as Provider;
+  if (provider !== "redsp" && provider !== "mlscosta") throw new Error("--provider must be redsp or mlscosta");
+  const feedName = one("feed-name") ?? (provider === "mlscosta" ? `MLS Costa export feed (${parsed.format})` : "RedSP public trial feed (Kyero v3)");
 
   for (const ref of refs) {
     const node = props.find((p) => txt(p, "ref") === ref);
     if (!node) throw new Error(`reference ${ref} not in feed`);
-    const listing = normalise(node, parsed.format, feedName, readAt);
+    const listing = normalise(node, parsed.format, feedName, readAt, provider);
 
     const imgDir = path.join(dir, "images", ref);
     await mkdir(imgDir, { recursive: true });
@@ -64,6 +69,9 @@ async function runImport() {
       if (!existsSync(target)) {
         const res = await fetch(img.url);
         if (!res.ok) throw new Error(`photo ${img.url}: HTTP ${res.status}`);
+        // A bot filter answers 200 with an HTML page: never store that as a photo, and do not retry around it.
+        const type = res.headers.get("content-type") ?? "";
+        if (!type.startsWith("image/")) throw new Error(`photo ${img.url}: not an image (${type || "no content type"}); the host may be blocking automated downloads`);
         await writeFile(target, Buffer.from(await res.arrayBuffer()));
       }
       img.file = `images/${ref}/${file}`;
@@ -71,7 +79,7 @@ async function runImport() {
 
     await mkdir(path.join(dir, "supplied"), { recursive: true });
     await writeFile(path.join(dir, "supplied", `${ref}.json`), JSON.stringify(listing, null, 2));
-    console.log(`imported ${ref}: ${listing.images.length} photos`);
+    console.log(`imported ${ref} (${provider}): ${listing.images.length} photos`);
   }
 }
 

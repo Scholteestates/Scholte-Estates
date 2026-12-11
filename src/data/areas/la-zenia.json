@@ -1,0 +1,228 @@
+{
+  "id": "la-zenia",
+  "name": "La Zenia",
+  "centre": {
+    "lat": 37.9245,
+    "lng": -0.72524,
+    "source": "Nominatim: Urbanización La Zenia, Urbanización La Zenia II, Orihuela, el Baix Segura / La Vega Baja, Alicante, 03189 (node 297895674)"
+  },
+  "radiusM": 2000,
+  "places": [
+    {
+      "name": "Cala Bosque (Playa de La Zenia)",
+      "category": "beach",
+      "lat": 37.9235064,
+      "lng": -0.7223693,
+      "osm": "way/27298184",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/cala-bosque",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Blue Flag beach also known as Playa de La Zenia: 258 m of fine sand with lifeguards, a promenade and an accessible bathing point.",
+        "es": "Playa con Bandera Azul, también llamada playa de La Zenia: 258 m de arena fina con socorristas, paseo marítimo y punto de baño accesible."
+      }
+    },
+    {
+      "name": "Cala Cerrada",
+      "category": "beach",
+      "lat": 37.9267478,
+      "lng": -0.7213555,
+      "osm": "way/27298214",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/cala-cerrada",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Blue Flag cove in La Zenia: 167 m of fine white sand sheltered by high rocky walls, with lifeguards and a beach bar.",
+        "es": "Cala con Bandera Azul en La Zenia: 167 m de arena blanca y fina entre altas paredes rocosas, con socorristas y chiringuito."
+      }
+    },
+    {
+      "name": "La Mirada",
+      "category": "restaurant",
+      "lat": 37.924674,
+      "lng": -0.722599,
+      "osm": "node/2428260754",
+      "sourceUrl": "https://www.zeniaplaya.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Mediterranean restaurant by La Zenia beach with a sea-view terrace, pool and direct beach access: rice dishes, fish and tapas.",
+        "es": "Restaurante mediterráneo junto a la playa de La Zenia con terraza al mar, piscina y acceso directo a la playa: arroces, pescado y tapas."
+      }
+    },
+    {
+      "name": "Alejandro's",
+      "category": "restaurant",
+      "lat": 37.9257773,
+      "lng": -0.7295189,
+      "osm": "node/4225082789",
+      "sourceUrl": "https://www.alejandros-restaurant.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Family-run bar restaurant in La Zenia since 1999: Mediterranean food with an international touch, terrace breakfasts, live music.",
+        "es": "Bar restaurante familiar en La Zenia desde 1999: cocina mediterránea con toque internacional, desayunos en terraza y música en directo."
+      }
+    },
+    {
+      "name": "De Bassus",
+      "category": "restaurant",
+      "lat": 37.9256731,
+      "lng": -0.7351665,
+      "osm": "node/5838581885",
+      "sourceUrl": "https://www.debassus.es/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "German beer hall in the Costa Zenia centre on Calle Malaquita: Bavarian cooking, beer from its own brewery and a children's play area.",
+        "es": "Cervecería alemana en el C.C. Costa Zenia, calle Malaquita: cocina bávara, cerveza de su propia fábrica y zona de juegos infantil."
+      }
+    },
+    {
+      "name": "Zenia Boulevard",
+      "category": "shop",
+      "lat": 37.9302819,
+      "lng": -0.735986,
+      "osm": "way/1122451568",
+      "sourceUrl": "https://zeniaboulevard.es/como-llegar",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Shopping centre in La Zenia with shops, restaurants and leisure, with direct access from the AP-7 motorway and the N-332.",
+        "es": "Centro comercial en La Zenia con tiendas, restaurantes y ocio, con acceso directo desde la autopista AP-7 y la N-332."
+      }
+    },
+    {
+      "name": "Consum La Zenia",
+      "category": "shop",
+      "lat": 37.9254087,
+      "lng": -0.7303633,
+      "osm": "way/27911725",
+      "sourceUrl": "https://www.consum.es/en/supermarkets/orihuela-la-zenia/",
+      "sourceType": "venue website (supermarket chain)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Consum supermarket on the Villamartín road in La Zenia, with butcher, fish counter, bakery, parking and home delivery.",
+        "es": "Supermercado Consum en la carretera de Villamartín (La Zenia), con carnicería, pescadería, panadería, aparcamiento y envío a domicilio."
+      }
+    },
+    {
+      "name": "C.S. Orihuela Costa",
+      "category": "health",
+      "lat": 37.9113121,
+      "lng": -0.7409429,
+      "osm": "way/350668904",
+      "sourceUrl": "https://torrevieja.san.gva.es/es/c.s.-orihuela-costa",
+      "sourceType": "health department (Departamento de Salud de Torrevieja)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public health centre of the Torrevieja health department at C/ Mar 1, Aguamarina, with an urgent-care service.",
+        "es": "Centro de salud público del departamento de salud de Torrevieja en la C/ Mar 1 (Aguamarina), con servicio de urgencias."
+      }
+    },
+    {
+      "name": "CEIP Los Dolses",
+      "category": "school",
+      "lat": 37.9376198,
+      "lng": -0.7398595,
+      "osm": "way/203678092",
+      "sourceUrl": "https://portal.edu.gva.es/03015567/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Nicolás de Bussi, with a class for two-year-olds.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle Nicolás de Bussi, con aula para niños de 2 años."
+      }
+    },
+    {
+      "name": "IES Playa Flamenca",
+      "category": "school",
+      "lat": 37.9378171,
+      "lng": -0.7434608,
+      "osm": "way/331736214",
+      "sourceUrl": "https://portal.edu.gva.es/iesplayaflamenca/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Orégano, with ESO, Bachillerato and vocational courses.",
+        "es": "Instituto público (IES) en la calle Orégano, con ESO, Bachillerato y ciclos de Formación Profesional."
+      }
+    },
+    {
+      "name": "Villamartín Golf",
+      "category": "golf",
+      "lat": 37.9382703,
+      "lng": -0.7596867,
+      "osm": "way/27249332",
+      "sourceUrl": "https://www.lafincaresort.com/en/golf/villamartin-golf",
+      "sourceType": "venue website (La Finca Resort)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Mature course open since 1972, with varied vegetation and Mediterranean views; the restored clubhouse has a restaurant with a roof terrace.",
+        "es": "Campo maduro abierto desde 1972, con vegetación variada y vistas al Mediterráneo; la casa club restaurada tiene restaurante con azotea."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "CEIP Playas de Orihuela",
+      "reason": "The school portal gives Calle Pino Piñonero 1 A, but the OSM school polygon there (way/1229025537) has no name or address."
+    },
+    {
+      "name": "Zenia Lounge",
+      "reason": "Own website confirms Malaquita 1, C.C. Costa Zenia, but there is no OSM element for it."
+    },
+    {
+      "name": "Casa Manolo",
+      "reason": "Own website gives Avenida de la Playa 5, but there is no OSM element for it."
+    },
+    {
+      "name": "Laterracica",
+      "reason": "Own website behind a bot check; could not be checked."
+    },
+    {
+      "name": "Beach House",
+      "reason": "In OSM, but no own website or official page found."
+    },
+    {
+      "name": "Lidl and Mercadona (La Zenia)",
+      "reason": "No store page checked; Consum La Zenia is listed instead."
+    },
+    {
+      "name": "Cala Estaca, Cala Mosca and Cala Capitán",
+      "reason": "Already in the Playa Flamenca and Cabo Roig profiles; not repeated here."
+    },
+    {
+      "name": "Makai Cafe, Coffee del Mar and The Lobster",
+      "reason": "Rejected in the Playa Flamenca research (directory sources only); not re-checked."
+    },
+    {
+      "name": "Playa Flamenca Saturday market",
+      "reason": "Directory sources only; no town-hall page."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in La Zenia",
+      "es": "La vida en La Zenia"
+    },
+    "body": {
+      "en": [
+        "La Zenia is a seaside neighbourhood in Orihuela Costa. Its beach, Cala Bosque, is a broad sweep of sand with the Blue Flag and a seafront walk, and right beside it the cove of Cala Cerrada is tucked between rock walls.",
+        "Eat rice or fish on the terrace at La Mirada with the beach a step away, or try Alejandro's, family-run since 1999, which also puts on live music. De Bassus brews its own beer to go with Bavarian dishes. For shopping there are Zenia Boulevard and a Consum supermarket, and Villamartín Golf is a short drive inland."
+      ],
+      "es": [
+        "La Zenia es una urbanización a orillas del mar, en Orihuela Costa. Su playa, Cala Bosque, tiene la Bandera Azul, un amplio arenal y un paseo junto al agua; justo a su lado, Cala Cerrada se esconde entre paredes de roca.",
+        "Coma arroz o pescado en la terraza de La Mirada, con la arena a un paso, o pruebe Alejandro's, un negocio familiar desde 1999 que también ofrece actuaciones musicales. De Bassus elabora su propia cerveza para acompañar sus platos bávaros. Para las compras están Zenia Boulevard y un supermercado Consum, y Villamartín Golf queda a un corto trayecto tierra adentro."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": null,
+    "approvedAt": null
+  }
+}
