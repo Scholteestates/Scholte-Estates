@@ -101,6 +101,12 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-11 — Christian: homes of the same type in one development with the
+  same photos (N9884 ground floor + N9885 top floor) are one listing with two
+  options, explaining why the photos are shared and whether the keys are
+  ready. Lead overlay gets an `options` scene; the others `optionOf` (see
+  docs/listings-publishing.md). Orihuela Costa homes name their area profile
+  with `areaProfile` (La Zenia, Villamartín…) instead of the town lookup.
 - 2026-12-09 — Christian: "I have all permissions I need". Do not re-ask about
   registration or MLS own-CRM; per-home blockers go to the developer or listing
   agency (the intake check lists whom to ask).

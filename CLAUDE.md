@@ -270,6 +270,10 @@ expires 2027-12-10): `docs/listings-setup.md`.
   (rank, hero photo, intro pair, one-home story, area photo; owner: "the most
   expensive and good looking properties and images"): see
   `docs/listings-publishing.md`. Real photographs only in hero, intro and story.
+- **Options (2026-12-11, owner):** the same type of home in one development
+  with the same photos is one listing: the lead's `options` scene, the others
+  `optionOf` (no page of their own; publish together). `areaProfile` in an
+  overlay picks its area map by id. Runbook: `docs/listings-publishing.md`.
 - **Approvals are Christian's own words.** `sync.mts approve --by "Christian
   Scholte"` and an area's `approval.approvedBy` are recorded only after he
   plainly approves those homes or maps in chat; a general "get it on the
