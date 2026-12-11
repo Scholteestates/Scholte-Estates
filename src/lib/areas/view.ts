@@ -38,8 +38,9 @@ const fill = (tpl: string, v: Record<string, string>) => tpl.replace(/\{(\w+)\}/
 
 /**
  * Builds the area section. With `home` (a real listing) places get a
- * straight-line distance from the home; without it (demo homes) the map shows
- * the town only and no distances.
+ * straight-line distance from the home; without it (demo homes, or a real
+ * listing whose map point is withheld: `pointWithheld`) the map shows the town
+ * only and no distances.
  */
 export function buildAreaSection(
   area: AreaProfile,
@@ -47,7 +48,7 @@ export function buildAreaSection(
   dict: Dictionary,
   locale: "en" | "es",
   home?: { lat: number; lng: number },
-  opts: { examplePin?: boolean; precision?: "exact" | "development" | "approximate"; story?: { heading?: { en: string; es: string }; body?: { en: string[]; es: string[] } } } = {},
+  opts: { examplePin?: boolean; pointWithheld?: boolean; precision?: "exact" | "development" | "approximate"; story?: { heading?: { en: string; es: string }; body?: { en: string[]; es: string[] } } } = {},
 ): AreaSection {
   const t = dict.properties.areaMap;
   // RedSP gives one map point per development, not per home: say so on the pin, heading and distances.
@@ -78,13 +79,14 @@ export function buildAreaSection(
     }));
 
   // Real listings tell the story of the area (the listing's own text first, then the profile's).
-  const storyHeading = home ? (opts.story?.heading ?? area.story?.heading)?.[locale] : undefined;
-  const storyBody = home ? (opts.story?.body ?? area.story?.body)?.[locale] : undefined;
+  const listing = Boolean(home) || Boolean(opts.pointWithheld);
+  const storyHeading = listing ? (opts.story?.heading ?? area.story?.heading)?.[locale] : undefined;
+  const storyBody = listing ? (opts.story?.body ?? area.story?.body)?.[locale] : undefined;
 
   return {
     label: t.label,
     heading: storyHeading ?? (home ? (dev || approx ? t.headingDevelopment : t.headingListing) : fill(t.headingTown, { town: area.name })),
-    lead: home ? (dev || approx ? t.leadDevelopment : t.leadListing) : fill(t.leadTown, { town: area.name }),
+    lead: home ? (dev || approx ? t.leadDevelopment : t.leadListing) : fill(opts.pointWithheld ? t.leadArea : t.leadTown, { town: area.name }),
     story: storyBody?.length ? storyBody : undefined,
     notice: approved ? undefined : t.awaiting,
     method: fill(home ? (dev ? t.methodDevelopment : approx ? t.methodApproximate : t.method) : t.methodTown, { date }),

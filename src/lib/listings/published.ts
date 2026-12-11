@@ -106,7 +106,7 @@ export function toProperty(l: PublishedListing): Property {
     bedrooms: s.bedrooms ?? 0,
     bathrooms: s.bathrooms ?? 0,
     builtAreaM2: o.withheldFacts?.includes("built") ? undefined : (s.builtM2 ?? undefined),
-    plotAreaM2: s.plotM2 ?? undefined,
+    plotAreaM2: o.withheldFacts?.includes("plot") ? undefined : (s.plotM2 ?? undefined),
     terraceAreaM2: o.withheldFacts?.includes("terrace") ? undefined : (s.terraceM2 ?? undefined),
     pool: s.pool ?? "none",
     seaView: false,

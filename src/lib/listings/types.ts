@@ -242,6 +242,12 @@ export interface ListingOverlay {
   area?: { heading: Text; body: Text; places: VerifiedPlace[] };
   /** Supplied distances we hold back (e.g. contradicted elsewhere in the feed). */
   withheldDistances?: { key: string; reason: string }[];
+  /**
+   * The feed's map point does not place this home (e.g. one generic point an agency gives many
+   * listings): the area chapter shows the town and its checked places with the listing's own area
+   * text, without a home pin or distances. The reason goes in `privateChecks`.
+   */
+  locationWithheld?: boolean;
   /** Replaces the generic "from price" note when it does not fit (e.g. a self-build package). */
   priceNote?: Text;
   /**
@@ -271,8 +277,10 @@ export interface ListingOverlay {
    * built area while the plan draws far less). "built" and "useful" hide a floor area that does not
    * fit the plan (a 189 m² built figure for a 100 m² single-level layout; a useful area that counts
    * one floor of two): the figures left on the page must add up at a glance (owner, 2026-12-10).
+   * "plot" hides a plot figure that is not the home's own land (a penthouse or flat whose terrace or
+   * share of the grounds the feed gives as its plot).
    */
-  withheldFacts?: ("completion" | "pool" | "terrace" | "built" | "useful")[];
+  withheldFacts?: ("completion" | "pool" | "terrace" | "built" | "useful" | "plot")[];
   /**
    * Floors the built area is spread over, from the plans or the supplied description. Shown beside
    * the built area ("over three floors") so a built area close to or above the plot size makes sense.

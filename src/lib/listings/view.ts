@@ -174,6 +174,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     const terraceM2 = hide.has("terrace") ? undefined : x.terraceM2;
     const builtM2 = hide.has("built") ? undefined : x.builtM2;
     const usefulM2 = hide.has("useful") ? undefined : x.usefulM2;
+    const plotM2 = hide.has("plot") ? undefined : x.plotM2;
     const keyFacts: KeyFact[] = [
       [t.specs.beds, String(x.bedrooms)],
       [t.specs.baths, String(x.bathrooms)],
@@ -181,7 +182,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
       ...(builtM2 ? ([[t.specs.built, m2(builtM2)!, floorsNote]] as KeyFact[]) : usefulM2 ? ([[L.useful, m2(usefulM2)!]] as KeyFact[]) : []),
       // Without a plot, the terrace takes its place only when it is a real outdoor room: a balcony-size
       // terrace under the price undersells the home (owner's review, 2026-12-10); it stays in the facts table.
-      ...(x.plotM2 ? ([[t.specs.plot, m2(x.plotM2)!]] as KeyFact[]) : terraceM2 && terraceM2 >= 10 ? ([[t.specs.terrace, m2(terraceM2)!]] as KeyFact[]) : []),
+      ...(plotM2 ? ([[t.specs.plot, m2(plotM2)!]] as KeyFact[]) : terraceM2 && terraceM2 >= 10 ? ([[t.specs.terrace, m2(terraceM2)!]] as KeyFact[]) : []),
     ];
     const condition = o.conditionLabel?.[locale] ?? t.condition[x.condition];
     /** Key ready when the supplier says so; otherwise the expected completion month. */
@@ -200,7 +201,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
         [t.specs.built, m2(builtM2)],
         [L.floors, o.floors && o.floors > 1 && builtM2 ? String(o.floors) : undefined],
         [L.useful, m2(usefulM2)],
-        [t.specs.plot, m2(x.plotM2)],
+        [t.specs.plot, m2(plotM2)],
         [t.specs.terrace, m2(terraceM2)],
         [L.parking, x.parkingSpaces ? String(x.parkingSpaces) : undefined],
       ].filter(([, v]) => v) as [string, string][]),
@@ -211,7 +212,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
       ...(mls || !status ? [] : ([[L.completion, status]] as [string, string][])),
       [t.specs.reference, x.source.providerRef],
     ];
-    return { typeLabel, builtM2, terraceM2, keyFacts, condition, status, completion, specs };
+    return { typeLabel, builtM2, plotM2, terraceM2, keyFacts, condition, status, completion, specs };
   };
   const own = factsOf(d);
 
@@ -313,7 +314,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     rooms,
     // No illustrative setting for real listings; the area map shows checked places only.
     setting: undefined,
-    area: townArea ? buildAreaSection(townArea.area, townArea.approved, dict, locale, d.coordinates, { precision: d.locationPrecision === "exact" ? "exact" : d.locationPrecision === "development" ? "development" : "approximate", story: { heading: areaScene?.heading, body: areaScene?.story } }) : undefined,
+    area: townArea ? buildAreaSection(townArea.area, townArea.approved, dict, locale, o.locationWithheld ? undefined : d.coordinates, { pointWithheld: o.locationWithheld, precision: d.locationPrecision === "exact" ? "exact" : d.locationPrecision === "development" ? "development" : "approximate", story: { heading: areaScene?.heading, body: areaScene?.story } }) : undefined,
     facts: {
       overview: s.overview,
       description,
@@ -384,7 +385,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
         [t.specs.beds, String(x.bedrooms)],
         [t.specs.baths, String(x.bathrooms)],
         ...(f.builtM2 ? ([[t.specs.built, m2(f.builtM2)!]] as [string, string][]) : []),
-        ...(x.plotM2 ? ([[t.specs.plot, m2(x.plotM2)!]] as [string, string][]) : []),
+        ...(f.plotM2 ? ([[t.specs.plot, m2(f.plotM2)!]] as [string, string][]) : []),
         ...(f.terraceM2 ? ([[t.specs.terrace, m2(f.terraceM2)!]] as [string, string][]) : []),
         // A rating shown once for the home when every option has the same; otherwise per option.
         ...(!energy && x.energy ? ([[L.energy, `${grade(x.energy.consumption)} · ${grade(x.energy.emissions)}`]] as [string, string][]) : []),

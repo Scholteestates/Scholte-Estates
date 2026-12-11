@@ -269,3 +269,17 @@ expected.
 to the wrong one, e.g. Orihuela Costa homes in La Zenia or Villamartín. It
 replaces the lookup by name, under the same rule: an unapproved profile shows
 only on the local dev server.
+
+## Generic map points and plots that are not land (added 2026-12-11)
+
+- **`locationWithheld: true`** when the feed's map point does not place the
+  home. Some MLS agencies give one point to many listings (in the feed of
+  7 Dec 2026, one Ciudad Quesada point was shared by 24 listings and one
+  Orihuela Costa point by 29). The area chapter then shows the town map, its
+  checked places and the listing's own area text, with no home pin and no
+  distances; no page text or "why" reason may rest on a distance from that
+  point. Note the reason in `privateChecks` and ask the agency for the
+  address. Count how many feed listings share a point before trusting it.
+- **`withheldFacts: ["plot"]`** hides a plot figure that is not the home's
+  own land, such as a penthouse or flat whose terrace or share of the grounds
+  the feed gives as its plot (key facts, facts table, option rows and card).

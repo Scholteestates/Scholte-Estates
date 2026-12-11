@@ -315,6 +315,7 @@ export const en = {
       headingListing: "Around this home",
       headingTown: "About {town}",
       leadListing: "Places near this home that we have checked against their own websites or official listings. Tap a point on the map to see what is there.",
+      leadArea: "Places in and around {town} that we have checked against their own websites or official listings. Tap a point on the map to see what is there.",
       leadTown: "Places in {town} that we have checked against their own websites or official listings. This is a fictional demo home: the pin marks an example spot in the town, not a real address, and no distances are given.",
       awaiting: "Awaiting your approval: this area appears only on the local preview until you approve the places.",
       method: "Distances are in a straight line from the home, not travel distances. Places checked {date}; details can change, so please confirm before relying on them.",

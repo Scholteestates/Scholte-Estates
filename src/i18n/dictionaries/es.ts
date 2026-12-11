@@ -317,6 +317,7 @@ export const es: Dictionary = {
       headingListing: "Alrededor de esta vivienda",
       headingTown: "Sobre {town}",
       leadListing: "Lugares cercanos a esta vivienda que hemos comprobado en sus propias webs o en listados oficiales. Toca un punto del mapa para ver qué hay.",
+      leadArea: "Lugares de {town} y alrededores que hemos comprobado en sus propias webs o en listados oficiales. Toca un punto del mapa para ver qué hay.",
       leadTown: "Lugares de {town} que hemos comprobado en sus propias webs o en listados oficiales. Esta es una vivienda de demostración ficticia: el pin marca un punto de ejemplo en la localidad, no una dirección real, y no se indican distancias.",
       awaiting: "Pendiente de tu aprobación: esta zona solo aparece en la vista previa local hasta que apruebes los lugares.",
       method: "Las distancias son en línea recta desde la vivienda, no distancias de trayecto. Lugares comprobados el {date}; los datos pueden cambiar, así que confírmalos antes de basarte en ellos.",
