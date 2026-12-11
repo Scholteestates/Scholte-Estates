@@ -633,6 +633,10 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
                         <img src={it.plan.src} alt={it.plan.alt} loading="lazy" className="mx-auto block max-h-[62svh] w-auto max-w-full" />
                       </div>
                     </OpenInViewer>
+                    {/* A visible cue on phones, where the plan is small: the viewer shows it full screen. */}
+                    <ViewerButton src={it.plan.src} className={`mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold underline-offset-4 hover:underline ${dark ? "text-ivory-50" : "text-forest-900"}`}>
+                      {v.labels.openPlan} <span aria-hidden="true">↗</span>
+                    </ViewerButton>
                   </figure>
                 )}
                 <dl className="mt-6 text-sm">
