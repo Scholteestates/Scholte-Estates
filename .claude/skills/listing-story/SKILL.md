@@ -101,6 +101,11 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-11 (11:04) — Christian on the live site: two apartments of one
+  building with the same photos (San Fulgencio N9577/N9892, Cabo Roig
+  N8677/N8681) must also be one listing with options, and its card shows the
+  opening collage. Check live pairs too, not only new drafts; redirect the
+  option's old page to the lead.
 - 2026-12-11 — Christian: homes of the same type in one development with the
   same photos (N9884 ground floor + N9885 top floor) are one listing with two
   options, explaining why the photos are shared and whether the keys are

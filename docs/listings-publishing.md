@@ -261,6 +261,17 @@ expected.
   check: if one is withdrawn, the page shows the other alone.
 - The private preview of an option redirects to its lead, with one review
   panel per listing. Approve each reference with `sync.mts approve`.
+- **The card shows the opening collage** (owner, 2026-12-11): the lead's
+  `hero.image` and the next two `hero.images`, one large and two small, instead
+  of a single photo. The card's built area is left off when the options differ.
+- **A live home that becomes an option** (N9892 → N9577, N8681 → N8677 on
+  11 Dec): its old address redirects permanently (308) to the lead's page
+  (`next.config.ts` reads `.published/listings.json` at build time). The lead
+  is not always the cheapest: keep the one with the richer story. Its name,
+  summary, opening and intro cards must be true for every option; a film or
+  plan chapter of one option moves to the lead or into its option card.
+  Overlay patch for those two pairs: `_work/2026-12-11/gen/options-pairs.py`
+  (re-run it after their generators).
 
 ## Area profile per listing (added 2026-12-11)
 

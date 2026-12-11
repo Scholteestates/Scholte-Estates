@@ -24,18 +24,36 @@ export function PropertyCard({
   sizes?: string;
 }) {
   const img = p.images[0];
+  /** A listing offered as options (e.g. ground floor or penthouse) shows its opening collage (owner, 2026-12-11). */
+  const collage = p.optionCount && p.images.length >= 3 ? p.images.slice(0, 3) : null;
   const priceCaption = p.isDemo ? labels.examplePrice : p.priceKind === "from" ? labels.priceFromOptions.replace("{n}", String(p.optionCount ?? 2)) : p.priceKind === "type" ? labels.priceForType : p.priceKind === "asking" ? labels.askingPrice : null;
   return (
     <article className="group relative flex h-full flex-col bg-ivory-50">
       <div className="relative aspect-[3/2] overflow-hidden bg-ivory-200">
-        {img && (
-          <Image
-            src={img.src}
-            alt={img.alt[locale]}
-            fill
-            sizes={sizes}
-            className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
-          />
+        {collage ? (
+          <div className="grid h-full grid-cols-3 grid-rows-2 gap-1 bg-ivory-50">
+            {collage.map((c, i) => (
+              <div key={c.src} className={i === 0 ? "relative col-span-2 row-span-2 overflow-hidden" : "relative overflow-hidden"}>
+                <Image
+                  src={c.src}
+                  alt={c.alt[locale]}
+                  fill
+                  sizes={i === 0 ? sizes : "(min-width: 1024px) 11vw, (min-width: 640px) 17vw, 30vw"}
+                  className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          img && (
+            <Image
+              src={img.src}
+              alt={img.alt[locale]}
+              fill
+              sizes={sizes}
+              className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
+            />
+          )
         )}
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-forest-950/35 to-transparent" />
         <div className="absolute top-4 left-4 flex gap-2">

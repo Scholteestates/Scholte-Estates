@@ -90,6 +90,16 @@ export function toProperty(l: PublishedListing): Property {
   const areaImage = listingPhoto(l, o.showcase?.area);
   /** A home offered as several options (e.g. ground or top floor): the card shows the lowest price, "From · 2 options". */
   const options = shownOptions(l);
+  /** Such a listing shows its opening collage on the card instead of one photo (owner, 2026-12-11): the hero's first three photos. */
+  const collage = options.length && o.hero
+    ? [o.hero.image, ...(o.hero.images ?? [])]
+        .filter((id, i, all) => all.indexOf(id) === i)
+        .map((id) => listingPhoto(l, id))
+        .filter((p): p is PropertyImage => p !== null)
+        .slice(0, 3)
+    : [];
+  /** One built area on the card only when every option has it (otherwise each option's page row shows its own). */
+  const builtShared = options.every((x) => x.supplied.builtM2 === s.builtM2);
   return {
     slug: l.slug,
     reference: options.length ? options.map((x) => x.ref).join(" · ") : l.ref,
@@ -105,7 +115,7 @@ export function toProperty(l: PublishedListing): Property {
     currency: "EUR",
     bedrooms: s.bedrooms ?? 0,
     bathrooms: s.bathrooms ?? 0,
-    builtAreaM2: o.withheldFacts?.includes("built") ? undefined : (s.builtM2 ?? undefined),
+    builtAreaM2: o.withheldFacts?.includes("built") || !builtShared ? undefined : (s.builtM2 ?? undefined),
     plotAreaM2: o.withheldFacts?.includes("plot") ? undefined : (s.plotM2 ?? undefined),
     terraceAreaM2: o.withheldFacts?.includes("terrace") ? undefined : (s.terraceM2 ?? undefined),
     pool: s.pool ?? "none",
@@ -113,7 +123,7 @@ export function toProperty(l: PublishedListing): Property {
     title: o.summary,
     description: o.summary,
     features: { en: [], es: [] },
-    images: cover ? [cover] : [],
+    images: collage.length === 3 ? collage : cover ? [cover] : [],
     featured: Boolean(o.featured || o.showcase?.rank),
     ...(o.showcase?.rank ? { rank: o.showcase.rank } : {}),
     ...(areaImage ? { areaImage } : {}),
