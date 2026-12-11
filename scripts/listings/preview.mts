@@ -69,6 +69,9 @@ async function runImport() {
       if (!existsSync(target)) {
         const res = await fetch(img.url);
         if (!res.ok) throw new Error(`photo ${img.url}: HTTP ${res.status}`);
+        // A bot filter answers 200 with an HTML page: never store that as a photo, and do not retry around it.
+        const type = res.headers.get("content-type") ?? "";
+        if (!type.startsWith("image/")) throw new Error(`photo ${img.url}: not an image (${type || "no content type"}); the host may be blocking automated downloads`);
         await writeFile(target, Buffer.from(await res.arrayBuffer()));
       }
       img.file = `images/${ref}/${file}`;
