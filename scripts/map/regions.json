@@ -153,6 +153,24 @@
         "lat": 38.84084,
         "lng": 0.10611,
         "radiusKm": 8
+      },
+      {
+        "id": "la-zenia",
+        "lat": 37.9245,
+        "lng": -0.72524,
+        "radiusKm": 6.4
+      },
+      {
+        "id": "san-miguel-de-salinas",
+        "lat": 37.97691,
+        "lng": -0.78906,
+        "radiusKm": 8.3
+      },
+      {
+        "id": "villamartin",
+        "lat": 37.94127,
+        "lng": -0.75732,
+        "radiusKm": 6.6
       }
     ]
   }

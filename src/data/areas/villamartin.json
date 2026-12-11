@@ -1,0 +1,224 @@
+{
+  "id": "villamartin",
+  "name": "Villamartín",
+  "centre": {
+    "lat": 37.94127,
+    "lng": -0.75732,
+    "source": "Nominatim: Villa Martín, Orihuela, el Baix Segura / La Vega Baja, Alicante, 03189 (node 297895892)"
+  },
+  "radiusM": 3500,
+  "places": [
+    {
+      "name": "Villamartín Plaza",
+      "category": "restaurant",
+      "lat": 37.9426403,
+      "lng": -0.7593648,
+      "osm": "way/328908566",
+      "sourceUrl": "https://villamartin-plaza.com/",
+      "sourceType": "venue website (Villamartín Plaza association)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Palm-lined square near Villamartín Golf with restaurants, bars and cafés, plus a bank, a grocery store and a doctor's office.",
+        "es": "Plaza con palmeras cerca del golf de Villamartín, con restaurantes, bares y cafeterías, banco, tienda de alimentación y consulta médica."
+      }
+    },
+    {
+      "name": "Casa Carmelina",
+      "category": "restaurant",
+      "lat": 37.9384173,
+      "lng": -0.7521451,
+      "osm": "node/11603251210",
+      "sourceUrl": "https://restaurantecasacarmelina.online/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Italian restaurant on Calle Juan Sebastián Bach in Villamartín, specialising in fresh pasta made daily and handmade pizzas.",
+        "es": "Restaurante italiano en la calle Juan Sebastián Bach, en Villamartín, especializado en pasta fresca hecha a diario y pizzas artesanas."
+      }
+    },
+    {
+      "name": "Villamartín Golf",
+      "category": "golf",
+      "lat": 37.9382703,
+      "lng": -0.7596867,
+      "osm": "way/27249332",
+      "sourceUrl": "https://www.lafincaresort.com/en/golf/villamartin-golf",
+      "sourceType": "venue website (La Finca Resort)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Mature course open since 1972, with varied vegetation and Mediterranean views; the restored clubhouse has a restaurant with a roof terrace.",
+        "es": "Campo maduro abierto desde 1972, con vegetación variada y vistas al Mediterráneo; la casa club restaurada tiene restaurante con azotea."
+      }
+    },
+    {
+      "name": "Las Ramblas Golf",
+      "category": "golf",
+      "lat": 37.9193796,
+      "lng": -0.7747283,
+      "osm": "way/27249484",
+      "sourceUrl": "https://lasramblasgolf.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "18-hole course laid out along natural ravines, with panoramic views of the Mediterranean and a restaurant with terraces.",
+        "es": "Campo de 18 hoyos diseñado sobre ramblas naturales, con vistas panorámicas al Mediterráneo y restaurante con terrazas."
+      }
+    },
+    {
+      "name": "Real Club de Golf Campoamor",
+      "category": "golf",
+      "lat": 37.9296266,
+      "lng": -0.7782465,
+      "osm": "way/27249377",
+      "sourceUrl": "https://lomasdecampoamor.es/es/",
+      "sourceType": "venue website (Lomas de Campoamor resort)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Course opened in 1988, 6,277 m and par 72, in a resort with a hotel, a Mediterranean restaurant and padel and tennis courts.",
+        "es": "Campo inaugurado en 1988, de 6.277 m y par 72, en un complejo con hotel, restaurante de cocina mediterránea y pistas de pádel y tenis."
+      }
+    },
+    {
+      "name": "CEIP Número 20",
+      "category": "school",
+      "lat": 37.9333429,
+      "lng": -0.7511123,
+      "osm": "way/331384399",
+      "sourceUrl": "https://portal.edu.gva.es/numero20/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public infant and primary school (CEIP) with a school canteen, three infant years and the six years of primary.",
+        "es": "Colegio público de infantil y primaria (CEIP) con comedor escolar, tres cursos de infantil y los seis de primaria."
+      }
+    },
+    {
+      "name": "CEIP Los Dolses",
+      "category": "school",
+      "lat": 37.9376198,
+      "lng": -0.7398595,
+      "osm": "way/203678092",
+      "sourceUrl": "https://portal.edu.gva.es/03015567/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Nicolás de Bussi, with a class for two-year-olds.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle Nicolás de Bussi, con aula para niños de 2 años."
+      }
+    },
+    {
+      "name": "IES Playa Flamenca",
+      "category": "school",
+      "lat": 37.9378171,
+      "lng": -0.7434608,
+      "osm": "way/331736214",
+      "sourceUrl": "https://portal.edu.gva.es/iesplayaflamenca/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Orégano, with ESO, Bachillerato and vocational courses.",
+        "es": "Instituto público (IES) en la calle Orégano, con ESO, Bachillerato y ciclos de Formación Profesional."
+      }
+    },
+    {
+      "name": "C.S. Orihuela Costa",
+      "category": "health",
+      "lat": 37.9113121,
+      "lng": -0.7409429,
+      "osm": "way/350668904",
+      "sourceUrl": "https://torrevieja.san.gva.es/es/c.s.-orihuela-costa",
+      "sourceType": "health department (Departamento de Salud de Torrevieja)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Public health centre of the Torrevieja health department at C/ Mar 1, Aguamarina, with an urgent-care service.",
+        "es": "Centro de salud público del departamento de salud de Torrevieja en la C/ Mar 1 (Aguamarina), con servicio de urgencias."
+      }
+    },
+    {
+      "name": "Zenia Boulevard",
+      "category": "shop",
+      "lat": 37.9302819,
+      "lng": -0.735986,
+      "osm": "way/1122451568",
+      "sourceUrl": "https://zeniaboulevard.es/como-llegar",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Shopping centre in La Zenia with shops, restaurants and leisure, with direct access from the AP-7 motorway and the N-332.",
+        "es": "Centro comercial en La Zenia con tiendas, restaurantes y ocio, con acceso directo desde la autopista AP-7 y la N-332."
+      }
+    },
+    {
+      "name": "Cala Bosque (Playa de La Zenia)",
+      "category": "beach",
+      "lat": 37.9235064,
+      "lng": -0.7223693,
+      "osm": "way/27298184",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/orihuela/playas/cala-bosque",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-11",
+      "note": {
+        "en": "Blue Flag beach also known as Playa de La Zenia: 258 m of fine sand with lifeguards, a promenade and an accessible bathing point.",
+        "es": "Playa con Bandera Azul, también llamada playa de La Zenia: 258 m de arena fina con socorristas, paseo marítimo y punto de baño accesible."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "La Dolce Frita",
+      "reason": "Own website places it on the first floor of the Dialprix building on the Ctra. de Villamartín; its OSM point gives Avenida de las Brisas. Street differs, left out."
+    },
+    {
+      "name": "Steakstones, Che's, Eduardo's, The Tavern and other plaza restaurants",
+      "reason": "No current own website could be checked (Steakstones' site is behind a bot check; the plaza site's venue pages date from 2024). Villamartín Plaza is listed instead."
+    },
+    {
+      "name": "Centro Médico Villagolf",
+      "reason": "Private clinic in the plaza; no own website or official page found."
+    },
+    {
+      "name": "Mercadona and ALDI (Villamartín)",
+      "reason": "No store page checked (chain store finders are script-based); Zenia Boulevard is listed for shopping."
+    },
+    {
+      "name": "PAU 8 Park and Blue Lagoon Park",
+      "reason": "Named only in OSM; no official page found."
+    },
+    {
+      "name": "El Limonar International School",
+      "reason": "Foreign-curriculum school without an OSM element; left off rather than guessing a pin."
+    },
+    {
+      "name": "Bar Lago Jardín",
+      "reason": "Own website behind a bot check; could not be checked."
+    },
+    {
+      "name": "Playa Flamenca Saturday market",
+      "reason": "Directory sources only; no town-hall page."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Villamartín",
+      "es": "La vida en Villamartín"
+    },
+    "body": {
+      "en": [
+        "Villamartín is an urbanisation of Orihuela Costa set around its golf course, which has been played since 1972, and golfers from all over Europe have chosen to live beside its fairways. Las Ramblas and Real Club de Golf Campoamor lie within about 3 km, so there are three courses to choose from.",
+        "At Villamartín Plaza, parrots live in the palm trees above terraces serving food from many countries, and the plaza puts on live music and other events. For Italian cooking, try Casa Carmelina. State schools from infant classes to secondary, and Zenia Boulevard for shopping, are all within about 2 km, and La Zenia's beach, which flies the Blue Flag, is a short drive away."
+      ],
+      "es": [
+        "Villamartín es una urbanización de Orihuela Costa situada en torno a su campo de golf, en juego desde 1972, y golfistas de toda Europa han elegido vivir junto a sus calles. Las Ramblas y el Real Club de Golf Campoamor quedan a unos 3 km, así que hay tres campos donde elegir.",
+        "En Villamartín Plaza, los loros viven en las palmeras, sobre terrazas con cocina de muchos países, y hay música en vivo y otros eventos. Para cocina italiana, pruebe Casa Carmelina. Los centros educativos públicos, de infantil a secundaria, y el centro comercial Zenia Boulevard están a unos 2 km, y la playa de La Zenia, distinguida con la Bandera Azul, queda a un corto trayecto en coche."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": null,
+    "approvedAt": null
+  }
+}
