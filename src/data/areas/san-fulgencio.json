@@ -316,12 +316,12 @@
     },
     "body": {
       "en": [
-        "San Fulgencio sits among the green farmland of the Vega Baja, with its own museum of Iberian finds, a tapas route and a food fair that celebrates the local artichokes and broccoli.",
-        "The beaches of Guardamar are about 15 minutes away, among them Platja dels Vivers, with dunes and pine woods right behind the sand. In Guardamar itself, try the seafood and rice at La Cañada. Just to the south, La Marquesa Golf has its own restaurant, and Ciudad Quesada has plenty of bars and places to eat, Cervecería Don Carlos among them."
+        "San Fulgencio is a village inland from Guardamar, with a state primary school, a GP surgery and a branch of IES La Encantá for the first four years of secondary school. Its archaeological museum shows finds from two Iberian sites in the area, La Escuera and El Oral, which date from the 6th to the 3rd century BC.",
+        "Guardamar, to the east, has Platja dels Vivers, a natural beach with the Blue Flag, and La Pinada, a pine wood planted on the dunes more than a century ago. La Cañada, by Guardamar's Parque Reina Sofía, cooks rice dishes, tapas and fish. To the south lie La Marquesa Golf and the bars and restaurants of Ciudad Quesada, and a Consum supermarket is to the north-east, towards La Marina."
       ],
       "es": [
-        "San Fulgencio está rodeado por la huerta de la Vega Baja y tiene su propio museo de hallazgos íberos, una ruta de la tapa y una feria gastronómica dedicada a la alcachofa y el brócoli de la zona.",
-        "Las playas de Guardamar están a unos 15 minutos, entre ellas la Platja dels Vivers, con sus dunas y pinares justo detrás de la arena. En el propio Guardamar, pruebe el marisco y los arroces de La Cañada. Un poco más al sur, La Marquesa Golf tiene su propio restaurante, y en Ciudad Quesada hay muchos bares y sitios para comer, entre ellos la Cervecería Don Carlos."
+        "San Fulgencio es un pueblo del interior, al oeste de Guardamar, con colegio y consultorio médico públicos y una sección del IES La Encantá para los cuatro cursos de la ESO. Su museo arqueológico expone hallazgos de dos yacimientos íberos de la zona, La Escuera y El Oral, que datan de entre los siglos VI y III a. C.",
+        "Guardamar, al este, tiene la Platja dels Vivers, una playa natural con Bandera Azul, y La Pinada, un pinar plantado sobre las dunas hace más de un siglo. La Cañada, al lado del Parque Reina Sofía de Guardamar, prepara arroces, tapas y pescado. Al sur quedan La Marquesa Golf y los bares y restaurantes de Ciudad Quesada, y hacia el noreste, camino de La Marina, hay un supermercado Consum."
       ]
     }
   },
@@ -331,6 +331,6 @@
   },
   "approval": {
     "approvedBy": "Christian Scholte",
-    "approvedAt": "2026-12-11"
+    "approvedAt": "2026-12-16"
   }
 }

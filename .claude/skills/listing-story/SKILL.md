@@ -101,6 +101,18 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-11 (owner's full editorial review) — "The examples are symptoms of a
+  broader problem": fixing the passages he quoted does not finish a review.
+  Understand each home from its facts, plans and photos first, then assess
+  every section of every listing (card name and summary, alt texts, option
+  cards and facts list included) and make a separate pass for vague,
+  repetitive, unsupported or photo-restating text. No imagined scenes,
+  instructions to the reader, viewing positions or generic praise; why reasons
+  explain the feature's practical value, fewer if only fewer are strong; never
+  imply inspections or a selection we did not make. Standard, tools
+  (`copylint.mts`, `dump.mts`, `sheet.mts`) and per-home reports:
+  `.private/review-pack/_work/2026-12-11/rewrite/`; summary in
+  docs/website-direction.md §7 "Full editorial review".
 - 2026-12-11 (12:20) — A fresh feed when the feed server shows the Mac its bot
   check: Christian did not know what to do with "save a fresh copy from
   Chrome". Put the link on his clipboard from `.env.local` and give numbered

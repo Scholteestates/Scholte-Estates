@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FilmProvider, FilmTrigger, type HomeFilm } from "@/components/property/film-dialog";
 import type { CSSProperties, ReactNode } from "react";
 import { StoryNav } from "@/components/property/story-nav";
+import { StoryPreload } from "@/components/property/story-preload";
 import { GalleryGrid, GalleryViewer, OpenInViewer, ViewerButton, type ViewerItem, type ViewerLabels } from "@/components/property/gallery-viewer";
 import { EnquiryActions, HeroCarousel, OptionAsk } from "@/components/property/hero-carousel";
 import { PicBadge, StorySequence } from "@/components/property/story-sequence";
@@ -32,6 +33,11 @@ export type ImmersivePicture = {
   unoptimized?: boolean;
   /** Accessible name of the control that opens this image in the viewer. */
   openLabel?: string;
+  /** Pixel size of the file, when known (plans keep their space before they load). */
+  width?: number;
+  height?: number;
+  /** Tiny blurred copy (data URL): shown until the photo has loaded, so a slow connection never shows an empty frame. */
+  blur?: string;
 };
 
 type Tone = "ivory" | "forest" | "beige";
@@ -170,9 +176,9 @@ function Pic({
   drift?: boolean;
 }) {
   const img = (
-    <div className={`relative overflow-hidden ${frame}`}>
+    <div className={`story-frame relative overflow-hidden ${frame}`}>
       <div className={drift ? "story-drift absolute inset-0" : "absolute inset-0"}>
-        <Image src={p.src} alt={p.alt} fill unoptimized={p.unoptimized} sizes={sizes} className="object-cover" />
+        <Image src={p.src} alt={p.alt} fill unoptimized={p.unoptimized} placeholder={p.blur ? "blur" : "empty"} blurDataURL={p.blur} sizes={sizes} className="object-cover" />
       </div>
       {p.badge && <PicBadge text={p.badge} />}
     </div>
@@ -188,6 +194,25 @@ function Pic({
       )}
       {p.caption && <figcaption className={`mt-2.5 text-xs leading-relaxed ${muted}`}>{p.caption}</figcaption>}
     </figure>
+  );
+}
+
+/**
+ * A plan at its own proportions, as large as the screen allows (no empty sheet around a small plan).
+ * With the file's pixel size known, its box has the right size before the drawing loads, so the
+ * page does not move under the reader (e.g. after a jump from the chapter index).
+ */
+function PlanImage({ p, tall = false }: { p: ImmersivePicture; tall?: boolean }) {
+  if (p.width && p.height)
+    return (
+      <div className="mx-auto" style={{ aspectRatio: `${p.width} / ${p.height}`, width: `min(100%, calc(${tall ? 72 : 62}svh * ${p.width} / ${p.height}))` }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={p.src} alt={p.alt} loading="lazy" width={p.width} height={p.height} className="block h-full w-full" />
+      </div>
+    );
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={p.src} alt={p.alt} loading="lazy" className={`mx-auto block w-auto max-w-full ${tall ? "max-h-[72svh]" : "max-h-[62svh]"}`} />
   );
 }
 
@@ -593,8 +618,7 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
                 <OpenInViewer src={s.image.src} label={s.image.openLabel ?? s.image.alt}>
                   {/* The drawing at its own proportions, as large as the screen allows: no empty sheet around a small plan. */}
                   <div className="relative overflow-hidden bg-white p-3 md:p-6">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.image.src} alt={s.image.alt} loading="lazy" className="mx-auto block max-h-[72svh] w-auto max-w-full" />
+                    <PlanImage p={s.image} tall />
                   </div>
                 </OpenInViewer>
                 {s.image.caption && <figcaption className={`mt-2.5 text-xs leading-relaxed ${t.muted}`}>{s.image.caption}</figcaption>}
@@ -629,8 +653,7 @@ function Scene({ s, area, v }: { s: ImmersiveScene; area?: ReactNode; v: Immersi
                     <OpenInViewer src={it.plan.src} label={it.plan.openLabel ?? it.plan.alt}>
                       {/* The plan at its own proportions on white, like the plan chapter. */}
                       <div className="relative overflow-hidden bg-white p-3 md:p-4">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={it.plan.src} alt={it.plan.alt} loading="lazy" className="mx-auto block max-h-[62svh] w-auto max-w-full" />
+                        <PlanImage p={it.plan} />
                       </div>
                     </OpenInViewer>
                     {/* A visible cue on phones, where the plan is small: the viewer shows it full screen. */}
@@ -785,16 +808,17 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
         const id = sceneId(s, i);
         if (s.kind === "area" && !areaBlock) return null;
         return (
-          <section key={id} id={id} aria-label={s.nav ?? s.label} className={`${TONE[s.tone].bg} ${s.kind === "area" ? "border-t border-ivory-200" : ""} ${anchor}`}>
+          <section key={id} id={id} aria-label={s.nav ?? s.label} className={`story-motion ${TONE[s.tone].bg} ${s.kind === "area" ? "border-t border-ivory-200" : ""} ${anchor}`}>
             <Scene s={s} area={areaBlock} v={v} />
           </section>
         );
       })}
 
       {v.why && <WhySection w={v.why} />}
+      <StoryPreload />
 
       {/* Decide what to ask: the facts by buyer question, then the enquiry. */}
-      <section id="facts" aria-labelledby="facts-h" className={`bg-ivory-100 ${anchor}`}>
+      <section id="facts" aria-labelledby="facts-h" className={`story-motion bg-ivory-100 ${anchor}`}>
         <div className="container-page grid gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <p className="eyebrow">{v.facts.title}</p>
@@ -902,7 +926,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
         </div>
       </section>
 
-      <section id="gallery" aria-labelledby="gallery-h" className={`bg-ivory-50 ${anchor}`}>
+      <section id="gallery" aria-labelledby="gallery-h" className={`story-motion bg-ivory-50 ${anchor}`}>
         <div className="container-page py-14 md:py-20">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <h2 id="gallery-h" className="text-4xl text-forest-900 md:text-5xl">
@@ -923,7 +947,7 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
 /** Our reasons for choosing the home, in our own voice and signed: the last word before the facts and the enquiry. */
 function WhySection({ w }: { w: NonNullable<ImmersiveView["why"]> }) {
   return (
-    <section id="why" aria-labelledby="why-h" className={`bg-brand-forest ${anchor}`}>
+    <section id="why" aria-labelledby="why-h" className={`story-motion bg-brand-forest ${anchor}`}>
       <div className="container-page grid gap-10 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div data-reveal className="lg:col-span-5">
           <p className="text-[0.7rem] font-semibold tracking-[0.22em] text-gold-300 uppercase">{w.eyebrow}</p>

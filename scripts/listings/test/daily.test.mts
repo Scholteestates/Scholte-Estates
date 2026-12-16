@@ -32,11 +32,13 @@ const T0 = "2026-12-01T00:00:00.000Z";
 const DAY2 = new Date("2026-12-10T05:00:00Z");
 
 /** A published record built from today's feed, so an unchanged feed means "no change". */
-function record(provider: "redsp" | "mlscosta", ref: string, overlayRef = ref, clearances?: PublicClearances): PublishedListing {
+function record(provider: "redsp" | "mlscosta", ref: string, overlayRef = ref, clearances?: PublicClearances, showDescription = false): PublishedListing {
   const feed = readFeed(XML[provider]);
   const node = feed.properties.find((p) => txt(p, "ref") === ref)!;
   const s = withClearances(normalise(node, feed.format!, "test", T0, provider), clearances);
   const o: ListingOverlay = JSON.parse(readFileSync(path.join(priv, provider, "overlays", `${overlayRef}.json`), "utf8"));
+  // Rules about the supplied text need a home that shows it, whatever the real overlay says today.
+  if (showDescription) o.hideSuppliedDescription = false;
   const keep = new Set(o.classification.photos.filter((c) => !c.omitReason).map((c) => c.id));
   const images = s.images.filter((i) => keep.has(i.id)).map((i) => ({ id: i.id, file: `${String(i.id).padStart(2, "0")}-test.jpg` }));
   return {
@@ -51,7 +53,7 @@ function record(provider: "redsp" | "mlscosta", ref: string, overlayRef = ref, c
     updatedAt: T0,
     checkedAt: T0,
     clearances,
-    supplied: toPublicSupplied(s, images),
+    supplied: toPublicSupplied(s, images, { hideDescription: o.hideSuppliedDescription }),
     overlay: toPublicOverlay(o, keep),
     media: images.map((i) => ({ id: i.id, file: i.file, width: 1, height: 1, bytes: 1, sha256: "0".repeat(64) })),
   };
@@ -181,7 +183,7 @@ t("a broken feed changes nothing for that provider", async () => {
 });
 
 t("contact details appearing in a supplied description hide that text", async () => {
-  const n = record("redsp", "N8544");
+  const n = record("redsp", "N8544", undefined, undefined, true);
   const store = await setup([n]);
   const feed = edit(XML.redsp, "N8544", (b) => b!.replace("<en><![CDATA[", "<en><![CDATA[Call us on +34 600 123 456 today. "));
   const { report } = await run(store, { redsp: feed });
@@ -206,7 +208,7 @@ t("photos of a home withdrawn more than 30 days ago are deleted", async () => {
 });
 
 t("a text-only change waits for the next rebuild (at most 7 days) and sends no e-mail", async () => {
-  const n = record("redsp", "N8544");
+  const n = record("redsp", "N8544", undefined, undefined, true);
   const store = await setup([n]);
   const feed = edit(XML.redsp, "N8544", (b) => b!.replace("<en><![CDATA[", "<en><![CDATA[Newly worded opening line. "));
   const first = await run(store, { redsp: feed });

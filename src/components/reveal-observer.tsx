@@ -11,6 +11,9 @@ import { useEffect } from "react";
  * - Reveals an element when it is 12% into view, and also anything the
  *   visitor has already scrolled past (fast scroll, End key, jump links),
  *   so no blank states are left behind.
+ * - Inside a listing story (`.story-motion`) an element starts as soon as it
+ *   enters the screen: its entrance is short and small (globals.css), so it
+ *   has finished by the time it is read.
  */
 export function RevealObserver() {
   const pathname = usePathname();
@@ -31,27 +34,28 @@ export function RevealObserver() {
       return;
     }
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            reveal(e.target);
-            io.unobserve(e.target);
-          }
+    const early = (el: Element) => el.closest(".story-motion") !== null;
+    const onEnter = (entries: IntersectionObserverEntry[], observer: IntersectionObserver) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          reveal(e.target);
+          observer.unobserve(e.target);
         }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0 },
-    );
-    pending.forEach((el) => io.observe(el));
+      }
+    };
+    const io = new IntersectionObserver(onEnter, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
+    const ioEarly = new IntersectionObserver(onEnter, { rootMargin: "0px", threshold: 0 });
+    const observerOf = (el: Element) => (early(el) ? ioEarly : io);
+    pending.forEach((el) => observerOf(el).observe(el));
 
     let frame = 0;
     const sweep = () => {
       frame = 0;
-      const limit = window.innerHeight * 0.88;
+      const h = window.innerHeight;
       pending.forEach((el) => {
-        if (el.getBoundingClientRect().top < limit) {
+        if (el.getBoundingClientRect().top < (early(el) ? h : h * 0.88)) {
           reveal(el);
-          io.unobserve(el);
+          observerOf(el).unobserve(el);
         }
       });
       if (!pending.size) window.removeEventListener("scroll", onScroll);
@@ -64,6 +68,7 @@ export function RevealObserver() {
 
     return () => {
       io.disconnect();
+      ioEarly.disconnect();
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };

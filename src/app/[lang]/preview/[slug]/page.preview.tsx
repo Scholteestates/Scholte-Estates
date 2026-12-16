@@ -38,8 +38,8 @@ export default async function ListingPreviewPage({ params }: Props) {
   // A listing shown as an option of another one has no page of its own: open that listing's page.
   const lead = l.overlay.optionOf ? all.find((x) => x.supplied.source.providerRef === l.overlay.optionOf) : undefined;
   if (lead) redirect(`/${locale}/preview/${lead.slug}`);
-  const options = all.filter((x) => x.overlay.optionOf === l.supplied.source.providerRef).map((x) => ({ listing: x, media: (file: string) => previewMediaUrl(x.dataset, file) }));
-  const built = buildListingView(l, locale, dict, { mode: "preview", media: (file) => previewMediaUrl(l.dataset, file), unoptimized: true, asOf: l.builtAt, options });
+  const options = all.filter((x) => x.overlay.optionOf === l.supplied.source.providerRef).map((x) => ({ listing: x, media: (file: string) => previewMediaUrl(x.dataset, file), size: (file: string) => x.imageSizes?.[file] }));
+  const built = buildListingView(l, locale, dict, { mode: "preview", media: (file) => previewMediaUrl(l.dataset, file), size: (file) => l.imageSizes?.[file], unoptimized: true, asOf: l.builtAt, options });
   if (!built) notFound();
   return (
     <>
