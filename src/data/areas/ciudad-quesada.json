@@ -318,12 +318,12 @@
     },
     "body": {
       "en": [
-        "Ciudad Quesada is the residential side of Rojales, where families from Spain and all over Europe have made their home. La Marquesa Golf has been part of it for more than 35 years, and its restaurant looks out across the fairways. In summer, Aquapark Rojales has slides and pools for the children.",
-        "Restaurante Goyos has been open for four decades, Patagonia Grill House cooks Argentinian steaks, and for a beer with friends there is Cervecería Don Carlos on Avenida de las Naciones. For a walk there are the pine woods of El Recorral and the trails around the lagoon of La Mata, where you can spot flamingos, and the old town of Rojales has its cave houses and a restored windmill."
+        "Ciudad Quesada is an urbanisation of Rojales, south of the town itself. La Marquesa Golf has been here since 1989, and its restaurant looks out over the course. For families there is Aquapark Rojales, a water park, and for picnics the pine wood of El Recorral.",
+        "Restaurante Goyos goes back to 1986, Patagonia Grill House is an Argentinian grill, and Cervecería Don Carlos on Avenida de las Naciones is a beer hall with food for sharing. Rojales itself has the health centre, a state primary and a secondary school, the Rodeo cave houses and a restored windmill. The La Mata lagoon, to the south-east, has flamingos and waymarked trails."
       ],
       "es": [
-        "Ciudad Quesada es la zona residencial de Rojales, donde se han instalado familias de España y de toda Europa. La Marquesa Golf forma parte de ella desde hace más de 35 años, y su restaurante da al campo. En verano, el Aquapark Rojales tiene toboganes y piscinas para los niños.",
-        "El Restaurante Goyos lleva cuatro décadas abierto, Patagonia Grill House prepara carnes argentinas a la brasa y, para tomar una cerveza con amigos, está la Cervecería Don Carlos, en la avenida de las Naciones. Para pasear están los pinos de El Recorral y los senderos de la laguna de La Mata, donde se pueden ver flamencos, y el casco antiguo de Rojales tiene sus cuevas y un molino de viento restaurado."
+        "Ciudad Quesada es una urbanización de Rojales, al sur del propio pueblo. La Marquesa Golf está aquí desde 1989, y su restaurante da al campo. Para las familias está el Aquapark Rojales, un parque acuático, y para ir de merienda, el pinar de El Recorral.",
+        "El Restaurante Goyos se remonta a 1986, Patagonia Grill House es una parrilla argentina y la Cervecería Don Carlos, en la avenida de las Naciones, tiene raciones para compartir. El pueblo de Rojales cuenta con el centro de salud, un colegio y un instituto públicos, las cuevas del Rodeo y un molino de viento restaurado. En la laguna de La Mata, al sureste, hay flamencos y senderos señalizados."
       ]
     }
   },
@@ -333,6 +333,6 @@
   },
   "approval": {
     "approvedBy": "Christian Scholte",
-    "approvedAt": "2026-12-11"
+    "approvedAt": "2026-12-16"
   }
 }

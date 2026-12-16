@@ -20,7 +20,9 @@ import { mkdir, readFile, readdir, writeFile, stat } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { Approval, BuiltListing, CatalogueEntry, Gap, ListingOverlay, Provider, SuppliedListing } from "../../src/lib/listings/types.ts";
+import sharp from "sharp";
 import { withOwnImages } from "./lib/own-images.mts";
+import { blurPlaceholder } from "./lib/blur.mts";
 import { factsHash, normalise, readFeed, txt } from "./lib/feed.mts";
 import { eligibility, reviewFlags } from "./lib/review.mts";
 
@@ -188,9 +190,23 @@ async function runBuild() {
     const entry = catalogue?.entries?.[ref];
     const approval = approvals[ref];
     const flags = (review[ref]?.flags as ReturnType<typeof reviewFlags> | undefined) ?? reviewFlags(s);
+    const supplied = withOwnImages(s, o, dir);
+    // Pixel size of every image file, so the page keeps a plan's space before it loads.
+    const imageSizes: Record<string, { width: number; height: number; blur?: string }> = {};
+    for (const f of supplied.images.flatMap((i) => [i.file, i.fileEs]).filter((f): f is string => !!f && existsSync(path.join(dir, f)))) {
+      const meta = await sharp(path.join(dir, f)).metadata().catch(() => null);
+      // EXIF orientations 5–8 turn the picture a quarter: the browser shows it with width and height swapped.
+      if (meta?.width && meta.height) imageSizes[f] = (meta.orientation ?? 1) >= 5 ? { width: meta.height, height: meta.width } : { width: meta.width, height: meta.height };
+    }
+    // Shown photos (not plans) also get a tiny blurred copy for their frame while they load.
+    const shownPhotos = new Set((o?.classification?.photos ?? []).filter((c) => !c.omitReason && c.origin !== "drawing").map((c) => c.id));
+    for (const i of supplied.images) {
+      const size = i.file ? imageSizes[i.file] : undefined;
+      if (i.file && size && shownPhotos.has(i.id)) size.blur = await blurPlaceholder(path.join(dir, i.file)).catch(() => undefined);
+    }
     built.push({
       slug: `${s.source.provider}-${ref.toLowerCase()}`,
-      supplied: withOwnImages(s, o, dir),
+      supplied,
       overlay: o,
       gaps: gapsFor(s, o),
       builtAt: new Date().toISOString(),
@@ -198,6 +214,7 @@ async function runBuild() {
       reviewFlags: flags,
       approval,
       eligibility: eligibility(s, entry, approval, factsHash(s), flags, publishSwitch, o),
+      imageSizes,
     });
   }
   await writeFile(path.join(dir, "stories.json"), JSON.stringify(built, null, 2));

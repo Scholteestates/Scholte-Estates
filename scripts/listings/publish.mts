@@ -27,6 +27,7 @@ import type { Approval, CatalogueEntry, ListingOverlay, PublicOverlay, Published
 import { factsHash, normalise, readFeed } from "./lib/feed.mts";
 import { eligibility, reviewFlags, type ReviewFlag } from "./lib/review.mts";
 import { withOwnImages } from "./lib/own-images.mts";
+import { blurPlaceholder } from "./lib/blur.mts";
 import { liveBlockers, publicSlug, recordProblems, toPublicClearances, toPublicOverlay, toPublicSupplied, usableEnergy, withClearances } from "./lib/public.mts";
 import { FsStore, STORE_NAME, keys, type Channel, type ListingStore, type WithdrawnEntry } from "./lib/store.mts";
 import { PROVIDER_NAME, readPublished, readState, runDailyCheck } from "./lib/daily.mts";
@@ -291,7 +292,7 @@ async function runPublish(refs: string[]) {
         .toBuffer({ resolveWithObject: true });
       const sha256 = createHash("sha256").update(data).digest("hex");
       const file = `${String(id).padStart(2, "0")}${tag}-${sha256.slice(0, 12)}.jpg`;
-      media.push({ id, file, width: info.width, height: info.height, bytes: data.length, sha256 });
+      media.push({ id, file, width: info.width, height: info.height, bytes: data.length, sha256, blur: await blurPlaceholder(data) });
       uploads.push([keys.media(slug, file), data]);
       return file;
     };

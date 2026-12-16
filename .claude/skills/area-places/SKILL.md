@@ -135,3 +135,12 @@ first-party). Keep the total well under ~50 MB.
   judging screenshots. The home label now hangs below the point when it would
   hide the first place's pin (Polop on a phone); a stem-and-dot label was tried
   and dropped.
+- 2026-12-11 (owner's full editorial review) — Area texts inform, never
+  invite: this replaces the 2026-12-10 advice to "invite instead ('try…')". No
+  second person, instructions ("eat…", "stroll…") or scenes ("with the beach a
+  step away"); distances only from a source or measured from the coordinates;
+  no claims beyond the kept places and research notes ("300 days of sun",
+  UNESCO, festivals). All 12 stories were rewritten, so their approval was
+  reset. The Norwegian schools stay as map pins and in the listings' "why"
+  sections, not in the stories. Place notes flagged for a later check (not changed):
+  `.private/review-pack/_work/2026-12-11/rewrite/areas/REPORT.md`.

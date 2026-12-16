@@ -69,8 +69,14 @@ export default async function PropertyPage({ params }: PageProps<"/[lang]/proper
   // A published real home: the same story builder as the private preview, without preview notices.
   const real = getPublishedListing(slug);
   if (real) {
-    const options = getListingOptions(real).map((x) => ({ listing: x, media: (file: string) => listingMediaUrl(x.slug, file) }));
-    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), unoptimized: false, asOf: real.checkedAt, options });
+    // Pixel sizes of our published copies, so plans keep their space before they load, and the
+    // tiny blurred copy each photo shows until it has loaded.
+    const sizeIn = (media: { file: string; width: number; height: number; blur?: string }[]) => (file: string) => {
+      const m = media.find((x) => x.file === file);
+      return m ? { width: m.width, height: m.height, blur: m.blur } : undefined;
+    };
+    const options = getListingOptions(real).map((x) => ({ listing: x, media: (file: string) => listingMediaUrl(x.slug, file), size: sizeIn(x.media) }));
+    const built = buildListingView(real, locale, dict, { mode: "public", media: (file) => listingMediaUrl(real.slug, file), size: sizeIn(real.media), unoptimized: false, asOf: real.checkedAt, options });
     if (!built) notFound();
     return built.kind === "immersive" ? <ImmersiveStory v={built.view} /> : <PropertyStory v={built.view} />;
   }

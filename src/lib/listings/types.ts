@@ -461,6 +461,11 @@ export interface BuiltListing {
   reviewFlags?: { kind: string; message: string }[];
   approval?: Approval;
   eligibility?: Eligibility;
+  /**
+   * Pixel size of each image file (preview build), so plans keep their space before they load, and
+   * for shown photos a tiny blurred copy (data URL) that the page shows until the photo has loaded.
+   */
+  imageSizes?: Record<string, { width: number; height: number; blur?: string }>;
 }
 
 // ---------------------------------------------------------------- published listings
@@ -522,6 +527,8 @@ export interface PublishedMedia {
   height: number;
   bytes: number;
   sha256: string;
+  /** Tiny blurred copy (WebP data URL, a few hundred bytes) shown until the photo has loaded. */
+  blur?: string;
 }
 
 /**

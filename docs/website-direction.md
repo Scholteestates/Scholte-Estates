@@ -298,13 +298,15 @@ public "still to confirm" list in §6 and the show-home and example-plan labels 
   contact: no "show home", "example plan", "the developer says", "supplied",
   "provisional", "to be confirmed" or furniture disclaimers. Details are explained
   in conversation; caveats live in the private review panel (`privateChecks`).
-- **Spark the dream.** A visitor should think "I could live here": plain, warm
-  sentences about life in the home ("morning coffee in the sun, long evenings
-  outside").
-- **Positive, true words:** big, open, bright, light, modern, private, exclusive,
-  easy, included, spacious, central, friendly, new, special, extra, smooth, clean,
-  tidy, cosy, warm, sunny, where the photos and facts support them. Never phrasing
-  that makes a home sound small ("one room for living and dining").
+- **Inform, don't imagine** (replaces "Spark the dream", owner's full review of
+  11 Dec 2026, below): a visitor should understand the home well enough to want
+  to see it. Plain, warm, precise sentences about how it works, never imagined
+  scenes ("morning coffee in the sun, long evenings outside").
+- **Positive, true words:** big, open, bright, light, modern, private, easy,
+  included, central, friendly, new, special, extra, smooth, clean, tidy, warm,
+  sunny, where the photos and facts support them ("exclusive", "spacious" and
+  "cosy" were dropped on 11 Dec: say what makes a room big or private instead).
+  Never phrasing that makes a home sound small ("one room for living and dining").
 - **Simple numbers:** square metres or nothing; no room dimensions. The key facts
   under the price show a terrace (in place of a plot) only from 10 m²; a
   balcony-size terrace stays in the facts table.
@@ -385,3 +387,42 @@ public "still to confirm" list in §6 and the show-home and example-plan labels 
   price, sizes and contact button. The text says plainly why the photos are
   the same (same layout and finish inside) and whether the keys are ready or
   when they are expected. Runbook: `docs/listings-publishing.md`.
+
+### Full editorial review (11 Dec 2026, every listing and area text)
+
+The owner's examples were symptoms of a broader problem: every listing is
+reviewed from start to finish, including shared and generated text. The full
+working standard is private (`.private/review-pack/_work/2026-12-11/rewrite/STANDARD.md`);
+its rules:
+
+- **Understand the home first** from its supplied facts, plans and photos:
+  layout, strongest features, likely buyers, real limitations. Unresolved facts
+  go to `privateChecks`, never onto the page.
+- **An informative story in an order that suits the home:** how rooms and
+  floors connect, what makes each space useful, what sets it apart. Merge thin
+  chapters; homes need not have identical sections. The intro explains the
+  layout and its three cards give practical facts (parking, storage, lift…).
+- **No** repetitive short captions, forced poetic headings, generic praise,
+  imagined lifestyle scenes, instructions to the reader ("slide the doors
+  open"), viewing positions ("from the bed, an arched window frames the sea":
+  say the bedroom has a sea outlook through its arched window, then something
+  useful about its space, storage or bathroom). Never invent details.
+- **"Why we chose this home":** only the strongest supported reasons, each
+  explaining the feature and its practical value; fewer strong reasons beat
+  three weak ones. Doctor and supermarket belong in the area chapter. No
+  promises ("your holiday starts as soon as you arrive"), no value claim without
+  a proper comparison (at least three recent comparable homes, recorded
+  privately), and nothing that implies personal inspections or a selection
+  process that did not happen (the shared intro is now "What stood out to us
+  about this home").
+- **Every visible text counts:** headline, lead, cards, passages, support
+  texts, option cards, plan rows, why, facts list, alt text, card name and
+  summary (the search and sharing description). EN and ES carry the same facts,
+  each written naturally.
+- **Area texts** inform rather than instruct: what the town is like and what is
+  there, every claim backed by a kept place or its source.
+- **Scrolling:** restrained fades and small movements shared by every story;
+  photos load about two and a half screens ahead, their frames are sized before
+  they load and show a tiny blurred copy until then, so fast scrolling on a slow
+  connection never leaves an empty section; reduced motion and failed scripts
+  show everything at once.

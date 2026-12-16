@@ -178,12 +178,12 @@
     },
     "body": {
       "en": [
-        "San Miguel de Salinas calls itself the balcony of the Costa Blanca: the town sits on a rise at the foot of the Sierra de los Alcores, looking out over the salt lakes to the Mediterranean. People have lived here since Iberian times, and the parish church goes back to 1722.",
-        "The health centre, the primary school and the municipal pool are all a short walk from the church, and the town offers sports schools from football and athletics to tennis and padel. Golfers can choose between Villamartín Golf and Real Club de Golf Campoamor, both a short drive south, and for an evening out, Villamartín Plaza has restaurants and bars from many countries."
+        "San Miguel de Salinas is an inland town whose parish church, dating from 1722, was the only one in the area to survive the earthquake of 1829. The health centre, which also handles urgent cases, and the town's state school, CEIP Gloria Fuertes, are both within 400 m of the church.",
+        "The town also has an open-air municipal pool and a sports ground for football and athletics. For golf, Villamartín Golf and Real Club de Golf Campoamor lie to the south, and Villamartín Plaza, by the Villamartín course, has restaurants and cafés."
       ],
       "es": [
-        "San Miguel de Salinas se presenta como el balcón de la Costa Blanca: el pueblo se asienta sobre una atalaya, en las faldas de la sierra de los Alcores, con vistas a las lagunas de sal y al Mediterráneo. Aquí hubo pobladores ya en época íbera, y la iglesia parroquial se remonta a 1722.",
-        "El centro de salud, el colegio y la piscina municipal están a un corto paseo de la iglesia, y las escuelas deportivas del pueblo van del fútbol y el atletismo al tenis y el pádel. Para jugar al golf están Villamartín Golf y el Real Club de Golf Campoamor, ambos a un corto trayecto hacia el sur, y para salir a cenar, Villamartín Plaza tiene restaurantes y bares de muchos países."
+        "San Miguel de Salinas es un pueblo del interior cuya iglesia parroquial, de 1722, es la única de la zona que quedó en pie tras el terremoto de 1829. El centro de salud, que también atiende urgencias, y el colegio público del pueblo, el CEIP Gloria Fuertes, están a menos de 400 m de la iglesia.",
+        "El pueblo tiene además una piscina municipal descubierta y un recinto deportivo para fútbol y atletismo. Para jugar al golf, Villamartín Golf y el Real Club de Golf Campoamor quedan al sur, y Villamartín Plaza, junto al campo de Villamartín, tiene restaurantes y cafeterías."
       ]
     }
   },
@@ -192,7 +192,7 @@
     "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
   },
   "approval": {
-    "approvedBy": null,
-    "approvedAt": null
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-16"
   }
 }

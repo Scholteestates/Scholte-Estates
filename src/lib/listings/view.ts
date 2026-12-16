@@ -33,6 +33,11 @@ export type ListingViewOptions = {
   /** Serve the files as they are instead of through the image optimiser. */
   unoptimized: boolean;
   /**
+   * Pixel size of one of this listing's image files, when known: lets a plan keep its space before it
+   * loads. `blur` is a tiny blurred copy (data URL) shown until a photo has loaded.
+   */
+  size?: (file: string) => ImageSize | undefined;
+  /**
    * When the data was last confirmed (preview: build time; public: the daily check), as an ISO date.
    * Date-dependent wording compares against it instead of the clock, so prerendering stays stable.
    */
@@ -41,8 +46,10 @@ export type ListingViewOptions = {
    * The listings shown as options of this one (overlay `optionOf` = this listing's reference),
    * each with the URL of its own image files. Only the ones the `options` scene names are used.
    */
-  options?: { listing: ListingViewSource; media: (file: string) => string }[];
+  options?: { listing: ListingViewSource; media: (file: string) => string; size?: (file: string) => ImageSize | undefined }[];
 };
+
+export type ImageSize = { width: number; height: number; blur?: string };
 
 export type ListingView = { kind: "immersive"; view: ImmersiveView } | { kind: "chapters"; view: StoryView };
 
@@ -208,7 +215,6 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
       // "Pool: None" says nothing for the home and can be wrong when a feed spells its pool differently.
       ...(x.pool === "none" || hide.has("pool") ? [] : ([[t.specs.pool, t.specs.poolTypes[x.pool]]] as [string, string][])),
       ...(x.energy ? ([[`${L.energy} · ${L.consumption}`, grade(x.energy.consumption)], [`${L.energy} · ${L.emissions}`, grade(x.energy.emissions)]] as [string, string][]) : []),
-      [L.availability, L.available],
       ...(mls || !status ? [] : ([[L.completion, status]] as [string, string][])),
       [t.specs.reference, x.source.providerRef],
     ];
@@ -221,11 +227,11 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
    * `options` scene names that are available, in its order. This listing must be one of them.
    */
   const optionScene = o.scenes?.find((sc) => sc.kind === "options") as Extract<OverlayScene, { kind: "options" }> | undefined;
-  type Choice = { item: Extract<OverlayScene, { kind: "options" }>["items"][number]; src: ListingViewSource; media: (file: string) => string };
+  type Choice = { item: Extract<OverlayScene, { kind: "options" }>["items"][number]; src: ListingViewSource; media: (file: string) => string; size?: ListingViewOptions["size"] };
   const found: Choice[] = (optionScene?.items ?? []).flatMap((item): Choice[] => {
-    if (item.ref === d.source.providerRef) return [{ item, src: l, media: opts.media }];
+    if (item.ref === d.source.providerRef) return [{ item, src: l, media: opts.media, size: opts.size }];
     const sib = opts.options?.find((x) => x.listing.supplied.source.providerRef === item.ref && x.listing.overlay.optionOf === d.source.providerRef);
-    return sib ? [{ item, src: sib.listing, media: sib.media }] : [];
+    return sib ? [{ item, src: sib.listing, media: sib.media, size: sib.size }] : [];
   });
   const choices = found.length >= 2 && found.some((c) => c.src === l) ? found : [];
   const multi = choices.length > 0;
@@ -360,14 +366,15 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     if (!file || !c || c.omitReason) return [];
     const { note, badge } = labelFor(c);
     const group: ViewerItem["group"] = c.origin === "drawing" ? "plan" : c.origin === "render" ? "render" : "photo";
-    return [{ src: opts.media(file), alt: c.alt[locale], label: c.label?.[locale] ?? L.rooms[c.room], caption: c.caption[locale], note, badge, group, unoptimized: opts.unoptimized }];
+    const blur = group === "plan" ? undefined : opts.size?.(file)?.blur;
+    return [{ src: opts.media(file), alt: c.alt[locale], label: c.label?.[locale] ?? L.rooms[c.room], caption: c.caption[locale], note, badge, group, unoptimized: opts.unoptimized, blur }];
   });
   /** Each option's own floor plan (a photo of that listing), shown in its option card and in the viewer. */
   const optionPlan = (c: Choice) => {
     const pc = c.item.plan === undefined ? undefined : c.src.overlay.classification.photos.find((p) => p.id === c.item.plan && !p.omitReason);
     const img = pc && c.src.supplied.images.find((i) => i.id === pc.id);
     const file = fileOf(img);
-    return pc && file ? { c: pc, src: c.media(file) } : undefined;
+    return pc && file ? { c: pc, src: c.media(file), ...c.size?.(file) } : undefined;
   };
   /** The options' plans that are not already among this listing's own images. */
   const optionItems: ViewerItem[] = choices.flatMap((c) => {
@@ -400,7 +407,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
         rows,
         status: f.status,
         plan: plan
-          ? { src: plan.src, alt: plan.c.alt[locale], unoptimized: opts.unoptimized, openLabel: fill(s.open, { n: position(plan.src), total: viewerItems.length, title: plan.c.alt[locale] }) }
+          ? { src: plan.src, alt: plan.c.alt[locale], unoptimized: opts.unoptimized, width: plan.width, height: plan.height, openLabel: fill(s.open, { n: position(plan.src), total: viewerItems.length, title: plan.c.alt[locale] }) }
           : undefined,
         ask: { label: L.optionAsk, text: fill(L.optionText, { name, option: c.item.title[locale], ref: x.source.providerRef, url: "{url}" }) },
       };
@@ -413,6 +420,7 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     const s2 = src(id);
     return {
       src: s2,
+      ...opts.size?.(fileFor(id)!),
       alt: c.alt[locale],
       badge: labelFor(c).badge,
       caption: caption?.[locale] ?? c.caption[locale],
@@ -492,11 +500,12 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
       groups: ([
         { title: L.groupProperty, items: [...pick([t.specs.type, t.specs.condition, t.specs.location, t.specs.beds, t.specs.baths, t.specs.built, L.floors, L.useful, t.specs.plot, L.parking]), ...energyRows] },
         { title: mls ? L.groupOutdoorAgency : L.groupOutdoor, items: pick([t.specs.pool, t.specs.terrace]) },
+        // Price, the completion of a new build and the reference: "Availability: Available" said nothing (every home shown is available).
         {
-          title: L.groupAvailability,
+          title: pick([L.completion]).length ? L.groupPriceCompletion : L.groupPrice,
           items: [
             [t.specs.price, view.price],
-            ...pick([L.availability, L.completion]),
+            ...pick([L.completion]),
             [t.specs.reference, ref],
           ],
         },

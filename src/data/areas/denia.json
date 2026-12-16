@@ -286,12 +286,12 @@
     },
     "body": {
       "en": [
-        "Dénia is a seaside town with a castle on the hill and the Montgó rising behind it. Food is a big part of life here: the town is a UNESCO Creative City of Gastronomy, known for its red prawns and arroz a banda. Try them at El Pegolí or Ca Nano by the coves of Les Rotes, at Tasca Eulalia in the centre, or at chef Quique Dacosta's restaurant for a special evening.",
-        "Les Marines has kilometres of sand, and the rocky coves of Les Rotes have clear water for snorkelling. Walk up to the castle and look out over the rooftops to the sea, follow the trails of the Montgó, browse the shops and cafés of Carrer del Marqués de Campo or pick up fresh fish at the municipal market. From the port, ferries sail to Ibiza, Formentera and Mallorca."
+        "Dénia is a seaside town below its castle, with the Montgó natural park rising to 753 m behind it. On one side of the port, Les Marines is a long sandy beach of more than 3 km, backed by protected dunes. On the other, the rocky coves of Les Rotes lie in a marine reserve and are used for snorkelling.",
+        "Marqués de Campo, the pedestrian main street, is lined with shops and cafés; Tasca Eulalia has been a family restaurant there since 1982. In Les Rotes, El Pegolí specialises in seafood and Ca Nano serves the local red prawn. Chef Quique Dacosta offers a seasonal tasting menu at his own restaurant. Dénia has a public hospital with accident and emergency, and ferries sail to Ibiza, Formentera and Mallorca."
       ],
       "es": [
-        "Dénia es una ciudad junto al mar, con un castillo en lo alto y el Montgó detrás. Aquí se come muy bien: es Ciudad Creativa de la Gastronomía de la UNESCO, conocida por su gamba roja y el arroz a banda. Pruébelos en El Pegolí o en Ca Nano, junto a las calas de Les Rotes, en Tasca Eulalia, en pleno centro, o en el restaurante del chef Quique Dacosta para una noche especial.",
-        "Les Marines tiene kilómetros de playa, y las calas de Les Rotes, de agua clara, son ideales para hacer snorkel. Suba al castillo para ver los tejados y el mar desde arriba, recorra los senderos del Montgó, pasee entre tiendas y cafés por la calle Marqués de Campo o compre pescado fresco en el mercado municipal. Desde el puerto salen ferris a Ibiza, Formentera y Mallorca."
+        "Dénia es una ciudad junto al mar, a los pies de su castillo, y detrás se alza el Montgó, de 753 m, que es parque natural. A un lado del puerto, Les Marines es una larga playa arenosa, de más de 3 km, respaldada por dunas protegidas. Al otro, las calas rocosas de Les Rotes forman parte de una reserva marina y se usan para hacer snorkel.",
+        "Marqués de Campo, la principal calle del centro, es peatonal y reúne comercios, cafeterías y Tasca Eulalia, restaurante familiar desde 1982. En Les Rotes, El Pegolí está especializado en marisco y Ca Nano sirve la gamba roja local. Quique Dacosta ofrece en su restaurante un menú de degustación de temporada. Dénia tiene hospital público con urgencias, y del puerto salen ferris a Ibiza, Formentera y Mallorca."
       ]
     }
   },
@@ -301,6 +301,6 @@
   },
   "approval": {
     "approvedBy": "Christian Scholte",
-    "approvedAt": "2026-12-11"
+    "approvedAt": "2026-12-16"
   }
 }

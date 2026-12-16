@@ -26,6 +26,8 @@ export type ViewerItem = {
   /** Filter group. */
   group: "photo" | "render" | "plan";
   unoptimized?: boolean;
+  /** Tiny blurred copy (data URL) shown in the grid until the photo has loaded. */
+  blur?: string;
 };
 
 export type ViewerLabels = {
@@ -300,7 +302,7 @@ export function GalleryGrid({ large = false }: { large?: boolean }) {
           <li key={it.src}>
             <button type="button" onClick={(e) => open(it.src, e.currentTarget)} aria-label={fill(labels.open, { n: i + 1, total: items.length, title: it.label })} className="group block w-full text-left">
               <span className={`relative block aspect-[3/2] overflow-hidden ${it.group === "plan" ? "bg-white" : "bg-ivory-200"}`}>
-                <Image src={it.src} alt="" fill unoptimized={it.unoptimized} sizes={large ? "(min-width: 1024px) 300px, 50vw" : "(min-width: 1024px) 200px, 33vw"} className={`${it.group === "plan" ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.03]`} />
+                <Image src={it.src} alt="" fill unoptimized={it.unoptimized} placeholder={it.blur ? "blur" : "empty"} blurDataURL={it.blur} sizes={large ? "(min-width: 1024px) 300px, 50vw" : "(min-width: 1024px) 200px, 33vw"} className={`${it.group === "plan" ? "object-contain" : "object-cover"} transition-transform duration-700 ease-out group-hover:scale-[1.03]`} />
                 {it.badge && (
                   <span className="absolute top-1.5 left-1.5 rounded-full bg-forest-900/80 px-1.5 py-0.5 text-[0.5rem] font-semibold tracking-[0.1em] text-ivory-50 uppercase">{it.badge}</span>
                 )}

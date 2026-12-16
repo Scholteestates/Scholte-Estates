@@ -4,8 +4,23 @@
     {
       "name": "scholte-estates-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3210
+    },
+    {
+      "name": "scholte-estates-dev-alt",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3211"
+      ],
+      "port": 3211
     }
   ]
 }

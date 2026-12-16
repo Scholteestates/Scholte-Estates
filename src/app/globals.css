@@ -377,6 +377,27 @@
   }
 }
 
+/* Listing story sections (immersive-story.tsx, class .story-motion; owner, 2026-12-11): text and
+ * photographs share one calm entrance, a short fade with a small rise that starts as they enter the
+ * screen (reveal-observer.tsx), so a passage and its photographs arrive as one section. No wipes or
+ * zooms; items of one row follow each other by at most a quarter of a second. Photo frames keep
+ * their size and show a quiet tone until the photograph has loaded (story-preload.tsx loads ahead).
+ * Without script nothing is hidden; with reduced motion nothing moves. */
+.story-motion .story-frame { background-color: rgb(21 41 31 / 0.07); }
+.story-motion .bg-brand-forest .story-frame,
+.bg-brand-forest.story-motion .story-frame { background-color: rgb(252 250 245 / 0.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .story-motion [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.55s var(--ease-out), transform 0.7s var(--ease-out);
+    transition-delay: min(var(--reveal-delay, 0s), 0.24s);
+  }
+  .motion-ready .story-motion [data-reveal="mask"] > * { clip-path: none; }
+  .motion-ready .story-motion [data-reveal="mask"] img { transform: none; transition: none; }
+  .motion-ready .story-motion [data-reveal].is-revealed { opacity: 1; transform: none; }
+}
+
 /* Film of a home (src/components/property/film-dialog.tsx): the button on the
  * opening photo arrives just after the headline and its ring breathes twice,
  * then rests; the player fades in. Nothing moves with reduced motion. */
