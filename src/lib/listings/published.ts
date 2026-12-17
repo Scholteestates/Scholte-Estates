@@ -83,6 +83,26 @@ export function listingPhoto(l: PublishedListing, id: number | undefined): Prope
   return { src: listingMediaUrl(l.slug, img.file), alt: c?.alt ?? l.overlay.name, ...(c?.origin === "render" ? { isRender: true } : {}) };
 }
 
+/** A–G energy letter, or undefined when the rating is missing or not a letter. */
+const energyLetter = (e: { consumption: string } | undefined) => (e && /^[A-G]$/i.test(e.consumption.trim()) ? e.consumption.trim().toUpperCase() : undefined);
+
+/**
+ * The card's status facts for a new build (and every option it is offered with):
+ * key ready, or the supplier's completion date while it is still ahead; a show home
+ * to visit. Nothing for resales, for a listing whose overlay withholds completion,
+ * or where the options do not agree.
+ */
+function cardStatus(all: PublishedListing[], asOf: string): Property["buildStatus"] {
+  if (all.some((x) => x.provider !== "redsp" || x.overlay.withheldFacts?.includes("completion"))) return undefined;
+  const d = all.map((x) => x.supplied.delivery);
+  const keyReady = d.every((x) => x?.keyReady === true);
+  const dates = d.map((x) => (x?.keyReady ? undefined : x?.date && x.date.slice(0, 7) >= asOf.slice(0, 7) ? x.date.slice(0, 7) : undefined));
+  const readyBy = !keyReady && dates[0] && dates.every((x) => x === dates[0]) ? `${dates[0]}-01` : undefined;
+  const showHouse = d.every((x) => x?.showHouse === true);
+  if (!keyReady && !readyBy && !showHouse) return undefined;
+  return { ...(keyReady ? { keyReady } : {}), ...(readyBy ? { readyBy } : {}), ...(showHouse ? { showHouse } : {}) };
+}
+
 /** A published home as a card in the property list, the home page and the area lists. */
 export function toProperty(l: PublishedListing): Property {
   const { supplied: s, overlay: o } = l;
@@ -100,6 +120,11 @@ export function toProperty(l: PublishedListing): Property {
     : [];
   /** One built area on the card only when every option has it (otherwise each option's page row shows its own). */
   const builtShared = options.every((x) => x.supplied.builtM2 === s.builtM2);
+  const all = options.length ? options : [l];
+  // Same reference date as the page (the last daily check), so card and page agree.
+  const buildStatus = cardStatus(all, l.checkedAt);
+  const energies = all.map((x) => energyLetter(x.supplied.energy));
+  const energy = energies.every((e) => e === energies[0]) ? energies[0] : undefined;
   return {
     slug: l.slug,
     reference: options.length ? options.map((x) => x.ref).join(" · ") : l.ref,
@@ -116,6 +141,8 @@ export function toProperty(l: PublishedListing): Property {
     bedrooms: s.bedrooms ?? 0,
     bathrooms: s.bathrooms ?? 0,
     builtAreaM2: o.withheldFacts?.includes("built") || !builtShared ? undefined : (s.builtM2 ?? undefined),
+    ...(buildStatus ? { buildStatus } : {}),
+    ...(energy ? { energy } : {}),
     plotAreaM2: o.withheldFacts?.includes("plot") ? undefined : (s.plotM2 ?? undefined),
     terraceAreaM2: o.withheldFacts?.includes("terrace") ? undefined : (s.terraceM2 ?? undefined),
     pool: s.pool ?? "none",

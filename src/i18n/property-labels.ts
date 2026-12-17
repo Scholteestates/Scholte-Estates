@@ -12,6 +12,7 @@ export const cardLabels = (d: Dictionary): CardLabels => ({
   condition: d.properties.condition,
   specs: d.properties.specs,
   render: d.properties.listing.renderBadge,
+  facts: d.properties.cardFacts,
 });
 
 export const filterLabels = (d: Dictionary): FilterLabels => ({
