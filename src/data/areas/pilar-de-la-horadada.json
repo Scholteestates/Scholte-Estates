@@ -1,0 +1,286 @@
+{
+  "id": "pilar-de-la-horadada",
+  "name": "Pilar de la Horadada",
+  "centre": {
+    "lat": 37.86755,
+    "lng": -0.79257,
+    "source": "Nominatim: Pilar de la Horadada, el Baix Segura / La Vega Baja, Alicante, 03190 (place node 1470838681; relation 344926)"
+  },
+  "radiusM": 4500,
+  "places": [
+    {
+      "name": "CEIP Mediterráneo",
+      "category": "school",
+      "lat": 37.862313,
+      "lng": -0.799729,
+      "osm": "way/1144446829",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/educacion/centros-docentes",
+      "sourceType": "town hall (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Cofradías, with a school canteen and school transport.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle Cofradías, con comedor y transporte escolar."
+      }
+    },
+    {
+      "name": "CEIP Virgen del Pilar",
+      "category": "school",
+      "lat": 37.866665,
+      "lng": -0.792394,
+      "osm": "relation/16129991",
+      "sourceUrl": "https://portal.edu.gva.es/ceipvirgendelpilar/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Public infant and primary school (CEIP) on Calle Gabriel Miró, in the town centre.",
+        "es": "Colegio público de infantil y primaria (CEIP) en la calle Gabriel Miró, en el centro del pueblo."
+      }
+    },
+    {
+      "name": "IES Thiar",
+      "category": "school",
+      "lat": 37.856729,
+      "lng": -0.788973,
+      "osm": "way/1148075510",
+      "sourceUrl": "https://portal.edu.gva.es/iesthiar/",
+      "sourceType": "Conselleria school portal",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Public secondary school (IES) on Calle Pilar Pérez Aguirre, offering ESO, Bachillerato and vocational training (FP).",
+        "es": "Instituto público de secundaria (IES) en la calle Pilar Pérez Aguirre, con ESO, Bachillerato y Formación Profesional."
+      }
+    },
+    {
+      "name": "Centro de Salud Pilar de la Horadada",
+      "category": "health",
+      "lat": 37.8634212,
+      "lng": -0.7875511,
+      "osm": "node/2927260069",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/sanidad/servicios-salud",
+      "sourceType": "town hall (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Public health centre on Calle Vicente Blasco Ibáñez, with family doctors, paediatrics, physiotherapy and a 24-hour urgent-care service.",
+        "es": "Centro de salud público en la calle Vicente Blasco Ibáñez, con medicina de familia, pediatría, fisioterapia y urgencias las 24 horas."
+      }
+    },
+    {
+      "name": "Lo Romero Golf",
+      "category": "golf",
+      "lat": 37.886432,
+      "lng": -0.829904,
+      "osm": "way/133629743",
+      "sourceUrl": "https://loromerogolf.com/en/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "18-hole, par-72 course opened in 2008, whose 18th green is surrounded by water; with a driving range, pro shop and restaurant.",
+        "es": "Campo de 18 hoyos y par 72 inaugurado en 2008, con el green del hoyo 18 rodeado de agua; tiene campo de prácticas, tienda y restaurante."
+      }
+    },
+    {
+      "name": "Playa del Conde",
+      "category": "beach",
+      "lat": 37.8681194,
+      "lng": -0.7561901,
+      "osm": "relation/2172144",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/pilar-de-la-horadada/playas/playa-del-conde",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Blue Flag beach of golden sand, 150 m long, in Torre de la Horadada, with lifeguards and amphibious chairs for bathing.",
+        "es": "Playa con Bandera Azul de arena dorada y 150 m de longitud en Torre de la Horadada, con socorristas y sillas anfibias para el baño."
+      }
+    },
+    {
+      "name": "Playa de los Jesuitas",
+      "category": "beach",
+      "lat": 37.8706721,
+      "lng": -0.7560077,
+      "osm": "relation/2172142",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/pilar-de-la-horadada/playas/los-jesuitas",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Blue Flag beach of fine sand in Torre de la Horadada, with lifeguards, a beach bar, footbridges and a volleyball court.",
+        "es": "Playa con Bandera Azul de arena fina en Torre de la Horadada, con socorristas, chiringuito, pasarelas y pista de voleibol."
+      }
+    },
+    {
+      "name": "Torre Horadada",
+      "category": "culture",
+      "lat": 37.8678153,
+      "lng": -0.7564785,
+      "osm": "way/620659295",
+      "sourceUrl": "https://www.comunitatvalenciana.com/es/alacant-alicante/pilar-de-la-horadada/monumentos/torre-horadada",
+      "sourceType": "regional tourism office (Turisme Comunitat Valenciana)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "16th-century watchtower between El Puerto and El Conde beaches, three storeys of rubble masonry; a Bien de Interés Cultural.",
+        "es": "Torre vigía del siglo XVI entre las playas del Puerto y del Conde, de tres alturas y mampostería; Bien de Interés Cultural."
+      }
+    },
+    {
+      "name": "Mercadona",
+      "category": "shop",
+      "lat": 37.866184,
+      "lng": -0.782063,
+      "osm": "node/2927260070",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/comercio/censo/alimentacion/supermercado-mercadona",
+      "sourceType": "town hall business census (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Mercadona supermarket where Avenida de la Torre meets Avenida Reina Sofía, on the east side of the town.",
+        "es": "Supermercado Mercadona en el cruce de la avenida de la Torre con la avenida Reina Sofía, al este del pueblo."
+      }
+    },
+    {
+      "name": "Aldi",
+      "category": "shop",
+      "lat": 37.860011,
+      "lng": -0.781416,
+      "osm": "node/13922242801",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/comercio/censo/alimentacion/supermercado-aldi",
+      "sourceType": "town hall business census (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Aldi supermarket on Calle Mayor, on the south-east side of the town.",
+        "es": "Supermercado Aldi en la calle Mayor, al sureste del pueblo."
+      }
+    },
+    {
+      "name": "Restaurante El Gallego",
+      "category": "restaurant",
+      "lat": 37.861151,
+      "lng": -0.78538,
+      "osm": "node/3584344407",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/comercio/censo/hosteleria-y-restauracion/restaurante-el-gallego",
+      "sourceType": "town hall business census (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Restaurant on the corner of Calle Transformador and Calle Mayor.",
+        "es": "Restaurante en la esquina de la calle Transformador con la calle Mayor."
+      }
+    },
+    {
+      "name": "Casa Aráez",
+      "category": "restaurant",
+      "lat": 37.857773,
+      "lng": -0.789451,
+      "osm": "node/4467823089",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/comercio/censo/hosteleria-y-restauracion/restaurante-casa-araez",
+      "sourceType": "town hall business census (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Restaurant on Calle Salvador Seguí, in the south of the town.",
+        "es": "Restaurante en la calle Salvador Seguí, en la parte sur del pueblo."
+      }
+    },
+    {
+      "name": "Bar Willy",
+      "category": "restaurant",
+      "lat": 37.868006,
+      "lng": -0.758953,
+      "osm": "node/2331101739",
+      "sourceUrl": "https://barwilly.com/",
+      "sourceType": "venue website",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Bar-restaurant on Calle Albacete in Torre de la Horadada since 2008, serving traditional Spanish food alongside Cuban and Italian recipes.",
+        "es": "Bar restaurante en la calle Albacete de Torre de la Horadada desde 2008, con cocina española tradicional y recetas cubanas e italianas."
+      }
+    },
+    {
+      "name": "Moons in the Square",
+      "category": "cafe",
+      "lat": 37.868739,
+      "lng": -0.759123,
+      "osm": "node/3439440038",
+      "sourceUrl": "https://www.pilardelahoradada.org/areas/comercio/censo/hosteleria-y-restauracion/bar-cafeteria-moons-square-torre-de-la-horadada",
+      "sourceType": "town hall business census (Ayuntamiento de Pilar de la Horadada)",
+      "verifiedAt": "2026-12-17",
+      "note": {
+        "en": "Bar-café on Plaza Antonio Sánchez Lozano in Torre de la Horadada.",
+        "es": "Bar cafetería en la plaza Antonio Sánchez Lozano de Torre de la Horadada."
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "CEIP María Moliner",
+      "reason": "Town hall gives C/ Isla de Fuerteventura 1; the OSM school (way/1149756319) is addressed Calle San Juan 40. Doubtful pin."
+    },
+    {
+      "name": "CEIP Martín Artigot",
+      "reason": "Confirmed by the town hall (Avda. de la Torre); left out to keep the list short (three nearer state schools kept)."
+    },
+    {
+      "name": "IES 12 de Octubre",
+      "reason": "Listed by the town hall at Calle Los Ángeles 115; no OSM element found."
+    },
+    {
+      "name": "Restaurante Vegetariano Gaia",
+      "reason": "OSM address Calle Ramón y Cajal 25 is now Cafetería Ocho Ocho in the town hall census: probably closed."
+    },
+    {
+      "name": "Supeco / Manper",
+      "reason": "OSM street differs from the town hall census address (Calle Numancia vs C/ Mayor; Calle Electricistas vs C/ Talleres)."
+    },
+    {
+      "name": "Bar Lorenzo",
+      "reason": "House number differs (OSM Vistahermosa 70, census 72)."
+    },
+    {
+      "name": "Chiringuito Pirata Higuericas",
+      "reason": "Own website does not resolve; OSM Calle Catamarán 26 vs census 106."
+    },
+    {
+      "name": "Restaurante Mirador Vistamar",
+      "reason": "Census Paseo Sardinero 97 vs OSM Calle Los Ángeles 2."
+    },
+    {
+      "name": "Lagunas de Lo Monte (Paraje Natural Municipal)",
+      "reason": "No OSM element for the lagoons; 'Parque de Lo Monte' in OSM is a small town park."
+    },
+    {
+      "name": "Weekly market (Friday, Pilar town)",
+      "reason": "Confirmed by the town hall (Avda. Reina Sofía, Avda. Camilo José Cela, C/ Villajoyosa) but no OSM marketplace element."
+    },
+    {
+      "name": "Torre de la Horadada and Mil Palmeras markets",
+      "reason": "Summer only or moved in winter per the town hall; pin would be wrong part of the year."
+    },
+    {
+      "name": "Polideportivo Municipal",
+      "reason": "Town hall sports-facilities page has no content; not confirmed."
+    },
+    {
+      "name": "visitpilardelahoradada.com pages",
+      "reason": "Official tourism site, but its beach, tower and golf pages show 'Página en construcción' (no content)."
+    }
+  ],
+  "story": {
+    "heading": {
+      "en": "Life in Pilar de la Horadada",
+      "es": "La vida en Pilar de la Horadada"
+    },
+    "body": {
+      "en": [
+        "CEIP Virgen del Pilar and CEIP Mediterráneo, two of the town's state primary schools, are within 1 km of the centre of Pilar de la Horadada, and IES Thiar, for secondary education, is a little further south. The health centre also handles urgent cases around the clock, and Mercadona and Aldi lie east of the centre, near restaurants such as El Gallego.",
+        "Lo Romero Golf, open since 2008, lies north-west of the town. On the coast at Torre de la Horadada, about 3 km east of the centre, the Blue Flag beaches of El Conde and Los Jesuitas lie just north of the old watchtower, with Bar Willy and other bars a short walk inland."
+      ],
+      "es": [
+        "El CEIP Virgen del Pilar y el CEIP Mediterráneo, dos de los colegios públicos de primaria del pueblo, están a menos de 1 km del centro de Pilar de la Horadada, y el instituto IES Thiar queda algo más al sur. El centro de salud atiende también urgencias a cualquier hora, y Mercadona y Aldi quedan en la parte oriental del pueblo, cerca de restaurantes como El Gallego.",
+        "Lo Romero Golf, abierto desde 2008, queda al noroeste del pueblo. En la costa, en Torre de la Horadada, a unos 3 km al este del centro, las playas del Conde y de los Jesuitas, ambas con Bandera Azul, quedan justo al norte de la antigua torre vigía, con Bar Willy y otros bares a pocos pasos."
+      ]
+    }
+  },
+  "research": {
+    "by": "Claude (AI research assistant) for Scholte Estates",
+    "method": "Candidates from OpenStreetMap; each place checked against a current official website or official listing on the date shown. Notes written from those sources only."
+  },
+  "approval": {
+    "approvedBy": "Christian Scholte",
+    "approvedAt": "2026-12-17"
+  }
+}
