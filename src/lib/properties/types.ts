@@ -78,6 +78,15 @@ export interface Property {
   bedrooms: number;
   bathrooms: number;
   builtAreaM2?: number;
+  /**
+   * Real new builds: what the card shows over the photo (supplied by the developer).
+   * keyReady: ready to move in; readyBy: the supplier's completion date (ISO, only when
+   * not key ready and still ahead); showHouse: a show home to visit. Absent when the
+   * overlay withholds completion, for resales, and for options that differ.
+   */
+  buildStatus?: { keyReady?: boolean; readyBy?: string; showHouse?: boolean };
+  /** Energy consumption letter A–G (real listings; absent when not stated or options differ). */
+  energy?: string;
   plotAreaM2?: number;
   terraceAreaM2?: number;
   pool: PoolType;

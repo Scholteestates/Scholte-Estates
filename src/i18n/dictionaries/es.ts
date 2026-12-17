@@ -223,6 +223,14 @@ export const es: Dictionary = {
     priceForType: "Precio de este tipo de vivienda",
     askingPrice: "Precio de venta",
     priceFromOptions: "Desde · {n} opciones",
+    cardFacts: {
+      keyReady: "Llave en mano",
+      readyBy: "Entrega {date}",
+      showHouse: "Vivienda piloto para visitar",
+      beds: "{n} dorm.",
+      energy: "Energía",
+      label: "De un vistazo",
+    },
     viewDetails: "Ver detalles",
     viewAll: "Ver todas las propiedades",
     noListings:

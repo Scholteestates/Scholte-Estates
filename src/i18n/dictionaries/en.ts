@@ -221,6 +221,14 @@ export const en = {
     priceForType: "Price for this type of home",
     askingPrice: "Asking price",
     priceFromOptions: "From · {n} options",
+    cardFacts: {
+      keyReady: "Key ready",
+      readyBy: "Ready {date}",
+      showHouse: "Show home to visit",
+      beds: "{n} bed",
+      energy: "Energy",
+      label: "At a glance",
+    },
     viewDetails: "View details",
     viewAll: "View all properties",
     noListings:

@@ -83,3 +83,12 @@ export function ChevronDownIcon({ className = "size-4" }: IconProps) {
     </svg>
   );
 }
+
+/** An open door: a show home that can be visited. */
+export function DoorIcon({ className = "size-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className={className}>
+      <path d="M4 20.5h16M6 20.5V4h12v16.5M6 4l7 2v14.5M10.75 13v.5" />
+    </svg>
+  );
+}
