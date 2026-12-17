@@ -42,6 +42,7 @@ const AREA_FOR_PLACE: Record<string, string> = {
   Polop: "polop",
   Denia: "denia",
   "Dénia": "denia",
+  "Pilar de la Horadada": "pilar-de-la-horadada",
 };
 
 export function getArea(id: string): AreaProfile | undefined {

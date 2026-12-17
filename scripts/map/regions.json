@@ -171,6 +171,12 @@
         "lat": 37.94127,
         "lng": -0.75732,
         "radiusKm": 6.6
+      },
+      {
+        "id": "pilar-de-la-horadada",
+        "lat": 37.86755,
+        "lng": -0.79257,
+        "radiusKm": 6.9
       }
     ]
   }
