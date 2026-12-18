@@ -17,6 +17,7 @@ import { PropertyStory, type ResolvedChapter } from "@/components/home/property-
 import { CuratedHomes } from "@/components/home/curated-homes";
 import { AreaExplorer, type AreaEntry } from "@/components/home/area-explorer";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
+import { DroneFilm } from "@/components/home/drone-film";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { locale, dict } = await resolveLocale(params);
@@ -162,6 +163,28 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <span className="relative block h-9 w-px overflow-hidden bg-ivory-50/25">
             <span className="absolute inset-x-0 top-0 h-1/2 animate-[scroll-cue_2.4s_var(--ease-in-out)_infinite] bg-gold-300" />
           </span>
+        </div>
+      </section>
+
+      {/* ───────── 1b · Our drone film (owner, 18 Dec 2026: "its own section right under the hero") ───────── */}
+      <section className="bg-forest-950 py-16 md:py-24">
+        <div className="container-page">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="eyebrow !text-gold-300" data-reveal>{l.filmEyebrow}</p>
+              <TwoLine lines={l.filmTitle} tone="light" className="mt-4 text-4xl md:text-[2.9rem]" d={0.05} />
+            </div>
+            <p className="text-lg leading-relaxed text-ivory-50/75 lg:col-span-5" data-reveal style={delay(0.15)}>{l.filmLead}</p>
+          </div>
+          <div className="mt-10 md:mt-14" data-reveal style={delay(0.2)}>
+            <DroneFilm
+              src="/video/la-marquesa-golf-aerial.mp4"
+              poster="/video/la-marquesa-golf-aerial.jpg"
+              playLabel={l.filmPlay}
+              lengthLabel={l.filmLength}
+              title={l.filmTitle.join(" ")}
+            />
+          </div>
         </div>
       </section>
 
