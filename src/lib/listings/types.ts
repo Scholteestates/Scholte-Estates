@@ -318,7 +318,17 @@ export interface ListingOverlay {
    * beside the photos (images/<ref>/film.mp4); published: our copies in
    * /listing-media/<slug>/ (scripts/listings/publish.mts).
    */
-  film?: { file: string; /** Spanish captions. */ fileEs?: string; poster: string; seconds: number };
+  film?: {
+    file: string;
+    /** Spanish captions. */
+    fileEs?: string;
+    poster: string;
+    seconds: number;
+    /** "drone": our own drone footage, real and with sound (owner, 2026-12-18); default "ai" (silent, AI note). */
+    kind?: "ai" | "drone";
+    /** Its own section right under the opening, with the player inline (owner, 2026-12-18). */
+    section?: { eyebrow: Text; title: Text; lead?: Text };
+  };
   notes?: string[];
   /** Public web address (slug), fixed at first publication; derived from type, town and reference when absent. */
   slug?: string;

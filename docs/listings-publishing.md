@@ -235,6 +235,12 @@ node scripts/listings/publish.mts pull --to live
 - `publish.mts` uploads the MP4s as they are (checked by SHA-256 like the
   photos) and re-encodes the poster; each watched play costs about 20 MB of
   Netlify traffic, nothing loads until the visitor presses play.
+- Drone films (added 2026-12-18, N9986 first): `film.kind: "drone"` marks our
+  own real footage with its soundtrack (plays with sound, note "Filmed with our
+  own drone"), and `film.section: { eyebrow, title ("line 1\nline 2"), lead }`
+  shows it in its own section right under the opening with the player inline.
+  Publish the code first, then republish the home (the old code would show a
+  drone film with the AI note).
 
 ## Homes offered as options: one listing (added 2026-12-11)
 

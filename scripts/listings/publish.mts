@@ -318,6 +318,8 @@ async function runPublish(refs: string[]) {
         ...(o.film.fileEs ? { fileEs: video(o.film.fileEs, "-es") } : {}),
         poster: await encode(0, o.film.poster, "-film-poster"),
         seconds: o.film.seconds,
+        ...(o.film.kind ? { kind: o.film.kind } : {}),
+        ...(o.film.section ? { section: o.film.section } : {}),
       };
     }
     const t = now();

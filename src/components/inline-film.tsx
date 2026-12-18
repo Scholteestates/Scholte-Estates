@@ -3,11 +3,11 @@
 import { useRef, useState } from "react";
 
 /**
- * Our own drone film, self-hosted. Nothing but the poster loads until the
+ * A film inline on the page (our drone films), self-hosted. Nothing but the poster loads until the
  * visitor presses play (preload="none"), so the page stays light and no
  * third party is involved; then the native controls take over, with sound.
  */
-export function DroneFilm({ src, poster, playLabel, lengthLabel, title }: { src: string; poster: string; playLabel: string; lengthLabel: string; title: string }) {
+export function InlineFilm({ src, poster, playLabel, lengthLabel, title, muted = false }: { src: string; poster: string; playLabel: string; lengthLabel: string; title: string; muted?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
 
@@ -25,6 +25,7 @@ export function DroneFilm({ src, poster, playLabel, lengthLabel, title }: { src:
         poster={poster}
         preload="none"
         playsInline
+        muted={muted}
         controls={started}
         aria-label={title}
       />

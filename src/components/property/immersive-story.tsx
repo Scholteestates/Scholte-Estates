@@ -5,6 +5,7 @@ import { StoryNav } from "@/components/property/story-nav";
 import { StoryPreload } from "@/components/property/story-preload";
 import { GalleryGrid, GalleryViewer, OpenInViewer, ViewerButton, type ViewerItem, type ViewerLabels } from "@/components/property/gallery-viewer";
 import { EnquiryActions, HeroCarousel, OptionAsk } from "@/components/property/hero-carousel";
+import { InlineFilm } from "@/components/inline-film";
 import { PicBadge, StorySequence } from "@/components/property/story-sequence";
 import { AreaExplorer } from "@/components/area/area-explorer";
 import type { AreaSection } from "@/lib/areas/view";
@@ -803,6 +804,28 @@ export function ImmersiveStory({ v }: { v: ImmersiveView }) {
           </span>
         }
       />
+
+      {/* Our drone film in its own section right under the opening (owner, 2026-12-18). */}
+      {v.hero.film?.section && (
+        <section id="film" aria-label={v.hero.film.section.title.join(" ")} className={`bg-forest-950 py-14 md:py-20 ${anchor}`}>
+          <div className="container-page">
+            <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-16">
+              <div className="lg:col-span-7">
+                <p className="eyebrow !text-gold-300">{v.hero.film.section.eyebrow}</p>
+                <h2 className="mt-4 text-4xl leading-[1.04] text-ivory-50 md:text-[2.9rem]">
+                  {v.hero.film.section.title.map((line, i) => (
+                    <span key={line} className={`block ${i === 1 ? "italic text-gold-300" : ""}`}>{line}</span>
+                  ))}
+                </h2>
+              </div>
+              {v.hero.film.section.lead && <p className="text-lg leading-relaxed text-ivory-50/75 lg:col-span-5">{v.hero.film.section.lead}</p>}
+            </div>
+            <div className="mt-8 md:mt-12">
+              <InlineFilm src={v.hero.film.src} poster={v.hero.film.poster} playLabel={v.hero.film.section.play} lengthLabel={v.hero.film.section.length} title={v.hero.film.labels.title} muted={!v.hero.film.sound} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {v.scenes.map((s, i) => {
         const id = sceneId(s, i);
