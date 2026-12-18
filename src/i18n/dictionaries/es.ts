@@ -517,6 +517,11 @@ export const es: Dictionary = {
     pause: "Pausar imágenes de fondo",
     play: "Reproducir imágenes de fondo",
     scroll: "Desplazar",
+    filmEyebrow: "Desde el aire",
+    filmTitle: ["La Marquesa Golf,", "vista desde arriba."],
+    filmLead: "Sobrevolamos con nuestro dron La Marquesa Golf, en Ciudad Quesada: las calles del campo, las colinas de arenisca y las villas que dan al campo de golf.",
+    filmPlay: "Ver el vídeo",
+    filmLength: "1 min 19 s · con sonido",
     introEyebrow: "Nuestro enfoque",
     introTitle: ["Conozca la vivienda", "antes de visitarla."],
     introBody:

@@ -515,6 +515,11 @@ export const en = {
     pause: "Pause background images",
     play: "Play background images",
     scroll: "Scroll",
+    filmEyebrow: "From the air",
+    filmTitle: ["La Marquesa Golf,", "seen from above."],
+    filmLead: "We flew our drone over La Marquesa Golf in Ciudad Quesada: the fairways, the sandstone hills and the villas that back onto the course.",
+    filmPlay: "Play the film",
+    filmLength: "1 min 19 s · with sound",
     introEyebrow: "Our approach",
     introTitle: ["Know the home", "before you view it."],
     introBody:
