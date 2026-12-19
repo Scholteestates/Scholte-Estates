@@ -439,6 +439,8 @@ export const en = {
       watchAgain: "Watch again",
       filmTitle: "Film of {name}",
       filmNote: "AI-generated walkthrough from the real photos.",
+      filmNoteDrone: "Filmed with our own drone.",
+      withSound: "with sound",
       explore: "Explore the home",
       photosShort: "Photos",
       refShort: "Ref",
@@ -520,6 +522,7 @@ export const en = {
     filmLead: "We flew our drone over La Marquesa Golf in Ciudad Quesada: the fairways, the sandstone hills and the villas that back onto the course.",
     filmPlay: "Play the film",
     filmLength: "1 min 19 s · with sound",
+    filmHome: "See the villa in the film",
     introEyebrow: "Our approach",
     introTitle: ["Know the home", "before you view it."],
     introBody:

@@ -101,6 +101,13 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-18 — Christian's drone film "for the La Marquesa property" was live
+  listing N9986, but I said it matched none of our homes: my search for
+  "marquesa" was cut short with `head` and only MLS overlays were compared.
+  Search every overlay without truncating and compare photos of the live
+  listings before saying a home is not ours. He then looked for the film on
+  the listing page, not the home page: a film of one home goes on that home's
+  page (overlay `film`, `kind: "drone"`, `section`).
 - 2026-12-11 (owner's full editorial review) — "The examples are symptoms of a
   broader problem": fixing the passages he quoted does not finish a review.
   Understand each home from its facts, plans and photos first, then assess

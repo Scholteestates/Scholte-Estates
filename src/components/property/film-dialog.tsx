@@ -9,6 +9,10 @@ export type HomeFilm = {
   /** "0:42". */
   length: string;
   labels: { watch: string; again: string; close: string; note: string; contact: string; title: string };
+  /** Real footage with its own soundtrack (our drone film): plays with sound. */
+  sound?: boolean;
+  /** Shown as its own section under the opening, with the player inline. */
+  section?: { eyebrow: string; title: string[]; lead?: string; length: string; play: string };
 };
 
 const OpenFilm = createContext<((from: HTMLElement) => void) | null>(null);
@@ -82,7 +86,7 @@ export function FilmProvider({ film, children }: { film?: HomeFilm; children: Re
               poster={film.poster}
               controls
               playsInline
-              muted
+              muted={!film.sound}
               preload="none"
               onEnded={() => setEnded(true)}
               onPlay={() => setEnded(false)}

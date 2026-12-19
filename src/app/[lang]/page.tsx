@@ -17,7 +17,7 @@ import { PropertyStory, type ResolvedChapter } from "@/components/home/property-
 import { CuratedHomes } from "@/components/home/curated-homes";
 import { AreaExplorer, type AreaEntry } from "@/components/home/area-explorer";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
-import { DroneFilm } from "@/components/home/drone-film";
+import { InlineFilm } from "@/components/inline-film";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { locale, dict } = await resolveLocale(params);
@@ -108,6 +108,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   });
   const showAreas = areaEntries.some((a) => a.scene);
 
+  /* The villa in our drone film (RedSP N9986), linked while it is published. */
+  const filmHome = all.find((p) => p.reference === "N9986" && !p.isDemo);
+
   const steps = [0, 1, 2, 3, 5].map((i) => process.steps[i]).filter(Boolean);
 
   return (
@@ -177,7 +180,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <p className="text-lg leading-relaxed text-ivory-50/75 lg:col-span-5" data-reveal style={delay(0.15)}>{l.filmLead}</p>
           </div>
           <div className="mt-10 md:mt-14" data-reveal style={delay(0.2)}>
-            <DroneFilm
+            <InlineFilm
               src="/video/la-marquesa-golf-aerial.mp4"
               poster="/video/la-marquesa-golf-aerial.jpg"
               playLabel={l.filmPlay}
@@ -185,6 +188,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               title={l.filmTitle.join(" ")}
             />
           </div>
+          {filmHome && (
+            <div className="mt-6">
+              <SectionLink href={homeHref(filmHome.slug)} tone="light">{l.filmHome}</SectionLink>
+            </div>
+          )}
         </div>
       </section>
 

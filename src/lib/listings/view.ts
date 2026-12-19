@@ -475,7 +475,17 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
             src: opts.media(fileOf(o.film)!),
             poster: opts.media(o.film.poster),
             length: `${Math.floor(o.film.seconds / 60)}:${String(Math.round(o.film.seconds % 60)).padStart(2, "0")}`,
-            labels: { watch: L.watchFilm, note: L.filmNote, again: L.watchAgain, close: s.close, contact: mls ? L.requestViewing : L.askAboutHome, title: fill(L.filmTitle, { name }) },
+            labels: { watch: L.watchFilm, note: o.film.kind === "drone" ? L.filmNoteDrone : L.filmNote, again: L.watchAgain, close: s.close, contact: mls ? L.requestViewing : L.askAboutHome, title: fill(L.filmTitle, { name }) },
+            sound: o.film.kind === "drone",
+            section: o.film.section
+              ? {
+                  eyebrow: o.film.section.eyebrow[locale],
+                  title: o.film.section.title[locale].split("\n"),
+                  lead: tx(o.film.section.lead),
+                  length: `${Math.floor(o.film.seconds / 60)}:${String(Math.round(o.film.seconds % 60)).padStart(2, "0")}${o.film.kind === "drone" ? ` · ${L.withSound}` : ""}`,
+                  play: L.watchFilm,
+                }
+              : undefined,
           }
         : undefined,
     },

@@ -441,6 +441,8 @@ export const es: Dictionary = {
       watchAgain: "Volver a verlo",
       filmTitle: "Vídeo de {name}",
       filmNote: "Recorrido generado con IA a partir de las fotos reales.",
+      filmNoteDrone: "Grabado con nuestro propio dron.",
+      withSound: "con sonido",
       explore: "Descubrir la vivienda",
       photosShort: "Fotos",
       refShort: "Ref.",
@@ -522,6 +524,7 @@ export const es: Dictionary = {
     filmLead: "Sobrevolamos con nuestro dron La Marquesa Golf, en Ciudad Quesada: las calles del campo, las colinas de arenisca y las villas que dan al campo de golf.",
     filmPlay: "Ver el vídeo",
     filmLength: "1 min 19 s · con sonido",
+    filmHome: "Ver la villa del vídeo",
     introEyebrow: "Nuestro enfoque",
     introTitle: ["Conozca la vivienda", "antes de visitarla."],
     introBody:
