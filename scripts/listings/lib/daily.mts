@@ -14,7 +14,10 @@
  *   build in MLS, no usable energy rating, no price) → taken off at once.
  * - Supplier changes are applied as supplied (we never show outdated prices or
  *   facts): price, text and features quietly; rooms, sizes, type, place, pool,
- *   rating or completion also mark the home "needs review" for a person.
+ *   rating or completion also mark the home "needs review" for a person. A completion
+ *   date the supplier recalculates daily ("today + N months from reservation") is not
+ *   a change (src/lib/listings/delivery.mts); other months, a fixed date, a delay or
+ *   key ready are.
  * - Contact details appearing in a supplied description → that text is hidden.
  * - Our photos and story are never changed here.
  * - A home withdrawn for being missing returns by itself if it is back within
@@ -200,7 +203,7 @@ export async function runDailyCheck(deps: DailyDeps): Promise<RunReport> {
       const contacts = r.overlay.hideSuppliedDescription ? [] : contactDetails(s);
       const hide = Boolean(r.overlay.hideSuppliedDescription) || contacts.length > 0;
       const next = toPublicSupplied(s, r.supplied.images, { hideDescription: hide });
-      const changes = diffSupplied(r.supplied, next);
+      const changes = diffSupplied(r.supplied, next, { before: r.checkedAt, after: at });
       if (contacts.length) changes.push({ label: "supplied description", from: "shown", to: `hidden: it now contains contact details or web addresses (${contacts.join(", ")})`, material: true });
       const updated: PublishedListing = { ...r, supplied: next, overlay: { ...r.overlay, hideSuppliedDescription: hide }, checkedAt: at };
       if (changes.length) {
@@ -224,7 +227,7 @@ export async function runDailyCheck(deps: DailyDeps): Promise<RunReport> {
       const s = withClearances(normalise(node, feed.format, feedName, at, provider), w.record.clearances);
       if (liveBlockers(s, w.record.clearances).length) continue;
       const next = toPublicSupplied(s, w.record.supplied.images, { hideDescription: w.record.overlay.hideSuppliedDescription });
-      const changes = diffSupplied(w.record.supplied, next);
+      const changes = diffSupplied(w.record.supplied, next, { before: w.record.checkedAt, after: at });
       if (changes.some((c) => c.material) || contactDetails(s).length) {
         report.notes.push(`${w.record.ref} is back in the ${name} feed with changed facts or text: publish it again by hand after a review if it is still wanted.`);
         continue;
