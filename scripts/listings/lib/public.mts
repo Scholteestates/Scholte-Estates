@@ -8,6 +8,7 @@
  */
 import type { ListingOverlay, PublicClearances, PublicOverlay, PublicSupplied, SuppliedListing } from "../../../src/lib/listings/types.ts";
 import { SLUG_RE } from "../../../src/lib/listings/record.mts";
+import { sameDelivery } from "../../../src/lib/listings/delivery.mts";
 
 /** Overlay fields that never leave the Mac (private review, internal notes, our checks). */
 export const PRIVATE_OVERLAY_KEYS = ["listingAgency", "notes", "privateChecks", "flagsCleared", "clearances", "area", "slug", "classification", "withheldDistances", "ownImages"] as const;
@@ -132,8 +133,19 @@ export const TEXT_ONLY = new Set(["supplied description", "features", "supplied 
 
 export type FactChange = { label: string; from: string; to: string; material: boolean };
 
-export function diffSupplied(before: PublicSupplied, after: PublicSupplied): FactChange[] {
-  return WATCHED.filter((f) => (f.key === "description" ? JSON.stringify(before.description ?? {}) !== JSON.stringify(after.description ?? {}) : !same(before[f.key], after[f.key]))).map((f) => ({
+/**
+ * What changed between two readings of a home's supplied facts. `at` gives when each was read:
+ * with it, a completion date the supplier recalculates every day ("today + N months from
+ * reservation", src/lib/listings/delivery.mts) is not a change; without it, every date change is.
+ */
+export function diffSupplied(before: PublicSupplied, after: PublicSupplied, at: { before?: string; after?: string } = {}): FactChange[] {
+  const differs = (f: Field) =>
+    f.key === "description"
+      ? JSON.stringify(before.description ?? {}) !== JSON.stringify(after.description ?? {})
+      : f.key === "delivery"
+        ? !sameDelivery(before.delivery, at.before, after.delivery, at.after)
+        : !same(before[f.key], after[f.key]);
+  return WATCHED.filter(differs).map((f) => ({
     label: f.label,
     from: f.key === "description" ? "(text)" : show(before[f.key]),
     to: f.key === "description" ? "(changed text)" : show(after[f.key]),

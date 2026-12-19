@@ -161,6 +161,16 @@ more than one) vanish at once, nothing is taken down. A person checks first.
 - **Contact details** appearing in a supplied text hide that text
   automatically.
 
+**Rolling completion dates (added 2026-12-19):** some RedSP off-plan homes give
+"months from reservation" (`months_to_deliver`) and a `delivery_date` that
+RedSP recalculates every day as today + those months (N8544: 15 months; it
+started seven needless builds, 12-19 Dec 2026). Such a date is not a change:
+not for the daily check, not for the approval fingerprint. The page shows
+"Estimated approximately N months from reservation, subject to developer
+confirmation" instead of a date. Other months, a fixed date, a delay, key
+ready, off plan or show house still count as completion changes
+(`src/lib/listings/delivery.mts`, tests in `scripts/listings/test/`).
+
 **Never changed automatically:** our photos and story.
 
 **Builds:** at most one per run (15 credits each).
@@ -176,6 +186,12 @@ more than one) vanish at once, nothing is taken down. A person checks first.
 
 From the Mac: `publish.mts check-now --to live --yes` runs the same check, and
 `publish.mts status --to live` shows the homes, withdrawals and last runs.
+
+**Test runs (added 2026-12-19):** `check-now` without `--to live` runs
+against the local test store (or `--to preview`). It cannot start a
+production build (the build starter refuses and the check skips builds off
+live), sends no e-mail (`check-now` never does, live included), and cannot
+read or write the live store. Its report is headed "TEST RUN … NOT SENT".
 
 ## 5. Other commands
 

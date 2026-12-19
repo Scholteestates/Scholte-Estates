@@ -24,6 +24,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import sharp from "sharp";
 import type { Approval, CatalogueEntry, ListingOverlay, PublicOverlay, PublishedListing, PublishedMedia, SuppliedListing } from "../../src/lib/listings/types.ts";
+import { buildStarterFor, reportBanner } from "./lib/safeguards.mts";
 import { factsHash, normalise, readFeed } from "./lib/feed.mts";
 import { eligibility, reviewFlags, type ReviewFlag } from "./lib/review.mts";
 import { withOwnImages } from "./lib/own-images.mts";
@@ -409,9 +410,13 @@ async function runStatus() {
 async function runCheckNow() {
   if (target === "live") requireYes();
   const { store, channel } = await openStore();
-  const report = await runDailyCheck({ store, channel, fetchFeed, triggerBuild, log: (m) => console.log(m) });
+  if ((target === "live") !== (channel === "live")) throw new Error("store and target disagree: refusing to run");
+  console.log(reportBanner(target));
+  // Off live the build starter refuses outright (the check skips builds off live too).
+  const report = await runDailyCheck({ store, channel, fetchFeed, triggerBuild: buildStarterFor(target, triggerBuild), log: (m) => console.log(m) });
   const mail = reportMail(report, { digest: true });
   console.log(mail ? `\n${mail.subject}\n\n${mail.text}` : JSON.stringify(report, null, 2));
+  console.log(`\n${reportBanner(target)}`);
 }
 
 async function runPull() {

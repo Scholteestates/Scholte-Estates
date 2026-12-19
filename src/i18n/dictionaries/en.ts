@@ -453,6 +453,7 @@ export const en = {
       expected: "Expected {date}",
       available: "Available",
       completionShort: "Completion",
+      rolling: "Estimated approximately {n} months from reservation, subject to developer confirmation",
       fromLabel: "From",
       fromPrice: "From {price}",
       optionNumber: "Option {n}",

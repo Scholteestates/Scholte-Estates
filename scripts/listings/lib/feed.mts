@@ -13,6 +13,7 @@
  */
 import { createHash } from "node:crypto";
 import type { ListingRestrictions, Provider, SuppliedDistance, SuppliedListing, Text } from "../../../src/lib/listings/types.ts";
+import { isRollingDelivery } from "../../../src/lib/listings/delivery.mts";
 
 // ---------------------------------------------------------------- XML
 
@@ -433,7 +434,7 @@ export function normalise(p: XNode, format: SuppliedListing["feedFormat"], feedN
 
 // ---------------------------------------------------------------- facts hash
 
-/** The supplier facts we publish. Any change suspends a listing's approval until re-reviewed. */
+/** The supplier facts we publish. Any change suspends a listing's approval until re-reviewed (a daily recalculated completion date excepted). */
 export function factsHash(s: SuppliedListing): string {
   const facts = {
     price: s.priceEur,
@@ -449,7 +450,9 @@ export function factsHash(s: SuppliedListing): string {
     pool: s.pool,
     energy: s.energy,
     restrictions: s.restrictions,
-    delivery: s.delivery,
+    // A date the supplier recalculates daily ("today + N months") would suspend the approval every
+    // day; the months, key ready and the other flags still count (src/lib/listings/delivery.mts).
+    delivery: s.delivery && isRollingDelivery(s.delivery, s.source.feedReadAt) ? { ...s.delivery, date: "rolling" } : s.delivery,
     images: s.images.length,
   };
   return createHash("sha256").update(JSON.stringify(facts)).digest("hex").slice(0, 16);

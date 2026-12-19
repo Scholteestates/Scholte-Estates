@@ -225,3 +225,59 @@ t("a text-only change waits for the next rebuild (at most 7 days) and sends no e
   const after = await run(store, { redsp: feed }, new Date("2026-12-18T05:00:00Z"));
   assert.equal(after.builds.length, 0);
 });
+
+// ---------------------------------------------------------------- rolling completion dates (N8544, December 2026)
+
+/** N8544 as published the day before `at`: RedSP's date was then "that day + 15 months". */
+function rollingN8544(dayBefore: string, date: string) {
+  const r = record("redsp", "N8544");
+  return { ...r, checkedAt: dayBefore, supplied: { ...r.supplied, delivery: { ...r.supplied.delivery, date } } } as PublishedListing;
+}
+const feedWith = (fn: (block: string) => string) => edit(XML.redsp, "N8544", (b) => fn(b!));
+const setDate = (b: string, d: string) => b.replace(/<delivery_date>[^<]*<\/delivery_date>/, `<delivery_date>${d}</delivery_date>`);
+
+t("a completion date that only rolls forward with the calendar changes nothing, seven days running", async () => {
+  // The real pattern of 12-19 Dec 2026: one day later every day, months 15, off plan, not key ready.
+  const store = await setup([rollingN8544("2026-12-02T05:00:00.000Z", "2028-03-02")]);
+  for (let day = 3; day <= 9; day++) {
+    const at = new Date(`2026-12-${String(day).padStart(2, "0")}T05:00:00Z`);
+    const { report, builds } = await run(store, { redsp: feedWith((b) => setDate(b, `2028-03-${String(day).padStart(2, "0")}`)) }, at);
+    assert.deepEqual([report.updated.length, report.needsReview.length, builds.length, report.build], [0, 0, 0, "not needed"], `day ${day}`);
+  }
+  const r = (await store.get(keys.live(record("redsp", "N8544").slug), { type: "json" })) as PublishedListing;
+  assert.equal(r.supplied.delivery?.date, "2028-03-09"); // the record follows the supplier quietly
+  assert.equal(r.needsReview, undefined);
+});
+
+for (const [name, change] of [
+  ["other months from reservation (15 → 18)", (b: string) => setDate(b, "2028-06-10").replace("<months_to_deliver>15<", "<months_to_deliver>18<")],
+  ["a fixed completion date instead of months", (b: string) => setDate(b, "2027-11-30").replace(/<months_to_deliver>15<\/months_to_deliver>/, "")],
+  ["a delay beyond the calendar roll (two months)", (b: string) => setDate(b, "2028-05-10")],
+  ["key ready", (b: string) => b.replace("<key_ready>0<", "<key_ready>1<")],
+  ["no longer off plan", (b: string) => b.replace("<off_plan>1<", "<off_plan>0<")],
+] as const)
+  t(`a genuine completion change is still caught: ${name}`, async () => {
+    const store = await setup([rollingN8544("2026-12-09T05:00:00.000Z", "2028-03-09")]);
+    const { report, builds } = await run(store, { redsp: feedWith((b) => change(setDate(b, "2028-03-10"))) });
+    assert.equal(report.updated.length, 1);
+    assert.ok(report.updated[0].changes.some((c) => c.label === "completion" && c.material));
+    assert.equal(report.needsReview.length, 1);
+    assert.equal(builds.length, 1);
+  });
+
+t("test runs never start a production build, even with an urgent change", async () => {
+  const { buildStarterFor } = await import("../lib/safeguards.mts");
+  const store = await setup([record("redsp", "N8544")]);
+  let realBuilds = 0;
+  const report = await runDailyCheck({
+    store,
+    channel: "preview",
+    now: () => DAY2,
+    fetchFeed: async () => edit(XML.redsp, "N8544", (b) => b!.replace("<price>574000</price>", "<price>559000</price>")),
+    triggerBuild: buildStarterFor("local", async () => void realBuilds++),
+  });
+  assert.equal(report.updated.length, 1);
+  assert.equal(report.build, "skipped (preview)");
+  assert.equal(realBuilds, 0);
+  assert.match(reportMail(report, { digest: false })!.subject, /\[test store\]/);
+});

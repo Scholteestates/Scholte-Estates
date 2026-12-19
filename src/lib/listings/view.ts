@@ -11,6 +11,7 @@ import type { GalleryItem } from "@/components/property/story-gallery";
 import type { HomeOption, ImmersivePicture, ImmersiveScene, ImmersiveView } from "@/components/property/immersive-story";
 import type { ViewerItem } from "@/components/property/gallery-viewer";
 import type { OverlayScene, PhotoClassification, PublicOverlay, PublicSupplied, Text } from "./types";
+import { monthsFromReservation } from "./delivery.mts";
 
 /**
  * One page builder for real listings, shared by the private preview (local dev
@@ -195,8 +196,16 @@ export function buildListingView(l: ListingViewSource, locale: Locale, dict: Dic
     /** Key ready when the supplier says so; otherwise the expected completion month. */
     /** A supplier date already in the past says nothing about this home (RedSP fills one for every listing): shown only while it lies ahead. */
     const ahead = x.delivery?.date && x.delivery.date.slice(0, 7) >= opts.asOf.slice(0, 7) ? x.delivery.date : undefined;
-    const status = hide.has("completion") ? undefined : x.delivery?.keyReady ? L.keyReady : ahead ? fill(L.expected, { date: dateFmt(ahead) }) : undefined;
-    const completion: [string, string] | undefined = mls || hide.has("completion") ? undefined : x.delivery?.keyReady ? [L.keyReady, ""] : ahead ? [L.completionShort, dateFmt(ahead)] : undefined;
+    /**
+     * Months from reservation (RedSP `months_to_deliver`): the supplier's date is then "today + N
+     * months", recalculated daily, so the page states the months as an estimate, never a fixed date
+     * (owner, 2026-12-19; src/lib/listings/delivery.mts).
+     */
+    const months = monthsFromReservation(x.delivery);
+    const rolling = months ? fill(L.rolling, { n: String(months) }) : undefined;
+    const status = hide.has("completion") ? undefined : x.delivery?.keyReady ? L.keyReady : rolling ?? (ahead ? fill(L.expected, { date: dateFmt(ahead) }) : undefined);
+    const completion: [string, string] | undefined =
+      mls || hide.has("completion") ? undefined : x.delivery?.keyReady ? [L.keyReady, ""] : rolling ? [L.completionShort, rolling] : ahead ? [L.completionShort, dateFmt(ahead)] : undefined;
     const specs: [string, string][] = [
       [t.specs.price, formatPrice(x.priceEur, locale)],
       [t.specs.type, typeLabel],

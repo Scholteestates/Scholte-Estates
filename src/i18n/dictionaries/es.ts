@@ -455,6 +455,7 @@ export const es: Dictionary = {
       expected: "Prevista para {date}",
       available: "Disponible",
       completionShort: "Entrega",
+      rolling: "Plazo estimado de aproximadamente {n} meses desde la reserva, sujeto a confirmación del promotor",
       fromLabel: "Desde",
       fromPrice: "Desde {price}",
       optionNumber: "Opción {n}",

@@ -101,6 +101,13 @@ same release. Runbook: `docs/listings-publishing.md`.
 
 ## Lessons log
 
+- 2026-12-19 — N8544's RedSP `delivery_date` is recalculated daily (today +
+  `months_to_deliver`), so the daily check started seven paid builds and its
+  approval lapsed every day, while the summary said "due March 2028". A home
+  with months from reservation and not key ready gets no date on the page:
+  "Estimated approximately N months from reservation, subject to developer
+  confirmation" (owner's wording), never "due <month>" in the copy.
+
 - 2026-12-18 — Christian's drone film "for the La Marquesa property" was live
   listing N9986, but I said it matched none of our homes: my search for
   "marquesa" was cut short with `head` and only MLS overlays were compared.
