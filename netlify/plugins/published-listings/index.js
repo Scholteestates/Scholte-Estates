@@ -3,7 +3,7 @@
  * private Netlify Blobs store into this build, before `next build` runs.
  *
  *   production deploys → store "listings"   (the live website)
- *   every other deploy → store "listings-preview" (test copies)
+ *   every other deploy → empty listing snapshot, no store access or listing media
  *
  * Writes `.published/listings.json` (records) and `public/listing-media/<slug>/`
  * (our photo copies, checked against their SHA-256). Both are git-ignored.
@@ -69,6 +69,11 @@ module.exports = {
     await mkdir(outDir, { recursive: true });
     const write = (listings) =>
       writeFile(path.join(outDir, "listings.json"), JSON.stringify({ fetchedAt: new Date().toISOString(), store: storeName, context, listings }));
+
+    if (context !== "production") {
+      console.log("Published listings intentionally omitted from this non-production build. No listing store was read.");
+      return write([]);
+    }
 
     const features = await readFile(path.join(root, "src", "config", "features.ts"), "utf8").catch(() => "");
     const publishOn = /realListings\s*=\s*\{\s*publish:\s*true/.test(features);
